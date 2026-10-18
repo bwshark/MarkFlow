@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>评估报告 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="eval">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">评估报告</h1>
+          <div class="page-sub">
+            <span class="badge badge--muted"><svg class="ico"><use href="#i-model"></use></svg>v11m-cattle-det <span class="num">#1042</span></span>
+            <span>金标准集 <span class="num">120</span> 张 · <span class="num">1,204</span> 实例</span>
+            <span class="muted">·</span>
+            <span>评估于 <span class="num">21:37:04</span> · 耗时 <span class="num">00:02:12</span></span>
+            <span class="badge badge--neutral">eval_backend: COCO API 1.0.2</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <div class="seg seg--xs" role="group" aria-label="评估集">
+            <button class="seg__btn is-active focus-ring" type="button">golden</button>
+            <button class="seg__btn focus-ring" type="button">blind</button>
+            <button class="seg__btn focus-ring" type="button">regular_val</button>
+          </div>
+          <select class="select" aria-label="选择模型" style="width:216px">
+            <option>v11m-cattle-det · #1042</option>
+            <option>v11m-cattle-det · #1031</option>
+            <option>v8l-cattle-det · #1019</option>
+          </select>
+          <button class="btn focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>导出报告</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-compare"></use></svg>与基线对比</button>
+        </div>
+      </div>
+
+      <!-- ============ 门禁结论 ============ -->
+      <div class="gate-banner gate-banner--pass">
+        <span class="gate-banner__icon" style="color:var(--success-text)"><svg class="ico"><use href="#i-check"></use></svg></span>
+        <div class="gate-banner__copy">
+          <div class="gate-banner__title">金标准回归通过 · AP 未降</div>
+          <div class="gate-banner__desc">
+            mAP50-95 相对 #1031 <span class="num delta-up">Δ +0.031</span>，95% CI <span class="num">[+0.008, +0.054]</span> 不含 0；
+            McNemar <span class="num">p = 0.21</span>，样本量不足故判定为「不显著但不退化」，按放行处理并留痕。
+          </div>
+        </div>
+        <span class="badge badge--pass badge--lg"><svg class="ico"><use href="#i-check"></use></svg>pass</span>
+      </div>
+
+      <!-- ============ 四项主指标 ============ -->
+      <div class="g-4">
+        <div class="metric metric--hero metric--pass">
+          <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+          <span class="metric__label">mAP50-95</span>
+          <span class="metric__value">0.671<small>± 0.012</small></span>
+          <span class="metric__thr">门槛 ≥ 0.60 · 相比 #1031 <span class="delta-up">+0.031</span></span>
+        </div>
+        <div class="metric">
+          <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+          <span class="metric__label">mAP50</span>
+          <span class="metric__value">0.883<small>± 0.008</small></span>
+          <span class="metric__thr">门槛 ≥ 0.85 · 相比 #1031 <span class="delta-up">+0.019</span></span>
+        </div>
+        <div class="metric">
+          <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+          <span class="metric__label">Precision</span>
+          <span class="metric__value">0.902</span>
+          <span class="metric__thr">门槛 ≥ 0.85 · 相比 #1031 <span class="delta-down">−0.011</span> · trough 拖累</span>
+        </div>
+        <div class="metric">
+          <span class="metric__badge badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>未达标</span>
+          <span class="metric__label">Recall</span>
+          <span class="metric__value">0.847</span>
+          <span class="metric__thr">门槛 ≥ 0.85 · 差 <span class="delta-down">0.003</span> · F1 <span class="num" style="color:var(--text-secondary)">0.874</span> · calf 漏标 61 例</span>
+        </div>
+      </div>
+
+      <!-- ============ 图表 2×2 ============ -->
+      <div class="g-2">
+
+        <!-- PR 曲线 -->
+        <section class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-chart"></use></svg>PR 曲线 · 逐类</div>
+            <span class="hint-11">IoU 0.5 · 纵轴 precision 0.6–1.0</span>
+          </div>
+          <div class="panel__body" style="padding:10px 16px 12px">
+            <svg viewBox="0 0 480 200" style="width:100%;height:200px" role="img" aria-label="六类 PR 曲线，线端为各类实测最高 recall">
+              <g stroke="var(--chart-grid)">
+                <line x1="44" y1="12" x2="392" y2="12"/><line x1="44" y1="54" x2="392" y2="54"/>
+                <line x1="44" y1="96" x2="392" y2="96"/><line x1="44" y1="138" x2="392" y2="138"/>
+                <line x1="44" y1="180" x2="392" y2="180"/>
+              </g>
+              <g fill="var(--chart-axis)" font-size="9" font-family="ui-monospace,monospace">
+                <text x="36" y="15" text-anchor="end">1.0</text>
+                <text x="36" y="57" text-anchor="end">.90</text>
+                <text x="36" y="99" text-anchor="end">.80</text>
+                <text x="36" y="141" text-anchor="end">.70</text>
+                <text x="36" y="183" text-anchor="end">.60</text>
+                <text x="44" y="194">0</text><text x="218" y="194" text-anchor="middle">0.5</text><text x="392" y="194" text-anchor="end">recall 1.0</text>
+              </g>
+
+              <!-- 逐类曲线：线端 = 该类实测最高 recall，不外推 -->
+              <polyline fill="none" stroke="var(--chart-7)" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round" points="44.0,54.0 74.3,54.9 104.6,57.6 134.8,62.2 165.1,68.6 195.4,76.8 225.7,86.8 255.9,98.7 286.2,112.4 316.5,127.9 346.8,145.2"/>
+              <polyline fill="none" stroke="var(--chart-6)" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round" points="44.0,33.0 76.0,33.2 108.0,34.1 140.0,35.9 172.1,38.9 204.1,43.0 236.1,48.5 268.1,55.4 300.1,63.9 332.1,74.0 364.2,85.8"/>
+              <polyline fill="none" stroke="var(--chart-3)" stroke-width="1.5" stroke-linejoin="round" points="44.0,23.8 76.7,23.8 109.4,23.9 142.1,24.0 174.8,24.3 207.6,24.7 240.3,25.3 273.0,26.1 305.7,27.1 338.4,28.3 371.1,29.7"/>
+              <polyline fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-linejoin="round" points="44.0,20.4 76.9,20.4 109.8,20.5 142.7,20.7 175.5,21.1 208.4,21.8 241.3,22.7 274.2,24.1 307.1,26.0 340.0,28.3 372.9,31.2"/>
+              <polyline fill="none" stroke="var(--chart-5)" stroke-width="1.5" stroke-linejoin="round" points="44.0,17.0 77.8,17.0 111.5,17.1 145.3,17.3 179.0,17.7 212.8,18.4 246.5,19.7 280.3,21.7 314.0,24.5 347.8,28.4 381.6,33.7"/>
+              <polyline fill="none" stroke="var(--chart-1)" stroke-width="1.5" stroke-linejoin="round" points="44.0,16.2 78.1,16.2 112.2,16.2 146.3,16.4 180.4,16.8 214.5,17.6 248.6,19.0 282.7,21.4 316.8,25.2 350.9,30.5 385.0,38.1"/>
+
+              <!-- 线端圆点 + 直接标注 -->
+              <g>
+                <circle cx="385.0" cy="38.1" r="2.5" fill="var(--chart-1)"/>
+                <circle cx="381.6" cy="33.7" r="2.5" fill="var(--chart-5)"/>
+                <circle cx="372.9" cy="31.2" r="2.5" fill="var(--chart-2)"/>
+                <circle cx="371.1" cy="29.7" r="2.5" fill="var(--chart-3)"/>
+                <circle cx="364.2" cy="85.8" r="2.5" fill="var(--chart-6)"/>
+                <circle cx="346.8" cy="145.2" r="2.5" fill="var(--chart-7)"/>
+              </g>
+              <g font-size="9" font-family="ui-monospace,monospace">
+                <text x="398" y="36" fill="var(--chart-1)">cattle .96</text>
+                <text x="398" y="47" fill="var(--chart-5)">vehicle .95</text>
+                <text x="398" y="58" fill="var(--chart-2)">feeder .92</text>
+                <text x="398" y="69" fill="var(--chart-3)">person .91</text>
+                <text x="398" y="89" fill="var(--chart-6)">calf .84</text>
+                <text x="398" y="148" fill="var(--chart-7)">trough .72</text>
+              </g>
+            </svg>
+            <div class="row gap-12" style="margin-top:8px;font-size:11px;color:var(--text-tertiary);flex-wrap:wrap">
+              <span class="row gap-6"><svg width="16" height="4" aria-hidden="true"><line x1="0" y1="2" x2="16" y2="2" stroke="var(--chart-1)" stroke-width="1.5"/></svg>实线 = 其余四类</span>
+              <span class="row gap-6"><svg width="16" height="4" aria-hidden="true"><line x1="0" y1="2" x2="16" y2="2" stroke="var(--chart-6)" stroke-width="1.5" stroke-dasharray="5 3"/></svg>虚线 = calf / trough（AP &lt; 0.85）</span>
+              <span class="spacer"></span>
+              <span>图中 AP 为 IoU 0.5 口径</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 混淆矩阵 -->
+        <section class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-grid"></use></svg>混淆矩阵 · conf 0.25</div>
+            <span class="hint-11">行 = 真实，列 = 预测</span>
+          </div>
+          <div class="panel__body" style="padding:8px 16px 14px">
+            <table class="cm">
+              <thead>
+                <tr>
+                  <th class="row-h"></th>
+                  <th>cattle</th><th>calf</th><th>feeder</th><th>trough</th><th>person</th><th>vehicle</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th class="row-h">cattle</th><td class="h5">412</td><td class="h2 is-err">18</td><td class="h1">2</td><td class="h0">0</td><td class="h1">3</td><td class="h1">1</td></tr>
+                <tr><th class="row-h">calf</th><td class="h3 is-err">21</td><td class="h4">96</td><td class="h0">0</td><td class="h1">1</td><td class="h1">2</td><td class="h0">0</td></tr>
+                <tr><th class="row-h">feeder</th><td class="h1">1</td><td class="h0">0</td><td class="h5">188</td><td class="h3 is-err">14</td><td class="h0">0</td><td class="h1">2</td></tr>
+                <tr><th class="row-h">trough</th><td class="h0">0</td><td class="h0">0</td><td class="h3 is-err">22</td><td class="h4">84</td><td class="h0">0</td><td class="h1">1</td></tr>
+                <tr><th class="row-h">person</th><td class="h1">2</td><td class="h1">1</td><td class="h0">0</td><td class="h0">0</td><td class="h4">96</td><td class="h0">0</td></tr>
+                <tr><th class="row-h">vehicle</th><td class="h1">1</td><td class="h0">0</td><td class="h1">3</td><td class="h0">0</td><td class="h0">0</td><td class="h4">128</td></tr>
+              </tbody>
+            </table>
+            <div class="row gap-12 mt-12" style="font-size:10px;color:var(--text-tertiary);flex-wrap:wrap">
+              <span class="row gap-6"><i style="width:12px;height:10px;background:var(--heat-0);border:1px solid var(--border-hairline)"></i>0</span>
+              <span class="row gap-6"><i style="width:12px;height:10px;background:var(--heat-2)"></i>低</span>
+              <span class="row gap-6"><i style="width:12px;height:10px;background:var(--heat-4)"></i>高</span>
+              <span class="spacer"></span>
+              <span class="row gap-6"><i style="width:12px;height:10px;border:1px solid var(--warning-border);background:var(--warning-subtle)"></i>串扰 &gt; 10</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- loss 曲线 + 早停 -->
+        <section class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-chart"></use></svg>loss 与早停</div>
+            <span class="badge badge--warn"><svg class="ico"><use href="#i-stop"></use></svg>early stop ep 78</span>
+          </div>
+          <div class="panel__body" style="padding:10px 16px 14px">
+            <svg viewBox="0 0 480 160" style="width:100%;height:160px" role="img" aria-label="loss 曲线与早停位置">
+              <g stroke="var(--chart-grid)">
+                <line x1="40" y1="12" x2="460" y2="12"/><line x1="40" y1="52" x2="460" y2="52"/>
+                <line x1="40" y1="92" x2="460" y2="92"/><line x1="40" y1="132" x2="460" y2="132"/>
+              </g>
+              <line x1="367" y1="8" x2="367" y2="136" stroke="var(--warning)" stroke-dasharray="4 3"/>
+              <text x="362" y="8" text-anchor="end" font-size="9" fill="var(--warning-text)" font-family="ui-monospace,monospace">ep 78 · 20 轮无提升</text>
+              <polyline fill="none" stroke="var(--chart-1)" stroke-width="1.8" points="44,20 110,62 180,78 250,87 310,92 367,95"/>
+              <polyline fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-dasharray="5 3" points="44,12 110,54 180,72 250,82 310,88 367,91"/>
+              <circle cx="367" cy="95" r="2.6" fill="var(--chart-1)"/>
+              <g fill="var(--chart-axis)" font-size="9" font-family="ui-monospace,monospace">
+                <text x="34" y="15" text-anchor="end">3.1</text><text x="34" y="55" text-anchor="end">1.6</text><text x="34" y="95" text-anchor="end">1.1</text><text x="34" y="135" text-anchor="end">0.8</text>
+                <text x="44" y="152">1</text><text x="250" y="152" text-anchor="middle">50</text><text x="367" y="152" text-anchor="middle">78</text><text x="460" y="152" text-anchor="end">100</text>
+              </g>
+            </svg>
+            <div class="row gap-16 mt-6" style="font-size:10px;color:var(--text-tertiary)">
+              <span class="row gap-6"><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="var(--chart-1)" stroke-width="2"/></svg>train 0.95</span>
+              <span class="row gap-6"><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="5 3"/></svg>val 0.91</span>
+              <span class="spacer"></span>
+              <span>best ep <span class="num" style="color:var(--text-secondary)">78</span> · patience 20 触发</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 校准可靠性 -->
+        <section class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-quality"></use></svg>置信度校准 · reliability</div>
+            <span class="badge badge--pass">ECE 0.063 · 门槛 ≤ 0.10</span>
+          </div>
+          <div class="panel__body" style="padding:10px 16px 14px">
+            <svg viewBox="0 0 480 180" style="width:100%;height:180px" role="img" aria-label="置信度可靠性图">
+              <g stroke="var(--chart-grid)">
+                <line x1="40" y1="12" x2="460" y2="12"/><line x1="40" y1="57" x2="460" y2="57"/>
+                <line x1="40" y1="103" x2="460" y2="103"/><line x1="40" y1="150" x2="460" y2="150"/>
+              </g>
+              <line x1="61" y1="143" x2="439" y2="19" stroke="var(--text-muted)" stroke-dasharray="4 4"/>
+              <g fill="var(--chart-1)">
+                <rect x="48" y="139" width="26" height="11" rx="1"/>
+                <rect x="90" y="124" width="26" height="26" rx="1"/>
+                <rect x="132" y="113" width="26" height="37" rx="1"/>
+                <rect x="174" y="98" width="26" height="52" rx="1"/>
+                <rect x="216" y="82" width="26" height="68" rx="1"/>
+                <rect x="258" y="71" width="26" height="79" rx="1"/>
+                <rect x="300" y="59" width="26" height="91" rx="1"/>
+                <rect x="342" y="48" width="26" height="102" rx="1"/>
+                <rect x="384" y="37" width="26" height="113" rx="1"/>
+                <rect x="426" y="24" width="26" height="126" rx="1"/>
+              </g>
+              <g fill="var(--chart-axis)" font-size="9" font-family="ui-monospace,monospace">
+                <text x="34" y="15" text-anchor="end">1.0</text>
+                <text x="34" y="105" text-anchor="end">0.5</text>
+                <text x="34" y="153" text-anchor="end">0</text>
+                <text x="61" y="166" text-anchor="middle">.05</text>
+                <text x="229" y="166" text-anchor="middle">.5</text>
+                <text x="439" y="166" text-anchor="middle">.95</text>
+              </g>
+            </svg>
+            <div class="hint-11 mt-6">柱 = 实测准确率，虚线 = 完美校准。低分段（0.3–0.5）偏保守，高分段轻微过度自信。</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ TIDE 归因 ============ -->
+      <div class="g-main-side">
+        <section class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-filter"></use></svg>TIDE 误差归因</div>
+            <span class="hint-11">FP 100 例 / FN 100 例 · 按可修复性排序</span>
+          </div>
+          <div class="panel__body" style="padding:14px 16px">
+            <div class="tide">
+              <div>
+                <div class="tide__group__title">False Positive · 共 100</div>
+                <div class="tide__row">
+                  <span class="tide__label">Cls 分类错</span>
+                  <span class="tide__bar"><i class="tide__seg" style="width:42%;background:var(--tide-fp-cls)"></i></span>
+                  <span class="tide__num">42</span>
+                </div>
+                <div class="tide__row">
+                  <span class="tide__label">Loc 定位偏移</span>
+                  <span class="tide__bar"><i class="tide__seg" style="width:28%;background:var(--tide-fp-loc)"></i></span>
+                  <span class="tide__num">28</span>
+                </div>
+                <div class="tide__row">
+                  <span class="tide__label">Dupe 重复框</span>
+                  <span class="tide__bar"><i class="tide__seg" style="width:18%;background:var(--tide-fp-dupe)"></i></span>
+                  <span class="tide__num">18</span>
+                </div>
+                <div class="tide__row">
+                  <span class="tide__label">Bkg 背景误检</span>
+                  <span class="tide__bar"><i class="tide__seg" style="width:12%;background:var(--tide-fp-bkg)"></i></span>
+                  <span class="tide__num">12</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="tide__group__title">False Negative · 共 100</div>
+                <div class="tide__row">
+                  <span class="tide__label">Miss 整只漏标</span>
+                  <span class="tide__bar"><i class="tide__seg" style="width:61%;background:var(--tide-fn-miss)"></i></span>
+                  <span class="tide__num">61</span>
+                </div>
+                <div class="tide__row">
+                  <span class="tide__label">Loc 定位偏移</span>
+                  <span class="tide__bar"><i class="tide__seg" style="width:39%;background:var(--tide-fn-loc)"></i></span>
+                  <span class="tide__num">39</span>
+                </div>
+              </div>
+            </div>
+            <div class="hint-11 mt-12">FP 以分类错为主，指向 calf ↔ cattle 的类别边界；FN 以整只漏标为主，集中在遮挡与远景。</div>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-lightning"></use></svg>归因建议</div>
+          </div>
+          <div class="panel__body" style="padding:12px 16px">
+            <div class="stack" style="gap:10px">
+              <div>
+                <div class="row gap-6" style="font-size:12px;color:var(--text-primary)">
+                  <span class="badge badge--warn">P0</span>calf 与 cattle 边界收紧
+                </div>
+                <div class="hint-11 mt-4">18 例 cattle 被判成 calf，建议把 calf 的样本权重提到 1.4 再入训。</div>
+              </div>
+              <div>
+                <div class="row gap-6" style="font-size:12px;color:var(--text-primary)">
+                  <span class="badge badge--info">P1</span>trough ↔ feeder 串扰
+                </div>
+                <div class="hint-11 mt-4">22 例 trough 判成 feeder，两者在俯视图上高度重叠，建议补 40 张俯视 trough。</div>
+              </div>
+              <div>
+                <div class="row gap-6" style="font-size:12px;color:var(--text-primary)">
+                  <span class="badge badge--muted">P2</span>Miss 集中在远景遮挡
+                </div>
+                <div class="hint-11 mt-4">61 例漏标里 44 例在画面 y &lt; 0.3 的后排，建议提高 imgsz 到 768 复测一次。</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ============ 版本对比 ============ -->
+      <section class="panel panel--flush">
+        <div class="panel__head">
+          <div class="panel__title"><svg class="ico"><use href="#i-list-view"></use></svg>版本对比 · #1042 vs #1031</div>
+          <span class="hint-11">同金标准集 · 同 eval_backend · McNemar 配对检验</span>
+        </div>
+        <table class="data">
+          <colgroup><col style="width:180px"><col style="width:104px"><col style="width:104px"><col style="width:96px"><col style="width:120px"><col></colgroup>
+          <thead>
+            <tr><th>指标</th><th class="num">#1042</th><th class="num">#1031</th><th class="num">Δ</th><th class="num">95% CI</th><th>判读</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>mAP50-95</td><td class="num">0.671</td><td class="num">0.640</td>
+              <td class="num delta-up">+0.031</td><td class="num">[+0.008, +0.054]</td>
+              <td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>提升</span></td>
+            </tr>
+            <tr>
+              <td>mAP50</td><td class="num">0.883</td><td class="num">0.864</td>
+              <td class="num delta-up">+0.019</td><td class="num">[+0.004, +0.036]</td>
+              <td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>提升</span></td>
+            </tr>
+            <tr>
+              <td>Precision</td><td class="num">0.902</td><td class="num">0.913</td>
+              <td class="num delta-down">−0.011</td><td class="num">[−0.028, +0.006]</td>
+              <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>CI 覆盖 0</span></td>
+            </tr>
+            <tr>
+              <td>Recall</td><td class="num">0.847</td><td class="num">0.802</td>
+              <td class="num delta-up">+0.045</td><td class="num">[+0.019, +0.071]</td>
+              <td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>提升</span></td>
+            </tr>
+            <tr>
+              <td>calf AP</td><td class="num">0.498</td><td class="num">0.512</td>
+              <td class="num delta-down">−0.014</td><td class="num">[−0.052, +0.024]</td>
+              <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>关注</span></td>
+            </tr>
+            <tr>
+              <td>ECE</td><td class="num">0.063</td><td class="num">0.071</td>
+              <td class="num delta-up">−0.008</td><td class="num">—</td>
+              <td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>更稳</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="panel__foot">
+          <span class="hint-11">McNemar 检验：<span class="num">p = 0.21</span>（n = 1,204）· 结论：不显著，但 AP 未退化，放行</span>
+          <span class="spacer"></span>
+          <a class="link" href="golden.html">查看金标准集 →</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

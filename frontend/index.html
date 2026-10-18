@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>MarkFlow · 智能标注与训练</title>
+    <meta name="viewport" content="width=1440" />
+    <!-- 设计系统：MarkFlow Graphite v1.0（dark-first · hairline · tabular numerals） -->
+    <!-- 主题/语言预置：防闪白，与 src/stores/ui.ts 的 localStorage 键（mf-theme / mf-locale）保持一致 -->
+    <script>
+      try {
+        var t = localStorage.getItem('mf-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('mf-locale');
+        if (l === 'en-US') document.documentElement.setAttribute('lang', l);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+# ============================================================
+# MarkFlow backend · M1+M2 运行依赖锁定清单（设计文档 §6.1）
+# 注意：按任务分批安装（见 README「依赖分批安装」），不要一次性解析 torch。
+#   T01 子集：fastapi / uvicorn[standard] / pydantic-settings / SQLAlchemy / alembic / psycopg[binary]
+#   pip 镜像：pip install -i https://mirrors.aliyun.com/pypi/simple/ -r requirements.txt
+# ============================================================
+
+# --- Web 框架与服务 ---
+fastapi>=0.115,<1.0              # REST + SSE 框架
+uvicorn[standard]>=0.30,<1.0     # ASGI 服务器（单进程部署约束）
+python-multipart>=0.0.9          # 表单/文件上传
+aiofiles>=24.1                   # 异步文件 IO（下载/大文件）
+
+# --- 数据层 ---
+SQLAlchemy>=2.0.30,<3.0          # ORM（Mapped 类型注解 + 2.0 风格）
+alembic>=1.13,<2.0               # 迁移（autogenerate + 版本链）
+psycopg[binary]>=3.2,<4.0        # PostgreSQL 驱动
+
+# --- 配置与校验 ---
+pydantic>=2.7,<3.0               # DTO
+pydantic-settings>=2.3,<3.0      # 环境变量配置
+
+# --- 安全 ---
+pyjwt>=2.8,<3.0                  # JWT 签发/校验
+bcrypt>=4.1,<5.0                 # 密码哈希（直接调用，免 passlib 版本噪音）
+
+# --- 工具 ---
+httpx>=0.27                      # 权重下载（镜像源）+ 测试客户端
+loguru>=0.7                      # 结构化日志（可选；否则用 core/logging.py 标准库）
+
+# --- 图像与几何 ---
+pillow>=10.4                     # 图片解码/宽高/缩略图
+numpy>=2.0                      # 数值基础（3.13 无 1.26 wheel，已放宽至 >=2.0）
+opencv-python-headless>=4.10     # 图像处理/几何（headless 免 GUI 依赖）
+pycocotools>=2.0.7               # COCO 导入导出/评估（最小闭环 AP）
+lxml>=5.2                        # Pascal VOC XML
+
+# --- 模型推理（GPU 紧缩模式；训练依赖见下方 M3 块）---
+torch>=2.4,<2.6                  # CUDA 12.1 轮次；8GB 显存紧缩策略见设计 §1.5
+transformers>=4.44,<5.0          # Rex-Omni-3B VLM 推理
+accelerate>=0.33                 # 模型加载/设备管理
+sam2>=1.1                        # SAM2.1 官方包（或按适配层要求固定 commit）
+autodistill>=0.6.0               # 引擎集成（CaptionOntology + BaseModel 接口；冲突则走设计 §1.4 兜底）
+
+# --- M3 追加依赖（训练队列/AutoPipeline 落地时安装，本次不装）---
+# ultralytics>=8.3,<9.0          # YOLO v8/v11/v26 训练与推理（与 torch 版本联动）

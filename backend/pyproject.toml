@@ -1,0 +1,69 @@
+[project]
+name = "markflow-backend"
+version = "0.1.0"
+description = "MarkFlow · YOLO 智能标注与训练工具后端（FastAPI + SQLAlchemy 2.0 + Alembic）"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.30,<1.0",
+    "python-multipart>=0.0.9",
+    "aiofiles>=24.1",
+    "SQLAlchemy>=2.0.30,<3.0",
+    "alembic>=1.13,<2.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "pydantic>=2.7,<3.0",
+    "pydantic-settings>=2.3,<3.0",
+    "pyjwt>=2.8,<3.0",
+    "bcrypt>=4.1,<5.0",
+    "httpx>=0.27",
+    "loguru>=0.7",
+    "pillow>=10.4",
+    "numpy>=2.0",                      # 数值基础（3.13 无 1.26 wheel，须 >=2.0）
+    "opencv-python-headless>=4.10",
+    "pycocotools>=2.0.7",
+    "lxml>=5.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+
+# ------------------------------------------------------------
+# uv（后端 Python 运行环境唯一管理工具；约定见 README「后端」节与设计文档 §6.1）
+# ------------------------------------------------------------
+[tool.uv]
+index-url = "https://mirrors.aliyun.com/pypi/simple/"
+
+# ------------------------------------------------------------
+# Ruff（lint + format 合一）
+# ------------------------------------------------------------
+[tool.ruff]
+target-version = "py313"
+# 120：中文注释与 Alembic autogenerate 产物的现实行宽（默认 100 误报过多）
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = [
+    "B008",  # 函数调用作为默认值（FastAPI Depends 惯用法，后续任务会用到）
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.lint.per-file-ignores]
+# Alembic autogenerate 产物：长注释行由生成器决定，不手工回改
+"migrations/versions/*" = ["E501"]
+
+# ------------------------------------------------------------
+# Pytest
+# ------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+# 禁 cacheprovider：工作区目录 .pytest_cache 创建受权限限制（WinError 5）
+addopts = "-q -p no:cacheprovider"

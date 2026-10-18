@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>用户成员 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="users">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">用户成员</h1>
+          <div class="page-sub">
+            <span>JWT 认证 · RBAC 角色 · 项目级隔离</span>
+            <span class="muted">·</span>
+            <span>用户 <span class="num">7</span> · 启用 <span class="num">6</span> · 禁用 <span class="num">1</span></span>
+            <span class="muted">·</span>
+            <span>待邀请 <span class="num">3</span></span>
+            <span class="muted">·</span>
+            <span>当前登录 林清越（标注员 · 质量工程师）</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>导出成员</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-plus"></use></svg>新建用户</button>
+        </div>
+      </div>
+
+      <!-- ============ 用户管理 ============ -->
+      <section class="panel panel--flush mt-16">
+        <div class="panel__head">
+          <div class="panel__title"><svg class="ico"><use href="#i-users"></use></svg>用户管理</div>
+          <div class="search" style="width:230px;margin-left:10px">
+            <svg class="ico ico--14"><use href="#i-search"></use></svg>
+            <input class="search__input" type="text" placeholder="搜索用户名" aria-label="搜索用户">
+          </div>
+          <span class="spacer"></span>
+          <div class="filter-chips">
+            <button class="chip is-active focus-ring" type="button">全部 <span class="num">7</span></button>
+            <button class="chip focus-ring" type="button">启用 <span class="num">6</span></button>
+            <button class="chip focus-ring" type="button">禁用 <span class="num">1</span></button>
+          </div>
+        </div>
+        <div>
+          <div class="u-row u-row--head">
+            <span>用户</span><span>全局角色</span><span>状态</span><span>最近登录</span><span class="ta-r">操作</span>
+          </div>
+
+          <div class="u-row">
+            <span class="u-cell">
+              <span class="avatar avatar--24">LQ</span>
+              <span style="min-width:0">
+                <span class="u-name">林清越</span>
+                <span class="u-mail">linqingyue@sciherd.com</span>
+              </span>
+            </span>
+            <span class="row gap-4"><span class="role-tag">标注员</span><span class="role-tag role-tag--quality">质量工程师</span></span>
+            <span><span class="badge badge--st-succeeded"><i class="dot dot--success"></i>启用</span></span>
+            <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:44</span>
+            <span class="row-actions ta-r">
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">编辑</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">分配角色</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">禁用</button>
+            </span>
+          </div>
+
+          <div class="u-row">
+            <span class="u-cell">
+              <span class="avatar avatar--24">ZW</span>
+              <span style="min-width:0">
+                <span class="u-name">周唯</span>
+                <span class="u-mail">zhouwei@sciherd.com</span>
+              </span>
+            </span>
+            <span class="row gap-4"><span class="role-tag role-tag--quality">质量工程师</span></span>
+            <span><span class="badge badge--st-succeeded"><i class="dot dot--success"></i>启用</span></span>
+            <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 22:06</span>
+            <span class="row-actions ta-r">
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">编辑</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">分配角色</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">禁用</button>
+            </span>
+          </div>
+
+          <div class="u-row">
+            <span class="u-cell">
+              <span class="avatar avatar--24">ZR</span>
+              <span style="min-width:0">
+                <span class="u-name">赵然</span>
+                <span class="u-mail">zhaoran@sciherd.com</span>
+              </span>
+            </span>
+            <span class="row gap-4"><span class="role-tag role-tag--reviewer">审核员</span></span>
+            <span><span class="badge badge--st-succeeded"><i class="dot dot--success"></i>启用</span></span>
+            <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-16 15:48</span>
+            <span class="row-actions ta-r">
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">编辑</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">分配角色</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">禁用</button>
+            </span>
+          </div>
+
+          <div class="u-row">
+            <span class="u-cell">
+              <span class="avatar avatar--24">WJ</span>
+              <span style="min-width:0">
+                <span class="u-name">吴江</span>
+                <span class="u-mail">wujiang@sciherd.com</span>
+              </span>
+            </span>
+            <span class="row gap-4"><span class="role-tag role-tag--trainer">训练员</span></span>
+            <span><span class="badge badge--st-succeeded"><i class="dot dot--success"></i>启用</span></span>
+            <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 19:32</span>
+            <span class="row-actions ta-r">
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">编辑</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">分配角色</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">禁用</button>
+            </span>
+          </div>
+
+          <div class="u-row">
+            <span class="u-cell">
+              <span class="avatar avatar--24">CM</span>
+              <span style="min-width:0">
+                <span class="u-name">陈默</span>
+                <span class="u-mail">chenmo@sciherd.com</span>
+              </span>
+            </span>
+            <span class="row gap-4"><span class="role-tag">标注员</span></span>
+            <span><span class="badge badge--st-succeeded"><i class="dot dot--success"></i>启用</span></span>
+            <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 20:12</span>
+            <span class="row-actions ta-r">
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">编辑</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">分配角色</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">禁用</button>
+            </span>
+          </div>
+
+          <div class="u-row">
+            <span class="u-cell">
+              <span class="avatar avatar--24">HX</span>
+              <span style="min-width:0">
+                <span class="u-name">何叙</span>
+                <span class="u-mail">hexu@sciherd.com</span>
+              </span>
+            </span>
+            <span class="row gap-4"><span class="role-tag role-tag--admin">管理员</span></span>
+            <span><span class="badge badge--st-succeeded"><i class="dot dot--success"></i>启用</span></span>
+            <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-18 09:04</span>
+            <span class="row-actions ta-r">
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">编辑</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">分配角色</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">禁用</button>
+            </span>
+          </div>
+
+          <div class="u-row">
+            <span class="u-cell">
+              <span class="avatar avatar--24" style="opacity:.5">ZY</span>
+              <span style="min-width:0">
+                <span class="u-name" style="color:var(--text-tertiary)">郑野</span>
+                <span class="u-mail">zhengye@sciherd.com</span>
+              </span>
+            </span>
+            <span class="row gap-4"><span class="role-tag" style="opacity:.6">标注员</span></span>
+            <span><span class="badge badge--neutral"><i class="dot dot--muted"></i>禁用</span></span>
+            <span class="num" style="font-size:11px;color:var(--text-muted)">09-28 11:20</span>
+            <span class="row-actions ta-r">
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">编辑</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">分配角色</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button">启用</button>
+            </span>
+          </div>
+        </div>
+        <div class="panel__foot">
+          <span class="hint-11">禁用用户保留历史标注与审核留痕；<span class="mono">user.status = 0</span>，refresh token 即时失效。</span>
+        </div>
+      </section>
+
+      <div class="g-main-side mt-16">
+
+        <!-- ============ 左：项目成员 + 待处理邀请 ============ -->
+        <div class="stack stack--16">
+
+          <!-- 项目成员 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-project"></use></svg>项目成员 · 畜牧-牛只检测</div>
+              <span class="hint-11">项目内角色优先级高于全局角色</span>
+              <span class="spacer"></span>
+              <button class="btn btn--sm focus-ring" type="button"><svg class="ico"><use href="#i-plus"></use></svg>添加成员</button>
+            </div>
+            <table class="data">
+              <colgroup><col><col style="width:172px"><col style="width:112px"><col style="width:120px"><col style="width:64px"></colgroup>
+              <thead>
+                <tr><th>成员</th><th>项目内角色</th><th class="num">本周产出</th><th>加入时间</th><th class="ta-r">操作</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="row gap-8"><span class="avatar avatar--20">LQ</span><span>林清越</span></span></td>
+                  <td><select class="select select--sm" aria-label="项目内角色"><option>ANNOTATOR</option><option>REVIEWER</option><option selected>QUALITY_ENGINEER</option><option>TRAINER</option><option>ADMIN</option></select></td>
+                  <td class="num">1,284 框</td>
+                  <td class="num" style="color:var(--text-tertiary)">09-02</td>
+                  <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">移除</button></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-8"><span class="avatar avatar--20">CM</span><span>陈默</span></span></td>
+                  <td><select class="select select--sm" aria-label="项目内角色"><option selected>ANNOTATOR</option><option>REVIEWER</option><option>QUALITY_ENGINEER</option><option>TRAINER</option><option>ADMIN</option></select></td>
+                  <td class="num">1,046 框</td>
+                  <td class="num" style="color:var(--text-tertiary)">09-02</td>
+                  <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">移除</button></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-8"><span class="avatar avatar--20">ZR</span><span>赵然</span></span></td>
+                  <td><select class="select select--sm" aria-label="项目内角色"><option>ANNOTATOR</option><option selected>REVIEWER</option><option>QUALITY_ENGINEER</option><option>TRAINER</option><option>ADMIN</option></select></td>
+                  <td class="num">审核 862</td>
+                  <td class="num" style="color:var(--text-tertiary)">09-05</td>
+                  <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">移除</button></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-8"><span class="avatar avatar--20">ZW</span><span>周唯</span></span></td>
+                  <td><select class="select select--sm" aria-label="项目内角色"><option>ANNOTATOR</option><option>REVIEWER</option><option selected>QUALITY_ENGINEER</option><option>TRAINER</option><option>ADMIN</option></select></td>
+                  <td class="num">仲裁 12</td>
+                  <td class="num" style="color:var(--text-tertiary)">09-12</td>
+                  <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">移除</button></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-8"><span class="avatar avatar--20">WJ</span><span>吴江</span></span></td>
+                  <td><select class="select select--sm" aria-label="项目内角色"><option>ANNOTATOR</option><option>REVIEWER</option><option>QUALITY_ENGINEER</option><option selected>TRAINER</option><option>ADMIN</option></select></td>
+                  <td class="num">训练 9 次</td>
+                  <td class="num" style="color:var(--text-tertiary)">09-18</td>
+                  <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">移除</button></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-8"><span class="avatar avatar--20">HX</span><span>何叙</span></span></td>
+                  <td><select class="select select--sm" aria-label="项目内角色"><option>ANNOTATOR</option><option>REVIEWER</option><option>QUALITY_ENGINEER</option><option>TRAINER</option><option selected>ADMIN</option></select></td>
+                  <td class="num">—</td>
+                  <td class="num" style="color:var(--text-tertiary)">09-02</td>
+                  <td class="ta-r"><span class="hint-11">所有者</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="panel__foot">
+              <span class="hint-11">成员仅在所属项目内读写数据；跨项目路径不可访问。</span>
+            </div>
+          </section>
+
+          <!-- 待处理邀请 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-user"></use></svg>待处理邀请</div>
+              <span class="spacer"></span>
+              <button class="btn btn--sm focus-ring" type="button"><svg class="ico"><use href="#i-plus"></use></svg>邀请成员</button>
+            </div>
+            <div>
+              <div class="iv-row iv-row--head">
+                <span>被邀请人</span><span>邀请角色</span><span>发出人 / 时间</span><span>有效期</span><span class="ta-r">操作</span>
+              </div>
+
+              <div class="iv-row">
+                <span class="u-cell">
+                  <span class="avatar avatar--24">SD</span>
+                  <span style="min-width:0">
+                    <span class="u-name">孙棣</span>
+                    <span class="u-mail">sunli@sciherd.com</span>
+                  </span>
+                </span>
+                <span class="row gap-6"><span class="role-tag role-tag--reviewer">REVIEWER</span><span class="hint-11">审核员</span></span>
+                <span style="font-size:12px;color:var(--text-secondary)">何叙 · <span class="num" style="font-size:11px">10-16 14:20</span></span>
+                <span class="row gap-6"><span class="num" style="font-size:11px;color:var(--text-secondary)">7 天</span><span class="badge badge--st-draft">待接受</span></span>
+                <span class="iv-act">
+                  <button class="btn btn--sm btn--ghost focus-ring" type="button">重发</button>
+                  <button class="btn btn--sm btn--ghost focus-ring" type="button">撤销</button>
+                </span>
+              </div>
+
+              <div class="iv-row">
+                <span class="u-cell">
+                  <span class="avatar avatar--24">HQ</span>
+                  <span style="min-width:0">
+                    <span class="u-name">韩青</span>
+                    <span class="u-mail">hanqing@sciherd.com</span>
+                  </span>
+                </span>
+                <span class="row gap-6"><span class="role-tag">ANNOTATOR</span><span class="hint-11">标注员</span></span>
+                <span style="font-size:12px;color:var(--text-secondary)">何叙 · <span class="num" style="font-size:11px">10-17 09:15</span></span>
+                <span class="row gap-6"><span class="num" style="font-size:11px;color:var(--text-secondary)">7 天</span><span class="badge badge--st-draft">待接受</span></span>
+                <span class="iv-act">
+                  <button class="btn btn--sm btn--ghost focus-ring" type="button">重发</button>
+                  <button class="btn btn--sm btn--ghost focus-ring" type="button">撤销</button>
+                </span>
+              </div>
+
+              <div class="iv-row">
+                <span class="u-cell">
+                  <span class="avatar avatar--24">LY</span>
+                  <span style="min-width:0">
+                    <span class="u-name">罗一</span>
+                    <span class="u-mail">luoyi@sciherd.com</span>
+                  </span>
+                </span>
+                <span class="row gap-6"><span class="role-tag role-tag--trainer">TRAINER</span><span class="hint-11">训练员</span></span>
+                <span style="font-size:12px;color:var(--text-secondary)">何叙 · <span class="num" style="font-size:11px">10-17 16:40</span></span>
+                <span class="row gap-6"><span class="num" style="font-size:11px;color:var(--text-secondary)">7 天</span><span class="badge badge--st-draft">待接受</span></span>
+                <span class="iv-act">
+                  <button class="btn btn--sm btn--ghost focus-ring" type="button">重发</button>
+                  <button class="btn btn--sm btn--ghost focus-ring" type="button">撤销</button>
+                </span>
+              </div>
+            </div>
+            <div class="panel__foot">
+              <span class="hint-11">邀请链接 <span class="num">7</span> 天有效；被邀请人接受后按「项目内角色」加入，全局角色由管理员另行分配。</span>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ============ 右：登录与安全 + 最近权限变更 ============ -->
+        <div class="stack stack--16">
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-lock"></use></svg>登录与安全</div></div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack stack--12">
+                <div class="kv-line"><span class="kv-line__k">access token</span><span class="kv-line__v"><span class="num">15</span> 分钟 · JWT</span></div>
+                <div class="kv-line"><span class="kv-line__k">refresh token</span><span class="kv-line__v"><span class="num">7</span> 天 · 可吊销</span></div>
+                <div class="kv-line"><span class="kv-line__k">密码存储</span><span class="kv-line__v">bcrypt</span></div>
+                <div class="kv-line"><span class="kv-line__k">refresh 存库</span><span class="kv-line__v">sha256 摘要 · 明文不落库</span></div>
+                <div class="kv-line"><span class="kv-line__k">当前活跃会话</span><span class="kv-line__v"><span class="num">2</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">已吊销 token</span><span class="kv-line__v"><span class="num">14</span></span></div>
+              </div>
+              <div class="row gap-8 mt-12">
+                <a class="btn btn--sm btn--ghost focus-ring" href="login.html"><svg class="ico"><use href="#i-user"></use></svg>查看登录页</a>
+                <button class="btn btn--sm btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-refresh"></use></svg>吊销全部</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel panel--flush">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-clock"></use></svg>最近权限变更</div></div>
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="vtl">
+                <div class="vtl-item">
+                  <div class="vtl-t">林清越 获得项目内 QUALITY_ENGINEER</div>
+                  <div class="vtl-m">何叙 · 10-15 14:02 · 开通金标准集构建权限</div>
+                </div>
+                <div class="vtl-item">
+                  <div class="vtl-t">郑野 被禁用</div>
+                  <div class="vtl-m">何叙 · 09-28 11:20 · 离职，标注与审核留痕保留</div>
+                </div>
+                <div class="vtl-item">
+                  <div class="vtl-t">周唯 加入项目（质量工程师）</div>
+                  <div class="vtl-m">何叙 · 09-12 09:40</div>
+                </div>
+                <div class="vtl-item">
+                  <div class="vtl-t">项目创建 · 所有者 何叙</div>
+                  <div class="vtl-m">09-02 10:12 · task_type = detection 已锁定</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+      <!-- ============ 操作审计日志 ============ -->
+      <section class="panel panel--flush mt-16">
+        <div class="panel__head">
+          <div class="panel__title"><svg class="ico"><use href="#i-review"></use></svg>操作审计日志</div>
+          <span class="spacer"></span>
+          <div class="filter-chips">
+            <button class="chip is-active focus-ring" type="button">全部</button>
+            <button class="chip focus-ring" type="button">认证</button>
+            <button class="chip focus-ring" type="button">审核</button>
+            <button class="chip focus-ring" type="button">训练</button>
+            <button class="chip focus-ring" type="button">成员</button>
+          </div>
+        </div>
+        <table class="data">
+          <colgroup><col style="width:112px"><col style="width:96px"><col style="width:88px"><col style="width:160px"><col><col style="width:124px"></colgroup>
+          <thead>
+            <tr><th>时间</th><th>操作者</th><th>模块</th><th>动作</th><th>对象</th><th>结果</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-18 09:04</td>
+              <td>何叙</td>
+              <td class="hint-11">认证</td>
+              <td>登录成功</td>
+              <td>—</td>
+              <td><span class="mono" style="font-size:11px;color:var(--text-secondary)">10.0.0.4</span></td>
+            </tr>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-17 22:06</td>
+              <td>周唯</td>
+              <td class="hint-11">审核</td>
+              <td>驳回批次</td>
+              <td>#B1031 · 类别误标</td>
+              <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>已留痕</span></td>
+            </tr>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-17 20:31</td>
+              <td>吴江</td>
+              <td class="hint-11">训练</td>
+              <td>入队训练</td>
+              <td>exp-0142 · 快照 v12</td>
+              <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>已锁定</span></td>
+            </tr>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-17 19:32</td>
+              <td>赵然</td>
+              <td class="hint-11">审核</td>
+              <td>通过批次</td>
+              <td>#B1030 · 862 框</td>
+              <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>已留痕</span></td>
+            </tr>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-17 16:40</td>
+              <td>何叙</td>
+              <td class="hint-11">成员</td>
+              <td>发出邀请</td>
+              <td><span class="mono" style="font-size:11px;color:var(--text-secondary)">luoyi@sciherd.com</span><span class="muted"> · </span><span class="mono" style="font-size:11px;color:var(--text-tertiary)">TRAINER</span></td>
+              <td><span class="badge badge--st-draft">待接受</span></td>
+            </tr>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-17 09:15</td>
+              <td>何叙</td>
+              <td class="hint-11">成员</td>
+              <td>发出邀请</td>
+              <td><span class="mono" style="font-size:11px;color:var(--text-secondary)">hanqing@sciherd.com</span><span class="muted"> · </span><span class="mono" style="font-size:11px;color:var(--text-tertiary)">ANNOTATOR</span></td>
+              <td><span class="badge badge--st-draft">待接受</span></td>
+            </tr>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-16 14:20</td>
+              <td>何叙</td>
+              <td class="hint-11">成员</td>
+              <td>发出邀请</td>
+              <td><span class="mono" style="font-size:11px;color:var(--text-secondary)">sunli@sciherd.com</span><span class="muted"> · </span><span class="mono" style="font-size:11px;color:var(--text-tertiary)">REVIEWER</span></td>
+              <td><span class="badge badge--st-draft">待接受</span></td>
+            </tr>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-15 14:02</td>
+              <td>何叙</td>
+              <td class="hint-11">成员</td>
+              <td>分配项目内角色</td>
+              <td>林清越 → <span class="mono" style="font-size:11px;color:var(--text-secondary)">QUALITY_ENGINEER</span></td>
+              <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>已生效</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="panel__foot">
+          <span class="hint-11">血缘与审计数据不随逻辑删除清理（保留期 ≥ 1 年，或项目归档后 1 年）。</span>
+          <span class="spacer"></span>
+          <span class="hint-11">列表仅显示最近 8 条</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

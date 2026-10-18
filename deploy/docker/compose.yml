@@ -1,0 +1,36 @@
+# ============================================================
+# MarkFlow 拓扑 A 开发编排（设计 §2.3）
+# 默认只起 PostgreSQL（后端本机跑，GPU 直连）；卷持久化 + 健康检查。
+# 用法：
+#   docker compose -f deploy/docker/compose.yml up -d
+#   docker exec markflow-postgres pg_isready -U markflow -d markflow
+# 连接串（backend/.env）：
+#   postgresql+psycopg://markflow:markflow@localhost:5433/markflow
+# 注：宿主机 5432 已被本机其他项目容器占用，故映射到 5433；
+#     若 5432 空闲，可将端口映射与连接串一并改回 5432。
+# ============================================================
+
+services:
+  postgres:
+    # PostgreSQL 15+（本机镜像源对 alpine 变体拉取异常，采用标准镜像；两者均满足设计要求）
+    image: postgres:16
+    container_name: markflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: markflow
+      POSTGRES_PASSWORD: markflow
+      POSTGRES_DB: markflow
+      TZ: UTC
+    ports:
+      - "5433:5432"
+    volumes:
+      - markflow-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U markflow -d markflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  markflow-pgdata:

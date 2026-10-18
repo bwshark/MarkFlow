@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>文件管理 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="files">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">文件管理</h1>
+          <div class="page-sub">
+            <span>项目内素材与产物浏览、上传、下载</span>
+            <span class="muted">·</span>
+            <span>根目录 <span class="mono">/projects/12-cattle-det/</span></span>
+            <span class="muted">·</span>
+            <span>已用 <span class="num">128.4</span> / <span class="num">200</span> GB</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>下载选中</button>
+          <a class="btn btn--primary focus-ring" href="upload.html"><svg class="ico"><use href="#i-upload"></use></svg>上传</a>
+        </div>
+      </div>
+
+      <!-- ============ 路径 + 工具栏 ============ -->
+      <div class="filterbar mt-16">
+        <div class="ft-crumb">
+          <a class="link" href="#">项目根</a>
+          <svg class="ico ico--12" style="color:var(--text-muted)"><use href="#i-chevron-right"></use></svg>
+          <a class="link" href="#">datasets</a>
+          <svg class="ico ico--12" style="color:var(--text-muted)"><use href="#i-chevron-right"></use></svg>
+          <b>现场采集-v3</b>
+          <span class="badge badge--muted" style="margin-left:4px"><svg class="ico"><use href="#i-lock"></use></svg>v12 已冻结</span>
+        </div>
+        <div class="search" style="margin-left:auto;width:220px">
+          <svg class="ico ico--14"><use href="#i-search"></use></svg>
+          <input class="search__input" type="text" value="frame_024" aria-label="搜索文件">
+        </div>
+        <div class="seg seg--xs" role="group" aria-label="视图">
+          <button class="seg__btn is-active focus-ring" type="button" title="列表"><svg class="ico ico--12"><use href="#i-list-view"></use></svg></button>
+          <button class="seg__btn focus-ring" type="button" title="网格"><svg class="ico ico--12"><use href="#i-grid-view"></use></svg></button>
+        </div>
+        <button class="btn btn--sm btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-plus"></use></svg>新建文件夹</button>
+      </div>
+
+      <div class="g-main-side mt-12">
+
+        <!-- ============ 左：文件列表 ============ -->
+        <section class="panel panel--flush">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-folder"></use></svg>现场采集-v3</div>
+            <span class="hint-11"><span class="num">8,432</span> 项 · 目录 <span class="num">4</span> · 文件 <span class="num">8,428</span></span>
+            <span class="spacer"></span>
+            <div class="filter-chips">
+              <button class="chip is-active focus-ring" type="button">全部</button>
+              <button class="chip focus-ring" type="button">图片</button>
+              <button class="chip focus-ring" type="button">标注</button>
+              <button class="chip focus-ring" type="button">快照</button>
+            </div>
+          </div>
+          <div>
+            <div class="ft-row ft-row--head">
+              <span></span><span>名称</span><span class="ta-r">大小</span><span>修改时间</span><span>指纹 / 归属</span>
+            </div>
+
+            <div class="ft-row"><span></span>
+              <span class="ft-name"><svg class="ico ico--14" style="color:var(--text-muted)"><use href="#i-folder"></use></svg><span class="hint-11">上级目录</span></span>
+              <span></span><span></span><span></span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--chart-1)"><use href="#i-folder"></use></svg></span>
+              <span class="ft-name ft-name--dir"><span>images/</span></span>
+              <span class="num ta-r" style="font-size:11px">82.1 GB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:38</span>
+              <span class="hint-11"><span class="num">8,420</span> 张 · 上传者 林清越</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--chart-1)"><use href="#i-folder"></use></svg></span>
+              <span class="ft-name ft-name--dir"><span>labels/</span></span>
+              <span class="num ta-r" style="font-size:11px">96.4 MB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:52</span>
+              <span class="hint-11"><span class="num">8,420</span> 个 · 随快照冻结</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--chart-1)"><use href="#i-folder"></use></svg></span>
+              <span class="ft-name ft-name--dir"><span>keyframes/</span></span>
+              <span class="num ta-r" style="font-size:11px">412 MB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 20:12</span>
+              <span class="hint-11"><span class="num">216</span> 帧 · 来自 barn_cam03</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--chart-1)"><use href="#i-folder"></use></svg></span>
+              <span class="ft-name ft-name--dir"><span>quarantine/</span></span>
+              <span class="num ta-r" style="font-size:11px">1.8 GB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 22:04</span>
+              <span class="hint-11" style="color:var(--warning-text)"><span class="num">69</span> 张 · 噪声隔离，不入训</span>
+            </div>
+
+            <div class="ft-row is-selected">
+              <span><svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-file"></use></svg></span>
+              <span class="ft-name"><span class="ft-ind"></span><span>barn_frame_02418.jpg</span></span>
+              <span class="num ta-r" style="font-size:11px">1.42 MB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:38</span>
+              <span class="num hint-11">fp 4d18a7c3e9b0</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-file"></use></svg></span>
+              <span class="ft-name"><span class="ft-ind"></span><span>barn_frame_02419.jpg</span></span>
+              <span class="num ta-r" style="font-size:11px">1.38 MB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:38</span>
+              <span class="num hint-11">fp 8c2f04be6a15</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-file"></use></svg></span>
+              <span class="ft-name"><span class="ft-ind"></span><span>barn_frame_02420.jpg</span></span>
+              <span class="num ta-r" style="font-size:11px">1.51 MB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:38</span>
+              <span class="num hint-11">fp 1b93d7e05c42</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-file"></use></svg></span>
+              <span class="ft-name"><span class="ft-ind"></span><span>dataset.yaml</span></span>
+              <span class="num ta-r" style="font-size:11px">1.2 KB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:12</span>
+              <span class="hint-11">6 类 · train/val/test 路径</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-file"></use></svg></span>
+              <span class="ft-name"><span class="ft-ind"></span><span>classes.txt</span></span>
+              <span class="num ta-r" style="font-size:11px">84 B</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-15 14:02</span>
+              <span class="hint-11">schema v3 · 冻结</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-file"></use></svg></span>
+              <span class="ft-name"><span class="ft-ind"></span><span>manifest_v12.json</span></span>
+              <span class="num ta-r" style="font-size:11px">2.4 MB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:54</span>
+              <span class="num hint-11">fp a3f9c2e14d7b</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-file"></use></svg></span>
+              <span class="ft-name"><span class="ft-ind"></span><span>train.txt</span></span>
+              <span class="num ta-r" style="font-size:11px">412 KB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:54</span>
+              <span class="hint-11"><span class="num">6,728</span> 行 · 8:1:1</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-file"></use></svg></span>
+              <span class="ft-name"><span class="ft-ind"></span><span>val.txt</span></span>
+              <span class="num ta-r" style="font-size:11px">52 KB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:54</span>
+              <span class="hint-11"><span class="num">846</span> 行</span>
+            </div>
+
+            <div class="ft-row">
+              <span><svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-file"></use></svg></span>
+              <span class="ft-name"><span class="ft-ind"></span><span>test.txt</span></span>
+              <span class="num ta-r" style="font-size:11px">52 KB</span>
+              <span class="num" style="font-size:11px;color:var(--text-tertiary)">10-17 21:54</span>
+              <span class="hint-11"><span class="num">846</span> 行 · 含金标准 <span class="num">120</span> 张隔离标记</span>
+            </div>
+          </div>
+          <div class="panel__foot">
+            <span class="hint-11">金标准样本在 train/val/test 划分中默认排除，文件仍在 images/ 内，靠 <span class="mono">is_golden</span> 标记隔离。</span>
+          </div>
+        </section>
+
+        <!-- ============ 右：预览 + 目录占用 ============ -->
+        <div class="stack">
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-eye"></use></svg>预览</div>
+              <span class="badge badge--muted">barn_frame_02418.jpg</span>
+            </div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div style="position:relative;height:150px;overflow:hidden;border-radius:var(--radius-sm);border:1px solid var(--border-hairline)">
+                <img class="frame-img" src="assets/img/frame-01.png" alt="barn_frame_02418"
+                     style="width:100%;height:112%;object-fit:cover;object-position:50% 0;transform:scale(1.18);transform-origin:34% 34%">
+              </div>
+              <div class="stack stack--12 mt-12">
+                <div class="kv-line"><span class="kv-line__k">尺寸</span><span class="kv-line__v"><span class="num">1920 × 1080</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">大小</span><span class="kv-line__v"><span class="num">1.42 MB</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">SHA-256</span><span class="kv-line__v num" style="font-size:11px">4d18a7c3e9b0…</span></div>
+                <div class="kv-line"><span class="kv-line__k">标注</span><span class="kv-line__v"><span class="num">7</span> 框 · cattle 4 · calf 2 · trough 1</span></div>
+                <div class="kv-line"><span class="kv-line__k">所属快照</span><span class="kv-line__v">v12 · <em>a3f9c2e14d7b</em></span></div>
+                <div class="kv-line"><span class="kv-line__k">上传</span><span class="kv-line__v">林清越 · 10-17 21:38 · 分片通道</span></div>
+                <div class="kv-line"><span class="kv-line__k">金标准</span><span class="kv-line__v"><span class="badge badge--neutral"><svg class="ico"><use href="#i-minus"></use></svg>否</span></span></div>
+              </div>
+              <div class="row gap-8 mt-12">
+                <a class="btn btn--sm focus-ring" href="annotate.html"><svg class="ico"><use href="#i-tag"></use></svg>打开标注</a>
+                <button class="btn btn--sm btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>下载</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-database"></use></svg>项目目录占用</div></div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack" style="gap:10px">
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span class="mono">raw/</span><span class="num">82.1 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:41.1%;background:var(--chart-1)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span class="mono">snapshots/</span><span class="num">26.4 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:13.2%;background:var(--chart-2)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span class="mono">models/</span><span class="num">13.7 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:6.9%;background:var(--chart-3)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span class="mono">exports/</span><span class="num">6.2 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:3.1%;background:var(--chart-4)"></i></div>
+                </div>
+              </div>
+              <div class="hint-11 mt-12">口径与上传管理一致：<span class="mono">datasets/</span> 下 <span class="mono">raw/</span>、<span class="mono">labels/</span>、<span class="mono">keyframes/</span>、<span class="mono">quarantine/</span>（约 <span class="num">2.2 GB</span>）计入原始素材；快照与 <span class="mono">models/</span> 为只读产物目录，标注员角色无写权限。</div>
+            </div>
+          </section>
+
+          <div class="gate-banner gate-banner--info">
+            <span class="gate-banner__icon"><svg class="ico"><use href="#i-shield"></use></svg></span>
+            <div class="gate-banner__copy">
+              <div class="gate-banner__title">项目级隔离</div>
+              <div class="gate-banner__desc">成员仅在所属项目内读写文件；跨项目路径不可访问，删除操作写入审计日志。</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>审核台 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="review">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <div class="row gap-8">
+            <h1 class="page-title">审核台</h1>
+            <span class="count-chip count-chip--danger">47</span>
+            <span class="badge badge--neutral">本批 12 张</span>
+          </div>
+          <div class="page-sub">
+            <span>第 4 / 12 张 · 提交人 <span style="color:var(--text-secondary)">林清越</span> · 21:40</span>
+            <span class="muted">·</span>
+            <span>样本 <span class="num">02418</span></span>
+            <span class="muted">·</span>
+            <span>快照 v12 · <span class="num">a3f9c2e14d7b</span></span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn focus-ring" type="button"><svg class="ico"><use href="#i-x"></use></svg>驳回所选</button>
+          <span class="hint-11" style="margin-right:2px">已选 <span class="num" style="color:var(--text-secondary)">12</span> 张</span>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-check-double"></use></svg>批量通过</button>
+        </div>
+      </div>
+
+      <div class="review-body">
+        <div class="review-main">
+
+          <!-- 仲裁状态提示条 -->
+          <div class="gate-banner gate-banner--info">
+            <span class="gate-banner__icon"><svg class="ico"><use href="#i-check-double"></use></svg></span>
+            <div class="gate-banner__copy">
+              <div class="gate-banner__title">该样本已完成金标准仲裁</div>
+              <div class="gate-banner__desc">
+                仲裁结论 <span class="num">2026-10-17 20:12</span> 由 <span style="color:var(--text-primary)">周砚 · 质量工程师</span> 出具，状态
+                <span class="badge badge--info"><svg class="ico"><use href="#i-check-double"></use></svg>arbitrated</span>
+                —— 该结论将作为回归门禁的基准，本次审核仅记录过程分歧。
+              </div>
+            </div>
+            <span class="badge badge--lg badge--info"><svg class="ico"><use href="#i-check-double"></use></svg>arbitrated</span>
+          </div>
+
+          <!-- 双栏 diff -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-layers"></use></svg>版本差异 · annotation_history.diff</div>
+              <div class="row gap-8">
+                <span class="hint-11">差异编码：<span style="color:var(--success-text)">新增</span> / <span style="color:var(--danger-text)">删除</span> / <span style="color:var(--warning-text)">修改</span></span>
+              </div>
+            </div>
+
+            <div class="diff-stage">
+
+              <!-- 左：提交版 -->
+              <div class="diff-pane">
+                <div class="diff-pane__head">
+                  <span class="diff-pane__title">提交版</span>
+                  <span class="diff-pane__meta">林清越 · 21:40</span>
+                </div>
+                <div class="diff-stats">
+                  <span class="badge badge--pass">+2 新增</span>
+                  <span class="badge badge--fail">−1 删除</span>
+                  <span class="badge badge--warn">~3 修改</span>
+                </div>
+                <div class="diff-canvas">
+                  <img src="assets/img/frame-01.png" alt="提交版标注">
+                  <div class="dbox dbox--added" style="left:43.3%;top:40.3%;width:22.4%;height:47%">
+                    <span class="dbox__tag">cattle 0.94</span>
+                  </div>
+                  <div class="dbox dbox--modified" style="left:24.2%;top:39.2%;width:20.2%;height:23.5%">
+                    <span class="dbox__tag">calf 0.61</span>
+                  </div>
+                  <div class="dbox dbox--same" style="left:72.4%;top:47%;width:26.9%;height:31.4%">
+                    <span class="dbox__tag">feeder 0.88</span>
+                  </div>
+                  <span class="diff-tag">v3 · 21:40</span>
+                </div>
+                <div class="diff-pane__foot">
+                  <span class="hint-11">3 框 · 3 类标签 · 提交于 <span class="num">21:40:12</span></span>
+                  <span class="spacer"></span>
+                  <span class="badge badge--muted"><svg class="ico"><use href="#i-lock"></use></svg>只读</span>
+                </div>
+              </div>
+
+              <!-- 中线 -->
+              <div class="diff-divider">
+                <button class="diff-swap focus-ring" type="button" title="交换左右版本">⇄</button>
+                <div class="diff-overlay-toggle">
+                  <span>差异叠加</span>
+                  <button class="switch is-on" type="button" aria-pressed="true" aria-label="差异叠加"></button>
+                </div>
+              </div>
+
+              <!-- 右：上一版 -->
+              <div class="diff-pane">
+                <div class="diff-pane__head">
+                  <span class="diff-pane__title">上一版</span>
+                  <span class="diff-pane__meta">陈默 · 20:58</span>
+                </div>
+                <div class="diff-stats">
+                  <span class="badge badge--pass">+2 新增</span>
+                  <span class="badge badge--fail">−1 删除</span>
+                  <span class="badge badge--warn">~3 修改</span>
+                </div>
+                <div class="diff-canvas">
+                  <img src="assets/img/frame-01.png" alt="上一版标注" style="opacity:.72">
+                  <div class="dbox dbox--modified" style="left:24.2%;top:39.2%;width:20.2%;height:23.5%">
+                    <span class="dbox__tag">cattle 0.61</span>
+                  </div>
+                  <div class="dbox dbox--same" style="left:72.4%;top:47%;width:26.9%;height:31.4%">
+                    <span class="dbox__tag">feeder 0.88</span>
+                  </div>
+                  <div class="dbox dbox--removed" style="left:15.3%;top:61.6%;width:12.3%;height:21.3%">
+                    <span class="dbox__tag">trough 0.32</span>
+                  </div>
+                  <span class="diff-tag">v2 · 20:58</span>
+                </div>
+                <div class="diff-pane__foot">
+                  <span class="hint-11">3 框 · 3 类标签 · 提交于 <span class="num">20:58:47</span></span>
+                  <span class="spacer"></span>
+                  <span class="badge badge--muted"><svg class="ico"><use href="#i-lock"></use></svg>只读</span>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- 差异账本 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-list-view"></use></svg>差异账本</div>
+              <span class="hint-11">6 条变更 · 每条可回溯到 sample + annotation_history</span>
+            </div>
+            <table class="data">
+              <colgroup>
+                <col style="width:92px"><col><col style="width:88px"><col style="width:132px"><col style="width:72px"><col style="width:72px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>类型</th>
+                  <th>类别</th>
+                  <th class="num">置信度</th>
+                  <th>来源</th>
+                  <th class="num">IoU</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge--pass"><svg class="ico"><use href="#i-plus"></use></svg>新增</span></td>
+                  <td><span class="row gap-6"><i class="prov prov--vlm-rex"></i>cattle</span></td>
+                  <td class="num">0.94</td>
+                  <td><span class="prov-inline"><i class="prov prov--vlm-rex"></i><span>vlm_rex</span></span></td>
+                  <td class="num">—</td>
+                  <td class="row-actions"><a class="link" href="annotate.html">查看</a></td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--pass"><svg class="ico"><use href="#i-plus"></use></svg>新增</span></td>
+                  <td><span class="row gap-6"><i class="prov prov--manual"></i>person</span></td>
+                  <td class="num">0.71</td>
+                  <td><span class="prov-inline"><i class="prov prov--manual"></i><span>manual</span></span></td>
+                  <td class="num">—</td>
+                  <td class="row-actions"><a class="link" href="annotate.html">查看</a></td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--fail"><svg class="ico"><use href="#i-x"></use></svg>删除</span></td>
+                  <td><span class="row gap-6"><i class="prov prov--vlm-rex"></i>trough</span></td>
+                  <td class="num">0.32</td>
+                  <td><span class="prov-inline"><i class="prov prov--vlm-rex"></i><span>vlm_rex</span></span></td>
+                  <td class="num">—</td>
+                  <td class="row-actions"><a class="link" href="annotate.html">查看</a></td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>修改</span></td>
+                  <td><span class="row gap-6"><i class="prov prov--vlm-rex"></i>calf → cattle</span></td>
+                  <td class="num">0.61</td>
+                  <td><span class="prov-inline"><i class="prov prov--vlm-rex"></i><span>vlm_rex</span></span></td>
+                  <td class="num">0.42</td>
+                  <td class="row-actions"><a class="link" href="annotate.html">查看</a></td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>修改</span></td>
+                  <td><span class="row gap-6"><i class="prov prov--manual"></i>cattle · 框位置</span></td>
+                  <td class="num">0.97</td>
+                  <td><span class="prov-inline"><i class="prov prov--manual"></i><span>manual</span></span></td>
+                  <td class="num">0.71</td>
+                  <td class="row-actions"><a class="link" href="annotate.html">查看</a></td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>修改</span></td>
+                  <td><span class="row gap-6"><i class="prov prov--sam21"></i>feeder · 边界</span></td>
+                  <td class="num">0.86</td>
+                  <td><span class="prov-inline"><i class="prov prov--sam21"></i><span>sam21</span></span></td>
+                  <td class="num">0.58</td>
+                  <td class="row-actions"><a class="link" href="annotate.html">查看</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 版本时间轴 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-clock"></use></svg>版本时间轴</div>
+              <span class="hint-11">每次提交均生成新版本，历史只读</span>
+            </div>
+            <div class="timeline">
+              <div class="tl-step is-current">
+                <span class="tl-dot"></span>
+                <span class="tl-copy"><b>当前审核</b><span>21:52 · 审核员 林清越</span></span>
+              </div>
+              <span class="tl-line"></span>
+              <div class="tl-step">
+                <span class="tl-dot"></span>
+                <span class="tl-copy"><b>提交</b><span>21:40 · 林清越</span></span>
+              </div>
+              <span class="tl-line"></span>
+              <div class="tl-step">
+                <span class="tl-dot"></span>
+                <span class="tl-copy"><b>上一版</b><span>20:58 · 陈默</span></span>
+              </div>
+              <span class="tl-line"></span>
+              <div class="tl-step">
+                <span class="tl-dot"></span>
+                <span class="tl-copy"><b>初标</b><span>20:12 · 陈默</span></span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ============ 右：审核操作 ============ -->
+        <aside class="review-side">
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-review"></use></svg>审核操作</div>
+              <span class="hint-11">第 4 / 12 张</span>
+            </div>
+            <div class="panel__body">
+              <div class="text-caps" style="margin-bottom:8px">审核结论</div>
+              <div class="radio-row is-on" role="button" tabindex="0">
+                <span class="radio-dot"></span><span>通过</span>
+                <span class="num">47 → 46</span>
+              </div>
+              <div class="radio-row" role="button" tabindex="0">
+                <span class="radio-dot"></span><span>驳回</span>
+                <span class="num">→ 林清越</span>
+              </div>
+
+              <div class="field" style="margin-top:16px">
+                <span class="field__label">驳回原因 <span class="required">*</span></span>
+                <select class="select focus-ring" style="width:100%" aria-label="驳回原因">
+                  <option>定位偏差</option>
+                  <option>类别错误</option>
+                  <option>漏标</option>
+                  <option>多标</option>
+                  <option>分割粗糙</option>
+                </select>
+              </div>
+
+              <div class="field" style="margin-top:12px">
+                <span class="field__label">备注 <span class="required">*</span></span>
+                <textarea class="input focus-ring" rows="3" placeholder="写清判定依据，会写入 annotation_history">calf 应为 cattle：耳标缺失导致误判，已按 20:12 仲裁结论修正。</textarea>
+                <span class="hint-11">驳回时必填，通过时选填</span>
+              </div>
+
+              <div class="prov-block" style="margin-top:14px">
+                <div class="prov-block__head">
+                  <svg class="ico" style="width:11px;height:11px"><use href="#i-layers"></use></svg>留痕
+                </div>
+                <div class="prov-block__body" style="font-family:var(--font-sans);font-size:11px;line-height:1.5">
+                  结论、理由、operator、时间戳写入 annotation_history；
+                  若该样本属金标准子集，同时触发回归门禁记录。
+                </div>
+              </div>
+            </div>
+            <div class="panel__foot">
+              <button class="btn btn--primary focus-ring" type="button" style="flex:1;justify-content:center">确认</button>
+              <button class="btn btn--ghost focus-ring" type="button">跳过</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-target"></use></svg>本批进度</div>
+              <span class="badge badge--info">4 / 12</span>
+            </div>
+            <div class="panel__body">
+              <div class="pbar"><i style="width:33%"></i></div>
+              <div class="row row--between" style="margin-top:10px">
+                <span class="hint-11">已通过 <span class="num" style="color:var(--success-text)">3</span></span>
+                <span class="hint-11">已驳回 <span class="num" style="color:var(--danger-text)">1</span></span>
+                <span class="hint-11">剩余 <span class="num">8</span></span>
+              </div>
+              <div class="hint-11 mt-12" style="padding-top:10px;border-top:1px solid var(--border-soft)">
+                驳回后样本回到「未审」队列，并计入 IAA 分歧统计
+              </div>
+              <div class="row row--between" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft)">
+                <span class="hint-11">本批一致性 IAA</span>
+                <span class="row gap-6">
+                  <span class="num" style="font-size:12px;color:var(--text-primary)">Kappa 0.83</span>
+                  <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>pass</span>
+                </span>
+              </div>
+              <div class="hint-11" style="margin-top:4px">门槛 ≥ 0.80 · scope human_human</div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

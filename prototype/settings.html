@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>系统设置 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="settings">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">系统设置</h1>
+          <div class="page-sub">
+            <span>管理员可见</span>
+            <span class="muted">·</span>
+            <span>部署形态 拓扑 A（训练机与 Web 服务同机）</span>
+            <span class="muted">·</span>
+            <span>PostgreSQL <span class="num">15</span></span>
+            <span class="muted">·</span>
+            <span>变更即时生效，无需重启</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="g-main-side mt-16">
+
+        <!-- ============ 左：通用 / 存储 / 推理训练 ============ -->
+        <div class="stack stack--16">
+
+          <!-- 通用 -->
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-settings"></use></svg>通用</div></div>
+            <div class="panel__body" style="padding:12px 16px">
+
+              <div class="st-row">
+                <span class="st-row__k">界面语言</span>
+                <span class="st-row__v">
+                  <span class="seg seg--lg" role="group" aria-label="界面语言">
+                    <button class="seg__btn is-active focus-ring" type="button">中</button>
+                    <button class="seg__btn focus-ring" type="button">EN</button>
+                    <button class="seg__btn focus-ring" type="button" aria-disabled="true" title="P2" style="opacity:.5">日本語</button>
+                  </span>
+                </span>
+              </div>
+
+              <div class="st-row">
+                <span class="st-row__k">主题</span>
+                <span class="st-row__v">
+                  <span class="radio-row"><span class="radio-dot"></span><span>亮色</span><span class="num">#F7F8FA</span></span>
+                  <span class="radio-row is-on"><span class="radio-dot"></span><span>暗色</span><span class="num">#0B0D10</span></span>
+                  <span class="radio-row"><span class="radio-dot"></span><span>跟随系统</span><span class="num">auto</span></span>
+                </span>
+              </div>
+
+              <div class="st-row">
+                <span class="st-row__k">时区</span>
+                <span class="st-row__v">
+                  <select class="select" aria-label="时区" style="width:240px">
+                    <option selected>Asia/Shanghai (UTC+8)</option>
+                    <option>UTC</option>
+                    <option>Asia/Tokyo (UTC+9)</option>
+                  </select>
+                </span>
+              </div>
+
+              <div class="st-row">
+                <span class="st-row__k">默认落地页</span>
+                <span class="st-row__v">
+                  <select class="select" aria-label="默认落地页" style="width:200px">
+                    <option selected>总览</option>
+                    <option>数据集</option>
+                    <option>训练队列</option>
+                  </select>
+                </span>
+              </div>
+
+              <div class="st-row">
+                <span class="st-row__k">列表每页</span>
+                <span class="st-row__v">
+                  <select class="select" aria-label="列表每页" style="width:120px">
+                    <option selected>50</option>
+                    <option>100</option>
+                    <option>200</option>
+                  </select>
+                </span>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- 存储与配额 -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-database"></use></svg>存储与配额</div>
+              <span class="spacer"></span>
+              <span class="badge badge--st-succeeded"><i class="dot dot--success"></i>低于告警线</span>
+            </div>
+            <div class="panel__body" style="padding:12px 16px">
+              <div class="row row--between">
+                <span class="num" style="font-size:13px;color:var(--text-primary)">128.4 / 200 GB</span>
+                <span class="num" style="font-size:11px;color:var(--text-secondary)">已用 <span class="num">64.2%</span> · 剩余 <span class="num">71.6 GB</span></span>
+              </div>
+              <div class="pbar mt-8"><i style="width:64.2%"></i></div>
+
+              <div class="stack mt-16" style="gap:10px">
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span>原始素材 raw/</span><span class="num">82.1 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:41.1%;background:var(--chart-1)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span>快照 snapshots/</span><span class="num">26.4 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:13.2%;background:var(--chart-2)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span>权重 models/</span><span class="num">13.7 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:6.9%;background:var(--chart-3)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span>导出 exports/</span><span class="num">6.2 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:3.1%;background:var(--chart-4)"></i></div>
+                </div>
+              </div>
+
+              <div class="stack stack--12 mt-16">
+                <div class="kv-line"><span class="kv-line__k">单文件上限</span><span class="kv-line__v"><span class="num">10 GB</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">分片大小</span><span class="kv-line__v"><span class="num">16 MB</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">断点有效期</span><span class="kv-line__v"><span class="num">72</span> 小时</span></div>
+                <div class="kv-line"><span class="kv-line__k">配额告警线</span><span class="kv-line__v"><span class="num">85%</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">类型白名单</span><span class="kv-line__v">jpg · png · bmp · mp4 · mov · zip</span></div>
+              </div>
+
+              <div class="hint-11 mt-12">血缘与审计数据保留期 ≥ 1 年，不随逻辑删除清理。</div>
+            </div>
+          </section>
+
+          <!-- 推理与训练 -->
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-train"></use></svg>推理与训练</div></div>
+            <div class="panel__body" style="padding:12px 16px">
+
+              <div class="st-row">
+                <span class="st-row__k">部署拓扑</span>
+                <span class="st-row__v">
+                  <span class="radio-row is-on"><span class="radio-dot"></span><span>拓扑 A</span><span class="hint-11">训练机与 Web 服务同机</span></span>
+                  <span class="radio-row"><span class="radio-dot"></span><span>拓扑 B</span><span class="hint-11">训练机与 Web 服务分离</span></span>
+                </span>
+              </div>
+
+              <div class="stack stack--12 mt-12">
+                <div class="kv-line"><span class="kv-line__k">GPU</span><span class="kv-line__v">RTX 4090 · <span class="num">12 GB</span>（已用 <span class="num">9.2</span>）</span></div>
+                <div class="kv-line"><span class="kv-line__k">推理显存</span><span class="kv-line__v"><span class="num">6-8 GB</span> (FP16)</span></div>
+                <div class="kv-line"><span class="kv-line__k">训练队列并发</span><span class="kv-line__v"><span class="num">1</span>（串行，单任务独占）</span></div>
+              </div>
+
+              <div class="mt-12">
+                <div class="sw-row">
+                  <span class="switch is-on" role="switch" aria-checked="true" tabindex="0" title="切换"></span>
+                  <span style="min-width:0">
+                    <span class="sw-row__t">会话级模型池空闲卸载</span>
+                    <span class="sw-row__d">空闲 <span class="num">5</span> 分钟后卸载，释放推理显存</span>
+                  </span>
+                </div>
+                <div class="sw-row">
+                  <span class="switch is-on" role="switch" aria-checked="true" tabindex="0" title="切换"></span>
+                  <span style="min-width:0">
+                    <span class="sw-row__t">无 GPU 时 CPU + INT8/FP16 降级</span>
+                    <span class="sw-row__d">推理仍可用，速度下降；不阻塞标注与审核</span>
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ============ 右：系统信息 / 通知 / 安全与审计 / 危险操作 ============ -->
+        <div class="rail">
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-info"></use></svg>系统信息</div></div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack stack--12">
+                <div class="kv-line"><span class="kv-line__k">产品版本</span><span class="kv-line__v">v1.0.0</span></div>
+                <div class="kv-line"><span class="kv-line__k">需求规格</span><span class="kv-line__v">v2.1</span></div>
+                <div class="kv-line"><span class="kv-line__k">运行时长</span><span class="kv-line__v"><span class="num">12</span> 天</span></div>
+                <div class="kv-line"><span class="kv-line__k">数据库</span><span class="kv-line__v">PostgreSQL 15</span></div>
+                <div class="kv-line"><span class="kv-line__k">迁移</span><span class="kv-line__v">Alembic</span></div>
+                <div class="kv-line"><span class="kv-line__k">标注引擎</span><span class="kv-line__v">Rex-Omni-3B / SAM2.1 / SAM3</span></div>
+                <div class="kv-line"><span class="kv-line__k">训练框架</span><span class="kv-line__v">YOLO11</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-bell"></use></svg>通知</div></div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="sw-row">
+                <span class="switch is-on" role="switch" aria-checked="true" tabindex="0" title="切换"></span>
+                <span style="min-width:0">
+                  <span class="sw-row__t">SSE 进度推送</span>
+                  <span class="sw-row__d">≥ <span class="num">1</span> 次 / epoch，训练与上传进度直达前端</span>
+                </span>
+              </div>
+                <div class="sw-row">
+                  <span class="switch" role="switch" aria-checked="false" tabindex="0" title="切换"></span>
+                  <span style="min-width:0">
+                    <span class="sw-row__t">邮件通知</span>
+                    <span class="sw-row__d">批次驳回、门禁失败时发送邮件 · 规划中</span>
+                  </span>
+                </div>
+                <div class="sw-row">
+                  <span class="switch" role="switch" aria-checked="false" tabindex="0" title="切换"></span>
+                  <span style="min-width:0">
+                    <span class="sw-row__t">Webhook</span>
+                    <span class="sw-row__d">未配置 · 规划中</span>
+                  </span>
+                </div>
+            </div>
+          </section>
+
+          <!-- 安全与审计 -->
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-lock"></use></svg>安全与审计</div></div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack stack--12">
+                <div class="kv-line"><span class="kv-line__k">access token</span><span class="kv-line__v"><span class="num">15</span> 分钟 · JWT</span></div>
+                <div class="kv-line"><span class="kv-line__k">refresh token</span><span class="kv-line__v"><span class="num">7</span> 天 · 可吊销</span></div>
+                <div class="kv-line"><span class="kv-line__k">密码存储</span><span class="kv-line__v">bcrypt（最少 <span class="num">8</span> 位）</span></div>
+                <div class="kv-line"><span class="kv-line__k">上传校验</span><span class="kv-line__v">扩展名 + MIME 双重</span></div>
+                <div class="kv-line"><span class="kv-line__k">传输</span><span class="kv-line__v">生产环境强制 HTTPS</span></div>
+                <div class="kv-line"><span class="kv-line__k">审计保留</span><span class="kv-line__v">≥ <span class="num">1</span> 年</span></div>
+              </div>
+
+              <div class="mt-12">
+                <div class="sw-row">
+                  <span class="switch is-on" role="switch" aria-checked="true" tabindex="0" title="切换"></span>
+                  <span style="min-width:0">
+                    <span class="sw-row__t">强制 HTTPS</span>
+                    <span class="sw-row__d">HTTP 请求 301 跳转至 HTTPS</span>
+                  </span>
+                </div>
+                <div class="sw-row">
+                  <span class="switch is-on" role="switch" aria-checked="true" tabindex="0" title="切换"></span>
+                  <span style="min-width:0">
+                    <span class="sw-row__t">SSE / MJPEG 同样鉴权</span>
+                    <span class="sw-row__d">流式接口与页面同一套 JWT 校验，不留免鉴权旁路</span>
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-warn"></use></svg>危险操作</div></div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack stack--8">
+                <button class="btn btn--sm btn--danger-ghost btn--block focus-ring" type="button">清理推理缓存</button>
+                <button class="btn btn--sm btn--danger-ghost btn--block focus-ring" type="button" aria-disabled="true" title="规划中能力，尚未开放">重建搜索索引</button>
+                <button class="btn btn--sm btn--danger-ghost btn--block focus-ring" type="button">恢复默认设置</button>
+              </div>
+              <div class="hint-11 mt-12">危险操作不可撤销，执行前需二次确认。重建搜索索引为规划中能力，当前不可用。</div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>总览 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="cockpit">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">总览</h1>
+          <div class="page-sub">
+            <span>第 7 轮飞轮</span>
+            <span class="muted">·</span>
+            <span>数据快照 v12</span>
+            <span class="muted">·</span>
+            <span>最近更新 <span class="num">21:44</span></span>
+            <span class="badge badge--info"><span class="shape shape--half"></span>飞轮运行中</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <div class="seg" role="group" aria-label="日期范围">
+            <button class="seg__btn focus-ring" type="button">7 天</button>
+            <button class="seg__btn is-active focus-ring" type="button">30 天</button>
+            <button class="seg__btn focus-ring" type="button">本轮</button>
+          </div>
+          <button class="btn focus-ring" type="button">
+            <svg class="ico"><use href="#i-download"></use></svg>导出质量报告
+          </button>
+          <button class="btn btn--primary focus-ring" type="button">
+            <svg class="ico"><use href="#i-lightning"></use></svg>一键流水线跑基线
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ A. 飞轮闭环条 ============ -->
+      <section class="panel fw-panel">
+        <div class="fw-head">
+          <div>
+            <div class="fw-title">
+              <span class="round"><svg class="ico ico--14"><use href="#i-flywheel"></use></svg></span>
+              数据飞轮 · 第 7 轮
+              <span class="badge badge--muted">快照 v12</span>
+            </div>
+            <div class="hint-11 mt-6">训练 → 评估 → 推荐 → 补标 → 快照，五节点闭环；每次补标后重建快照再入训</div>
+          </div>
+          <div class="fw-conv">
+            <b>62%</b>
+            <span>收敛度 · 连续 2 轮增幅 &lt; 0.5% 则判定收敛</span>
+          </div>
+        </div>
+
+        <div class="fw-row">
+          <div class="fw-node">
+            <span class="fw-orb fw-orb--done"><svg class="ico"><use href="#i-train"></use></svg></span>
+            <b>训练</b>
+            <span>mAP50-95 0.671</span>
+          </div>
+          <div class="fw-node">
+            <span class="fw-orb fw-orb--done"><svg class="ico"><use href="#i-chart"></use></svg></span>
+            <b>评估</b>
+            <span>21:37 完成</span>
+          </div>
+          <div class="fw-node">
+            <span class="fw-orb fw-orb--active"><svg class="ico"><use href="#i-flywheel"></use></svg></span>
+            <b>推荐</b>
+            <span>待标 314</span>
+          </div>
+          <div class="fw-node">
+            <span class="fw-orb"><svg class="ico"><use href="#i-tag"></use></svg></span>
+            <b>补标</b>
+            <span>已补 186 张</span>
+          </div>
+          <div class="fw-node">
+            <span class="fw-orb"><svg class="ico"><use href="#i-layers"></use></svg></span>
+            <b>快照</b>
+            <span>v12 · 21:12</span>
+          </div>
+
+          <span class="fw-edge">补标 <span class="num" style="color:var(--warning-text)">186</span> 张 → ΔmAP50 <span class="num" style="color:var(--warning-text)">+0.4%</span>（门槛 ≥1.0%）</span>
+
+          <div class="fw-converge">
+            <span class="fw-orb fw-orb--muted"><svg class="ico"><use href="#i-target"></use></svg></span>
+            <div class="fw-converge__copy">
+              <b>收敛</b>
+              <span>转盲测 → 部署</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ B. 六项门槛红绿灯 ============ -->
+      <section>
+        <div class="section-head" style="margin-bottom:10px">
+          <h2 class="section-title" style="font-size:13px">六项门槛 · 第 7 轮判定</h2>
+          <span class="hint-11">结论自质量引擎 · 21:42 计算，门槛值为数据集级配置</span>
+        </div>
+        <div class="gate-grid">
+
+          <div class="metric metric--pass">
+            <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+            <span class="metric__label">Kappa</span>
+            <span class="metric__value">0.83</span>
+            <span class="metric__thr">门槛 ≥ 0.80（标注一致性）</span>
+          </div>
+
+          <div class="metric metric--pass">
+            <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+            <span class="metric__label">脏数据率</span>
+            <span class="metric__value">0.8<small>%</small></span>
+            <span class="metric__thr">门槛 &lt; 5%（空标注/重复/异常框）</span>
+          </div>
+
+          <div class="metric metric--pass">
+            <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+            <span class="metric__label">ECE</span>
+            <span class="metric__value">0.063</span>
+            <span class="metric__thr">门槛 ≤ 0.10（10 bins 校准）</span>
+          </div>
+
+          <div class="metric metric--pass">
+            <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+            <span class="metric__label">回归 AP</span>
+            <span class="metric__value">−0.2<small>%</small></span>
+            <span class="metric__thr">门槛不下降 · 95% CI 覆盖 0</span>
+          </div>
+
+          <div class="metric metric--warn">
+            <span class="metric__badge badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>预警</span>
+            <span class="metric__label">长尾类别</span>
+            <span class="metric__value">2</span>
+            <span class="metric__thr">门槛 ≤ 1 · trough / calf 样本不足</span>
+          </div>
+
+          <div class="metric metric--pass">
+            <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+            <span class="metric__label">噪声率</span>
+            <span class="metric__value">4.7<small>%</small></span>
+            <span class="metric__thr">门槛 &lt; 8% · 含 86 条已过滤</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============ C. 主体 8 + 4 ============ -->
+      <div class="grid-12">
+
+        <!-- 左 8 -->
+        <div class="col-8 stack--16">
+
+          <!-- 待办队列 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-check-double"></use></svg>我的待办</div>
+              <span class="hint-11">4 条队列 · 按紧急度排序</span>
+            </div>
+            <div class="todo-list">
+              <a class="todo-row" href="flywheel.html">
+                <span class="todo-row__ico"><svg class="ico ico--14"><use href="#i-tag"></use></svg></span>
+                <span>
+                  <span class="todo-row__label">待标注</span>
+                  <span class="todo-row__meta">AL 推荐未开始 314 张 · 低置信 742 张</span>
+                </span>
+                <span class="todo-row__num">1,056<small>张</small></span>
+                <svg class="ico"><use href="#i-chevron-right"></use></svg>
+              </a>
+              <a class="todo-row" href="review.html">
+                <span class="todo-row__ico"><svg class="ico ico--14"><use href="#i-review"></use></svg></span>
+                <span>
+                  <span class="todo-row__label">待审核</span>
+                  <span class="todo-row__meta">本批 12 张已提交 · 最早等待 21:40</span>
+                </span>
+                <span class="todo-row__num">47<small>样本</small></span>
+                <svg class="ico"><use href="#i-chevron-right"></use></svg>
+              </a>
+              <a class="todo-row" href="golden.html">
+                <span class="todo-row__ico"><svg class="ico ico--14"><use href="#i-golden"></use></svg></span>
+                <span>
+                  <span class="todo-row__label">待仲裁</span>
+                  <span class="todo-row__meta">本批 12 条已全部仲裁 · 批次 #8（draft）12 张待双盲标注 · 金标准集 fp 9d41b7c0e5a8</span>
+                </span>
+                <span class="todo-row__num muted">0<small>样本</small></span>
+                <svg class="ico"><use href="#i-chevron-right"></use></svg>
+              </a>
+              <a class="todo-row" href="train.html">
+                <span class="todo-row__ico"><svg class="ico ico--14"><use href="#i-train"></use></svg></span>
+                <span>
+                  <span class="todo-row__label">队列中训练</span>
+                  <span class="todo-row__meta">v11m 运行中 64/100 · v11l 连接中断恢复中 · 2 个排队</span>
+                </span>
+                <span class="todo-row__num">2<small>任务</small></span>
+                <svg class="ico"><use href="#i-chevron-right"></use></svg>
+              </a>
+            </div>
+          </section>
+
+          <!-- 最近血缘事件 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-layers"></use></svg>最近血缘事件</div>
+              <div class="row gap-8">
+                <span class="hint-11">快照指纹 a3f9c2e14d7b</span>
+                <a class="btn btn--sm btn--ghost focus-ring" href="dataset.html">查看全部</a>
+              </div>
+            </div>
+            <table class="data">
+              <colgroup>
+                <col style="width:84px"><col><col style="width:132px"><col style="width:88px"><col style="width:104px"><col style="width:96px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>事件</th>
+                  <th>来源</th>
+                  <th>操作者</th>
+                  <th>记录指纹</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">21:44:03</td>
+                  <td>标注提交 · 12 张</td>
+                  <td><span class="prov-inline"><i class="prov prov--manual"></i><span>manual</span></span></td>
+                  <td>林清越</td>
+                  <td class="num fp">a3f9c2e14d7b</td>
+                  <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td>
+                </tr>
+                <tr>
+                  <td class="num">21:41:26</td>
+                  <td>自动预标注完成 · 1,164 框</td>
+                  <td><span class="prov-inline"><i class="prov prov--vlm-rex"></i><span>vlm_rex</span></span></td>
+                  <td>pipeline</td>
+                  <td class="num fp">7c1d90b4f2e1</td>
+                  <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td>
+                </tr>
+                <tr>
+                  <td class="num">21:37:52</td>
+                  <td>评估完成 · mAP50-95 0.671</td>
+                  <td><span class="prov-inline"><i class="prov prov--import"></i><span>import</span></span></td>
+                  <td>system</td>
+                  <td class="num fp">8e2a5f07b3c4</td>
+                  <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td>
+                </tr>
+                <tr>
+                  <td class="num">21:32:10</td>
+                  <td>SAM2.1 掩膜精修 · 214 掩膜</td>
+                  <td><span class="prov-inline"><i class="prov prov--sam21"></i><span>sam21</span></span></td>
+                  <td>陈默</td>
+                  <td class="num fp">3b7c1e9a6d20</td>
+                  <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td>
+                </tr>
+                <tr>
+                  <td class="num">21:20:44</td>
+                  <td>空标注拦截 · 42 张入隔离区</td>
+                  <td><span class="prov-inline"><i class="prov prov--import"></i><span>import</span></span></td>
+                  <td>质量规则</td>
+                  <td class="num fp">91f4b6c2af71</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>noise_suspect</span></td>
+                </tr>
+                <tr>
+                  <td class="num">21:12:07</td>
+                  <td>快照 v12 冻结 · 8,420 样本</td>
+                  <td><span class="prov-inline"><i class="prov prov--al-recommend"></i><span>al_recommend</span></span></td>
+                  <td>林清越</td>
+                  <td class="num fp">a3f9c2e14d7b</td>
+                  <td><span class="badge badge--muted"><svg class="ico"><use href="#i-lock"></use></svg>frozen</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+        </div>
+
+        <!-- 右 4 -->
+        <div class="col-4 stack--16">
+
+          <!-- 当前训练 -->
+          <section class="panel">
+            <div class="panel__head" style="padding:0 0 12px;border-bottom:0;min-height:auto">
+              <div class="panel__title"><svg class="ico"><use href="#i-train"></use></svg>当前训练</div>
+              <a class="link" href="train.html" style="font-size:11px">训练队列</a>
+            </div>
+
+            <div class="track track--running track--compact">
+              <div class="track__state">
+                <span class="shape shape--half" title="running"></span>
+              </div>
+              <div style="min-width:0">
+                <div class="track__name">v11m · cattle-det <span class="badge badge--muted">#1042</span></div>
+                <div class="track__cfg">100ep · bs16 · 640 · cuda:0</div>
+                <div class="track__bar"><i style="width:64%"></i></div>
+              </div>
+              <div class="track__slot">
+                <div><span class="num" style="color:var(--text-secondary);font-size:12px">64</span><span style="color:var(--text-tertiary)">/100</span></div>
+                <div style="margin-top:3px">ETA <span class="num" style="color:var(--text-secondary)">23:08</span></div>
+              </div>
+            </div>
+
+            <div class="track-chips">
+              <span class="track-chip">snapshot a3f9c2e14d7b</span>
+              <span class="track-chip">seed 42</span>
+              <span class="track-chip">noise_aware</span>
+            </div>
+
+            <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-soft)">
+              <span class="hint-11">预计剩余 <span class="num" style="color:var(--text-secondary)">1h 24m</span></span>
+              <span class="spacer"></span>
+              <span class="hint-11">ETA <span class="num" style="color:var(--text-secondary)">23:08</span></span>
+            </div>
+          </section>
+
+          <!-- 门槛结论 -->
+          <section class="panel">
+            <div class="panel__head" style="padding:0 0 10px;border-bottom:0;min-height:auto">
+              <div class="panel__title"><svg class="ico"><use href="#i-target"></use></svg>本轮门槛结论</div>
+              <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>可继续</span>
+            </div>
+
+            <div class="concl">
+              <span class="concl__value">可继续下一轮</span>
+            </div>
+            <div class="hint-11 mt-6">5 项达标 / 1 项预警，未触发拦截</div>
+
+            <svg class="mini-trend mt-12" viewBox="0 0 260 56" preserveAspectRatio="none" aria-label="近 6 轮 mAP50-95 趋势">
+              <line x1="0" y1="46" x2="260" y2="46" stroke="var(--chart-grid)" stroke-width="1"></line>
+              <line x1="0" y1="24" x2="260" y2="24" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="2 3"></line>
+              <polyline points="6,42 51,36 96,32 141,27 186,22 235,15"
+                        fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <circle cx="235" cy="15" r="2.5" fill="var(--chart-2)"></circle>
+            </svg>
+            <div class="row" style="justify-content:space-between;margin-top:4px">
+              <span class="hint-11">第 1 轮 · 0.612</span>
+              <span class="hint-11">第 7 轮 · <span class="num" style="color:var(--text-secondary)">0.671</span></span>
+            </div>
+            <div class="row gap-6 mt-12">
+              <span class="badge badge--muted">+0.059 / 6 轮</span>
+              <span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>长尾 2 类</span>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

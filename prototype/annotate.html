@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>标注工作台 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="annotate">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <div class="annot-shell">
+
+      <!-- ============ 顶部任务条 ============ -->
+      <div class="annot-taskbar">
+        <a class="taskbar-back focus-ring" href="dataset.html" title="返回数据集">
+          <svg class="ico"><use href="#i-arrow-left"></use></svg>
+        </a>
+        <div class="taskbar-id">
+          <b>现场采集-v3</b>
+          <span>batch-07 · 2,284 / 8,420</span>
+        </div>
+
+        <div class="taskbar-progress">
+          <div class="row" style="font-size:11px;color:var(--text-tertiary)">
+            <span>已标注 <span class="num" style="color:var(--text-secondary)">37%</span></span>
+            <span class="spacer"></span>
+            <span style="color:var(--warning-text)">提交审核 · 3 处未确认</span>
+          </div>
+          <div class="pbar" style="margin-top:5px"><i style="width:37%"></i></div>
+        </div>
+
+        <div class="taskbar-right">
+          <span class="type-badge type-badge--segmentation">segmentation</span>
+          <div class="switch-pair">
+            <label><span class="switch is-on"></span>BBox</label>
+            <label><span class="switch is-on"></span>Mask</label>
+          </div>
+          <button class="btn btn--primary focus-ring" type="button">提交本批 12 张</button>
+        </div>
+      </div>
+
+      <div class="annot-body">
+
+        <!-- ============ 左：样本带 ============ -->
+        <aside class="annot-left">
+          <div class="strip-tabs" role="group" aria-label="筛选">
+            <button class="strip-tab is-active focus-ring" type="button">
+              <svg class="ico"><use href="#i-review"></use></svg>未审
+            </button>
+            <button class="strip-tab focus-ring" type="button">
+              <svg class="ico"><use href="#i-warn"></use></svg>低置信
+            </button>
+            <button class="strip-tab focus-ring" type="button">
+              <svg class="ico"><use href="#i-flywheel"></use></svg>AL
+            </button>
+            <button class="strip-tab focus-ring" type="button">
+              <svg class="ico"><use href="#i-eye-off"></use></svg>噪声
+            </button>
+          </div>
+
+          <div class="strip-list">
+            <a class="strip-item is-active" href="#">
+              <span class="strip-thumb"><img class="strip-img" src="assets/img/frame-04.png" alt="样本缩略图 02418" style="--z:1.5;--ox:24%;--oy:50%"></span>
+              <span class="strip-info">
+                <span class="strip-meta"><span class="strip-idx">02418</span><i class="strip-src prov prov--manual"></i></span>
+                <span class="strip-conf"><i style="width:98%"></i></span>
+              </span>
+            </a>
+            <a class="strip-item" href="#">
+              <span class="strip-thumb"><img class="strip-img" src="assets/img/frame-01.png" alt="样本缩略图 02419" style="--z:1.6;--ox:55%;--oy:45%"></span>
+              <span class="strip-info">
+                <span class="strip-meta"><span class="strip-idx">02419</span><i class="strip-src prov prov--sam21"></i></span>
+                <span class="strip-conf"><i style="width:88%"></i></span>
+              </span>
+            </a>
+            <a class="strip-item" href="#">
+              <span class="strip-thumb"><img class="strip-img" src="assets/img/frame-02.png" alt="样本缩略图 02420" style="--z:2.6;--ox:50%;--oy:42%"></span>
+              <span class="strip-info">
+                <span class="strip-meta"><span class="strip-idx">02420</span><i class="strip-src prov prov--vlm-rex"></i></span>
+                <span class="strip-conf strip-conf--mid"><i style="width:61%"></i></span>
+              </span>
+            </a>
+            <a class="strip-item" href="#">
+              <span class="strip-thumb"><img class="strip-img" src="assets/img/frame-04.png" alt="样本缩略图 02421" style="--z:1.6;--ox:76%;--oy:55%"></span>
+              <span class="strip-info">
+                <span class="strip-meta"><span class="strip-idx">02421</span><i class="strip-src prov prov--vlm-rex"></i></span>
+                <span class="strip-conf strip-conf--low"><i style="width:32%"></i></span>
+              </span>
+            </a>
+            <a class="strip-item" href="#">
+              <span class="strip-thumb"><img class="strip-img" src="assets/img/frame-01.png" alt="样本缩略图 02422" style="--z:1.7;--ox:36%;--oy:58%"></span>
+              <span class="strip-info">
+                <span class="strip-meta"><span class="strip-idx">02422</span><i class="strip-src prov prov--al-recommend"></i></span>
+                <span class="strip-conf strip-conf--mid"><i style="width:74%"></i></span>
+              </span>
+            </a>
+            <a class="strip-item" href="#">
+              <span class="strip-thumb"><img class="strip-img" src="assets/img/frame-02.png" alt="样本缩略图 02423" style="--z:2.4;--ox:28%;--oy:45%"></span>
+              <span class="strip-info">
+                <span class="strip-meta"><span class="strip-idx">02423</span><i class="strip-src prov prov--import"></i></span>
+                <span class="strip-conf"><i style="width:86%"></i></span>
+              </span>
+            </a>
+            <a class="strip-item" href="#">
+              <span class="strip-thumb"><img class="strip-img" src="assets/img/frame-04.png" alt="样本缩略图 02424" style="--z:1.7;--ox:48%;--oy:38%"></span>
+              <span class="strip-info">
+                <span class="strip-meta"><span class="strip-idx">02424</span><i class="strip-src prov prov--track"></i></span>
+                <span class="strip-conf"><i style="width:93%"></i></span>
+              </span>
+            </a>
+            <a class="strip-item" href="#">
+              <span class="strip-thumb"><img class="strip-img" src="assets/img/frame-01.png" alt="样本缩略图 02425" style="--z:1.8;--ox:70%;--oy:42%"></span>
+              <span class="strip-info">
+                <span class="strip-meta"><span class="strip-idx">02425</span><i class="strip-src prov prov--vlm-rex"></i></span>
+                <span class="strip-conf strip-conf--low"><i style="width:38%"></i></span>
+              </span>
+            </a>
+          </div>
+
+          <div class="strip-foot">
+            <button class="btn btn--sm btn--ghost focus-ring" type="button" title="折到 56px 图标条">
+              <svg class="ico ico--14"><use href="#i-collapse"></use></svg>折叠
+            </button>
+          </div>
+        </aside>
+
+        <!-- ============ 中：画布 ============ -->
+        <section class="annot-canvas">
+
+          <!-- 浮动工具栏 -->
+          <div class="toolbar" role="toolbar" aria-label="画布工具">
+            <button class="tool-btn is-active focus-ring" type="button" title="选择 [V]"><svg class="ico"><use href="#i-cursor"></use></svg></button>
+            <button class="tool-btn focus-ring" type="button" title="抓手 [空格]"><svg class="ico"><use href="#i-hand"></use></svg></button>
+            <button class="tool-btn focus-ring" type="button" title="矩形 [R]"><svg class="ico"><use href="#i-rect"></use></svg></button>
+            <button class="tool-btn focus-ring" type="button" title="多边形 [P]"><svg class="ico"><use href="#i-poly"></use></svg></button>
+            <button class="tool-btn focus-ring" type="button" title="画笔 [B]"><svg class="ico"><use href="#i-brush"></use></svg></button>
+
+            <span class="tool-sep"></span>
+
+            <button class="tool-btn tool-btn--wide is-active focus-ring" type="button" title="显示 BBox">BBox</button>
+            <button class="tool-btn tool-btn--wide is-active focus-ring" type="button" title="显示 Mask">Mask</button>
+            <button class="tool-btn focus-ring" type="button" title="全部隐藏 / 显示"><svg class="ico"><use href="#i-eye-off"></use></svg></button>
+            <button class="tool-btn focus-ring" type="button" title="NMS 阈值"><svg class="ico"><use href="#i-nms"></use></svg></button>
+
+            <span class="tool-sep"></span>
+
+            <button class="tool-btn focus-ring" type="button" title="缩小"><svg class="ico"><use href="#i-minus"></use></svg></button>
+            <button class="zoom-val focus-ring" type="button" title="恢复到 100%">100%</button>
+            <button class="tool-btn focus-ring" type="button" title="放大"><svg class="ico"><use href="#i-plus"></use></svg></button>
+            <button class="tool-btn focus-ring" type="button" title="适应画布"><svg class="ico"><use href="#i-expand"></use></svg></button>
+          </div>
+
+          <div class="canvas-area">
+            <div class="stage">
+              <img src="assets/img/frame-01.png" alt="牛舍内部俯视监控帧，含 6 个标注">
+              <div class="stage__scrim"></div>
+
+              <!-- cattle · 选中 · manual 实线：画面中部整头牛（背向镜头，含臀、四肢） -->
+              <div class="anno anno--manual anno--selected" style="left:33%;top:41%;width:25%;height:41%">
+                <span class="anno__label"><b>cattle</b> · manual</span>
+                <span class="anno__handles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+
+              <!-- cattle 2 · manual：后排左侧侧身站立的牛（头在右） -->
+              <div class="anno anno--manual" style="left:30%;top:9%;width:18.5%;height:25%">
+                <span class="anno__label"><b>cattle</b> · manual</span>
+              </div>
+
+              <!-- cattle 3 · manual：右侧侧身站立的牛 -->
+              <div class="anno anno--manual" style="left:70.8%;top:41.5%;width:27%;height:33.5%">
+                <span class="anno__label"><b>cattle</b> · manual</span>
+              </div>
+
+              <!-- feeder · sam21 实线：左侧饲喂栏段 -->
+              <div class="anno anno--sam" style="left:2.2%;top:41.6%;width:16.6%;height:28.8%">
+                <span class="anno__label"><b>feeder</b> 0.88</span>
+              </div>
+
+              <!-- calf · vlm_rex 虚线（0.4–0.7）：后排沿栏的小牛 -->
+              <div class="anno anno--vlm anno--dashed" style="left:72.9%;top:13.8%;width:12.5%;height:26.7%">
+                <span class="anno__label"><b>calf</b> 0.61</span>
+              </div>
+
+              <!-- trough · &lt;0.4 虚线 + 斜纹 + 噪声三角：左侧草料槽段 -->
+              <div class="anno anno--vlm anno--low" style="left:19.8%;top:59.3%;width:7.3%;height:20%">
+                <span class="anno__label"><b>trough</b> 0.32</span>
+                <span class="anno__noise" title="noise_suspect"><svg class="ico"><use href="#i-warn"></use></svg></span>
+              </div>
+
+              <!-- person · 已隐藏：后场门口 -->
+              <div class="anno anno--manual anno--hidden" style="left:87.4%;top:6%;width:6.3%;height:24.4%">
+                <span class="anno__label">person · 已隐藏</span>
+                <span class="anno__eye"><svg class="ico" style="width:12px;height:12px"><use href="#i-eye-off"></use></svg></span>
+              </div>
+
+            <!-- 画布右下：坐标 + 缩放读数（不透明面板，同时压住底图右下角的生成水印） -->
+              <div class="canvas-readout" role="status" aria-label="画布坐标与缩放">
+                <div class="canvas-readout__coords"><span>x 812</span><span>y 431</span></div>
+                <span class="readout-sep"></span>
+                <div class="canvas-zoombar">
+                  <button class="tool-btn focus-ring" type="button" title="缩小"><svg class="ico" style="width:12px;height:12px"><use href="#i-minus"></use></svg></button>
+                  <span>100%</span>
+                  <button class="tool-btn focus-ring" type="button" title="放大"><svg class="ico" style="width:12px;height:12px"><use href="#i-plus"></use></svg></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 画布左下：来源图例 + 置信度图例（分开两块） -->
+            <div class="canvas-legends">
+              <div class="legend legend--float">
+                <div class="legend__title">来源 SOURCE</div>
+                <div class="legend__row"><i class="prov prov--manual"></i>manual<span class="num">3</span></div>
+                <div class="legend__row"><i class="prov prov--vlm-rex"></i>vlm_rex<span class="num">3</span></div>
+                <div class="legend__row"><i class="prov prov--sam21"></i>sam21<span class="num">1</span></div>
+                <div class="legend__row"><i class="prov prov--al-recommend"></i>al_recommend<span class="num">0</span></div>
+                <div class="legend__row"><i class="prov prov--import"></i>import<span class="num">0</span></div>
+                <div class="legend__row"><i class="prov prov--track"></i>track<span class="num">0</span></div>
+              </div>
+              <div class="legend legend--float">
+                <div class="legend__title">置信度 CONF</div>
+                <div class="legend__row"><span class="legend__line"></span>≥ 0.7</div>
+                <div class="legend__row"><span class="legend__line legend__line--dash"></span>0.4–0.7</div>
+                <div class="legend__row"><span class="legend__swatch"></span>&lt; 0.4</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部提示条 -->
+          <div class="canvas-hint">
+            <div class="kbd-group">
+              <span><kbd class="kbd">[V]</kbd>选择</span>
+              <span><kbd class="kbd">[R]</kbd>矩形</span>
+              <span><kbd class="kbd">[P]</kbd>多边形</span>
+              <span><kbd class="kbd">[空格]</kbd>拖拽</span>
+              <span><kbd class="kbd">[Del]</kbd>删除</span>
+              <span><kbd class="kbd">[1-6]</kbd>切类</span>
+            </div>
+            <span class="saved"><i class="dot dot--success"></i>已自动保存 · 21:44:03</span>
+          </div>
+        </section>
+
+        <!-- ============ 右：标注列表 + 检视器 ============ -->
+        <aside class="annot-right">
+          <div class="annot-list">
+            <div class="annot-gate">
+              <span class="hint-11">本批一致性</span>
+              <span class="num" style="font-size:11px;color:var(--text-secondary)">Kappa 0.83</span>
+              <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>pass</span>
+            </div>
+            <div class="annot-list__head">
+              <div class="annot-list__title">
+                标注 <span class="num" style="color:var(--text-secondary)">7</span>
+                <span class="annot-list__tools">
+                  <button class="icon-btn focus-ring" type="button" title="全选"><svg class="ico ico--14"><use href="#i-sum"></use></svg></button>
+                  <button class="icon-btn focus-ring" type="button" title="按置信度排序"><svg class="ico ico--14"><use href="#i-sort"></use></svg></button>
+                </span>
+              </div>
+              <div class="nms-row">
+                <label for="nms">IoU <span class="num" style="color:var(--text-secondary)">0.45</span></label>
+                <input class="range" id="nms" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="NMS IoU 阈值">
+                <span class="hint-11">NMS</span>
+              </div>
+            </div>
+
+            <div class="annot-rows">
+              <div class="annot-row is-active">
+                <i class="prov prov--manual"></i>
+                <span class="annot-row__name">cattle <span class="muted" style="font-size:10px">#03</span></span>
+                <span></span>
+                <span class="annot-row__conf muted" title="人工标注无模型置信度">—</span>
+                <button class="icon-btn focus-ring" type="button" title="隐藏"><svg class="ico"><use href="#i-eye"></use></svg></button>
+                <button class="icon-btn focus-ring" type="button" title="删除"><svg class="ico"><use href="#i-trash"></use></svg></button>
+              </div>
+
+              <div class="annot-row">
+                <i class="prov prov--manual"></i>
+                <span class="annot-row__name">cattle <span class="muted" style="font-size:10px">#02</span></span>
+                <span></span>
+                <span class="annot-row__conf muted" title="人工标注无模型置信度">—</span>
+                <button class="icon-btn focus-ring" type="button" title="隐藏"><svg class="ico"><use href="#i-eye"></use></svg></button>
+                <button class="icon-btn focus-ring" type="button" title="删除"><svg class="ico"><use href="#i-trash"></use></svg></button>
+              </div>
+
+              <div class="annot-row">
+                <i class="prov prov--manual"></i>
+                <span class="annot-row__name">cattle <span class="muted" style="font-size:10px">#01</span></span>
+                <span></span>
+                <span class="annot-row__conf muted" title="人工标注无模型置信度">—</span>
+                <button class="icon-btn focus-ring" type="button" title="隐藏"><svg class="ico"><use href="#i-eye"></use></svg></button>
+                <button class="icon-btn focus-ring" type="button" title="删除"><svg class="ico"><use href="#i-trash"></use></svg></button>
+              </div>
+
+              <div class="annot-row">
+                <i class="prov prov--sam21"></i>
+                <span class="annot-row__name">feeder <span class="muted" style="font-size:10px">#02</span></span>
+                <span class="annot-row__bar"><i style="width:88%"></i></span>
+                <span class="annot-row__conf">0.88</span>
+                <button class="icon-btn focus-ring" type="button" title="隐藏"><svg class="ico"><use href="#i-eye"></use></svg></button>
+                <button class="icon-btn focus-ring" type="button" title="删除"><svg class="ico"><use href="#i-trash"></use></svg></button>
+              </div>
+
+              <div class="annot-row">
+                <i class="prov prov--vlm-rex"></i>
+                <span class="annot-row__name">person <span class="muted" style="font-size:10px">#01</span></span>
+                <span class="annot-row__bar"><i style="width:71%"></i></span>
+                <span class="annot-row__conf">0.71</span>
+                <button class="icon-btn focus-ring" type="button" title="取消隐藏" style="color:var(--text-muted)"><svg class="ico"><use href="#i-eye-off"></use></svg></button>
+                <button class="icon-btn focus-ring" type="button" title="删除"><svg class="ico"><use href="#i-trash"></use></svg></button>
+              </div>
+
+              <div class="annot-row">
+                <i class="prov prov--vlm-rex"></i>
+                <span class="annot-row__name">calf <span class="muted" style="font-size:10px">#01</span></span>
+                <span class="annot-row__bar annot-row__bar--mid"><i style="width:61%"></i></span>
+                <span class="annot-row__conf">0.61</span>
+                <button class="icon-btn focus-ring" type="button" title="隐藏"><svg class="ico"><use href="#i-eye"></use></svg></button>
+                <button class="icon-btn focus-ring" type="button" title="删除"><svg class="ico"><use href="#i-trash"></use></svg></button>
+              </div>
+
+              <div class="annot-row">
+                <i class="prov prov--vlm-rex"></i>
+                <span class="annot-row__name">trough <span class="annot-row__warn" title="noise_suspect"><svg class="ico"><use href="#i-warn"></use></svg></span></span>
+                <span class="annot-row__bar annot-row__bar--low"><i style="width:32%"></i></span>
+                <span class="annot-row__conf">0.32</span>
+                <button class="icon-btn focus-ring" type="button" title="隐藏"><svg class="ico"><use href="#i-eye"></use></svg></button>
+                <button class="icon-btn focus-ring" type="button" title="删除"><svg class="ico"><use href="#i-trash"></use></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 检视器 -->
+          <div class="inspector">
+            <div class="inspector__head">
+              <div class="inspector__title">选中：cattle <span class="num">#03</span></div>
+              <button class="icon-btn icon-btn--sm focus-ring" type="button" title="关闭检视器"><svg class="ico ico--14"><use href="#i-x"></use></svg></button>
+            </div>
+
+            <div class="inspector__body">
+              <div class="insp-field">
+                <span class="insp-field__k">类别</span>
+                <span class="insp-field__v">
+                  <button class="mini-select focus-ring" type="button">
+                    <i class="prov prov--manual"></i>cattle
+                    <svg class="ico" style="width:10px;height:10px;color:var(--text-tertiary)"><use href="#i-chevron-down"></use></svg>
+                  </button>
+                  <span class="hint-11">id 0</span>
+                </span>
+              </div>
+
+              <div class="insp-field">
+                <span class="insp-field__k">置信度</span>
+                <span class="insp-field__v">
+                  <span class="muted">—</span>
+                  <span class="hint-11">人工标注无模型置信度</span>
+                </span>
+              </div>
+
+              <div class="insp-field">
+                <span class="insp-field__k">来源</span>
+                <span class="insp-field__v">
+                  <i class="prov prov--manual"></i>
+                  <span style="font-size:12px">manual</span>
+                  <span class="num" style="color:var(--text-tertiary);font-size:10px">human:lin.qy</span>
+                </span>
+              </div>
+
+              <div class="insp-field">
+                <span class="insp-field__k">噪声状态</span>
+                <span class="insp-field__v"><span class="muted">—</span></span>
+              </div>
+
+              <div class="insp-field">
+                <span class="insp-field__k">金标准</span>
+                <span class="insp-field__v">
+                  <span class="badge badge--muted"><svg class="ico"><use href="#i-lock"></use></svg>否</span>
+                </span>
+              </div>
+
+              <div class="prov-block">
+                <div class="prov-block__head">
+                  <svg class="ico" style="width:11px;height:11px"><use href="#i-layers"></use></svg>provenance
+                </div>
+                <div class="prov-block__body">
+                  human:lin.qy · 2026-10-17 21:12:41<br>
+                  修订自 vlm_rex 0.61（rex-omni-3b v1.2 · thr 0.35）
+                </div>
+                <div style="padding:0 8px 7px">
+                  <a class="link" href="dataset.html" style="font-size:10px">查看完整血缘 →</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="inspector__foot">
+              <button class="btn btn--sm btn--danger-ghost focus-ring" type="button">
+                <svg class="ico ico--14"><use href="#i-trash"></use></svg>删除该标注
+              </button>
+              <button class="btn btn--sm focus-ring" type="button">应用 Mask 精修</button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

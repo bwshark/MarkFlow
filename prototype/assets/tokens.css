@@ -1,0 +1,248 @@
+/* ============================================================
+   MarkFlow Graphite · Design Tokens v1.0
+   Source: _design/02-design-system.md (design-system-expert)
+   4px grid · dark-first · hairline · tabular numerals
+   DO NOT change values without updating the design system doc.
+   ============================================================ */
+
+:root, [data-theme="dark"] {
+  /* ---------- 背景阶梯（6 级 + 井 + 遮罩） ---------- */
+  --bg-app:        #0B0D10;
+  --bg-inset:      #090A0C;
+  --bg-surface:    #101317;
+  --bg-elevated:   #161A20;
+  --bg-hover:      #1B2028;
+  --bg-active:     #232935;
+  --bg-scrim:      rgba(5,6,8,.72);
+  --bg-canvas:     #15171A;
+
+  /* ---------- 描边（发丝） ---------- */
+  --border-hairline: #22262E;
+  --border-soft:     rgba(255,255,255,.06);
+  --border-strong:   #323844;
+  --border-focus:    #4C8DFF;
+  --border-w:        1px;
+
+  /* ---------- 前景文字 ---------- */
+  --text-primary:   #E8EBEF;
+  --text-secondary: #A7B0BD;
+  --text-tertiary:  #78828F;
+  --text-muted:     #565E6B;
+  --text-inverse:   #0B0D10;
+  --text-link:      #6EA6FF;
+
+  /* ---------- 品牌 / accent ---------- */
+  --accent:         #4C8DFF;
+  --accent-hover:   #6EA6FF;
+  --accent-text:    #6EA6FF;
+  --accent-subtle:  rgba(76,141,255,.12);
+  --accent-border:  rgba(76,141,255,.35);
+
+  /* ---------- 语义状态 ---------- */
+  --success:        #3DD68C;
+  --success-text:   #4FE39B;
+  --success-subtle: rgba(61,214,140,.12);
+  --success-border: rgba(61,214,140,.32);
+
+  --warning:        #F5A524;
+  --warning-text:   #FFB948;
+  --warning-subtle: rgba(245,165,36,.12);
+  --warning-border: rgba(245,165,36,.32);
+
+  --danger:         #F2555A;
+  --danger-text:    #FF6B70;
+  --danger-subtle:  rgba(242,85,90,.12);
+  --danger-border:  rgba(242,85,90,.34);
+
+  --info:           #4C8DFF;
+  --info-text:      #6EA6FF;
+  --info-subtle:    rgba(76,141,255,.12);
+  --info-border:    rgba(76,141,255,.35);
+
+  --neutral:        #8C93A8;
+  --neutral-subtle: rgba(140,147,168,.12);
+  --neutral-border: rgba(140,147,168,.30);
+
+  /* ---------- 数据集类型色 ---------- */
+  --type-detection:       #4C8DFF;
+  --type-detection-bg:    rgba(76,141,255,.12);
+  --type-segmentation:    #7DD3FC;
+  --type-segmentation-bg: rgba(125,211,252,.12);
+
+  /* ---------- Provenance 6 色（品牌资产 #1） ---------- */
+  --prov-manual:            #E9ECF1;  --prov-manual-bg:        rgba(233,236,241,.08);
+  --prov-vlm-rex:           #FF9147;  --prov-vlm-rex-bg:       rgba(255,145,71,.10);
+  --prov-sam21:             #A3E635;  --prov-sam21-bg:         rgba(163,230,53,.10);
+  --prov-al-recommend:      #F46FB0;  --prov-al-recommend-bg:  rgba(244,111,176,.10);
+  --prov-import:            #8C93A8;  --prov-import-bg:        rgba(140,147,168,.10);
+  --prov-track:             #2DD4BF;  --prov-track-bg:         rgba(45,212,191,.10);
+  --prov-dot-size:          8px;
+  --prov-stroke-w:          2px;
+
+  /* ---------- 状态组（4 组固定映射） ---------- */
+  --st-queued:    var(--neutral);
+  --st-running:   var(--info);
+  --st-succeeded: var(--success);
+  --st-failed:    var(--danger);
+  --st-cancelled: var(--text-muted);
+  --st-recovering:var(--warning);
+
+  --lc-draft:      #8C93A8;
+  --lc-arbitrated: var(--info);
+  --lc-frozen:     #E9ECF1;
+
+  --gate-pass: var(--success);
+  --gate-fail: var(--danger);
+
+  --nz-suspect:     #F5A524;
+  --nz-filtered:    #6B7280;
+  --nz-downweighted:#8C93A8;
+
+  /* ---------- 图表色序 ---------- */
+  --chart-1:  #4C8DFF;
+  --chart-2:  #2DD4BF;
+  --chart-3:  #F5A524;
+  --chart-4:  #F46FB0;
+  --chart-5:  #A3E635;
+  --chart-6:  #7DD3FC;
+  --chart-7:  #FF9147;
+  --chart-8:  #3DD68C;
+  --chart-9:  #B0B7C3;
+  --chart-10: #E8EBEF;
+
+  --heat-0: #10171F; --heat-1: #16304F; --heat-2: #1E4A85;
+  --heat-3: #2C6FD1; --heat-4: #4C8DFF; --heat-5: #8FC0FF;
+
+  --tide-fp-cls:#4C8DFF; --tide-fp-loc:#2C6FD1;
+  --tide-fp-dupe:#7DD3FC; --tide-fp-bkg:#2DD4BF;
+  --tide-fn-miss:#F5A524; --tide-fn-loc:#FF9147;
+
+  --chart-grid: rgba(255,255,255,.06);
+  --chart-axis: #78828F;
+  --chart-band: rgba(76,141,255,.10);
+
+  /* ---------- 排版 ---------- */
+  --font-sans: "Inter","SF Pro Text",-apple-system,"Segoe UI Variable Text","Segoe UI",
+               "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",
+               "Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono: "JetBrains Mono","IBM Plex Mono","Cascadia Mono","SF Mono",
+               Consolas,"Roboto Mono",ui-monospace,monospace;
+
+  --fs-11: 11px; --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-16: 16px;
+  --fs-20: 20px; --fs-24: 24px; --fs-32: 32px; --fs-40: 40px;
+
+  --lh-tight: 1.15; --lh-snug: 1.3; --lh-base: 1.45; --lh-table: 1.2;
+  --ls-caps: .06em; --ls-wide: .08em;
+
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+
+  /* ---------- 间距（4px 基准） ---------- */
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:12px; --sp-6:16px; --sp-7:20px; --sp-8:24px;
+  --sp-9:32px; --sp-10:40px; --sp-11:48px; --sp-12:64px;
+
+  /* ---------- 尺寸常量（桌面 1440 基准） ---------- */
+  --nav-w: 224px;
+  --nav-w-collapsed: 56px;
+  --topbar-h: 48px;
+  --page-pad: 24px;
+  --card-pad: 16px;
+  --section-gap: 20px;
+  --row-h: 36px;
+  --row-h-dense: 32px;
+  --ctrl-h: 32px;
+  --ctrl-h-sm: 24px;
+  --ctrl-h-lg: 36px;
+  --col-gutter: 16px;
+  --grid-cols: 12;
+  --icon-sm: 14px; --icon-md: 16px; --icon-lg: 20px;
+  --sidebar-item-h: 32px;
+
+  /* ---------- 圆角（上限 8px） ---------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  /* ---------- 层级 / 投影 ---------- */
+  --shadow-none: none;
+  --shadow-overlay: 0 16px 48px -12px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.06);
+  --shadow-popover: 0 8px 24px -8px rgba(0,0,0,.60), 0 0 0 1px rgba(255,255,255,.06);
+
+  --z-base:0; --z-sticky:10; --z-dropdown:100; --z-drawer:200;
+  --z-modal:300; --z-toast:400; --z-tooltip:500;
+
+  /* ---------- 动效 ---------- */
+  --dur-fast: 120ms; --dur-base: 180ms; --dur-slow: 240ms;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --pulse-cycle: 1.6s;
+}
+
+/* ============================================================
+   亮色映射（核心 12 + 派生）
+   派生补充：--text-inverse / --accent-hover / prov-bg / type-bg
+   ============================================================ */
+[data-theme="light"] {
+  --bg-app:        #F7F8FA;
+  --bg-inset:      #F1F3F6;
+  --bg-surface:    #FFFFFF;
+  --bg-elevated:   #FFFFFF;
+  --bg-hover:      #F1F3F6;
+  --bg-active:     #E8ECF2;
+  --bg-scrim:      rgba(16,19,23,.40);
+  --bg-canvas:     #EDEFF3;
+
+  --border-hairline:#E3E7ED;
+  --border-soft:    rgba(16,19,23,.06);
+  --border-strong:  #CFD6E0;
+
+  --text-primary:  #101317;
+  --text-secondary:#4C5666;
+  --text-tertiary: #6B7583;
+  --text-muted:    #9AA3B0;
+  --text-inverse:  #FFFFFF;   /* ← 派生补充：亮色主按钮反字 */
+  --text-link:     #1F5FD0;
+
+  --accent:        #2F6FE4;
+  --accent-hover:  #1F5FD0;   /* ← 派生补充 */
+  --accent-text:   #1F5FD0;
+  --accent-subtle: rgba(47,111,228,.08);
+  --accent-border: rgba(47,111,228,.32);
+
+  --success:#12885B; --success-subtle:rgba(18,136,91,.08);  --success-border:rgba(18,136,91,.28);
+  --warning:#B26B00; --warning-subtle:rgba(178,107,0,.09);  --warning-border:rgba(178,107,0,.28);
+  --danger: #C8363C; --danger-subtle: rgba(200,54,60,.08);  --danger-border: rgba(200,54,60,.28);
+  --info:   #2F6FE4; --info-subtle:   rgba(47,111,228,.08); --info-border:   rgba(47,111,228,.32);
+  --neutral:#5F6B7D; --neutral-subtle:rgba(95,107,125,.08); --neutral-border:rgba(95,107,125,.26);
+
+  --prov-manual:#3D444F;  --prov-vlm-rex:#C25E1E; --prov-sam21:#5F8C0E;
+  --prov-al-recommend:#B93A82; --prov-import:#5F6B7D; --prov-track:#0E8F80;
+  /* ← 派生补充：亮色底上的 8% 色底需换成对应亮色相 */
+  --prov-manual-bg:      rgba(61,68,79,.07);
+  --prov-vlm-rex-bg:     rgba(194,94,30,.10);
+  --prov-sam21-bg:       rgba(95,140,14,.10);
+  --prov-al-recommend-bg:rgba(185,58,130,.09);
+  --prov-import-bg:      rgba(95,107,125,.09);
+  --prov-track-bg:       rgba(14,143,128,.10);
+
+  --type-detection:#2F6FE4; --type-segmentation:#0B7EA8;
+  --type-detection-bg:    rgba(47,111,228,.08);
+  --type-segmentation-bg: rgba(11,126,168,.08);
+
+  --chart-grid: rgba(16,19,23,.07); --chart-axis:#6B7583;
+  /* chart-1 #4C8DFF 在白底约 3.5:1 保留；2/3/4 换成亮底可辨的深相（≥3:1） */
+  --chart-2: #0E8F80;
+  --chart-3: #B26B00;
+  --chart-4: #B93A82;
+  --shadow-overlay: 0 16px 40px -12px rgba(16,19,23,.18), 0 0 0 1px rgba(16,19,23,.06);
+  --shadow-popover: 0 8px 20px -8px rgba(16,19,23,.16), 0 0 0 1px rgba(16,19,23,.06);
+}
+
+/* ============================================================
+   基础原子类
+   ============================================================ */
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.01em; }
+.text-caps { font-size: var(--fs-11); font-weight: var(--fw-medium); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--text-tertiary); }
+.card { background: var(--bg-surface); border: var(--border-w) solid var(--border-hairline); border-radius: var(--radius-md); padding: var(--card-pad); box-shadow: none; }
+.focus-ring:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--bg-app), 0 0 0 3px var(--accent-border); }

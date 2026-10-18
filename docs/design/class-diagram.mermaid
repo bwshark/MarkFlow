@@ -1,0 +1,420 @@
+%% MarkFlow M1+M2 · 类图
+%% 来源：docs/design/M1-M2-architecture.md §3.2 / §3.6
+%% 修订（用户裁决 2026-10-18）：标注 <<M3>> 的类随训练队列/AutoPipeline 后移 M3
+%% （revision 0002 建表），M1+M2 不实现；其余为本次（M1+M2）范围。
+
+%% ============================================================
+%% 3.2 ORM 类图（数据模型 · 对应规格 §10 各表）
+%% ============================================================
+classDiagram
+    direction LR
+    class BaseMixin {
+        <<mixin>>
+        +datetime created_at
+        +datetime updated_at
+        +datetime deleted_at
+    }
+    class User {
+        +int id
+        +str username
+        +str password_hash
+        +str display_name
+        +str email
+        +int status
+    }
+    class Role {
+        +int id
+        +str code
+        +str name
+    }
+    class UserRole {
+        +int id
+        +int user_id
+        +int role_id
+    }
+    class RefreshToken {
+        +int id
+        +int user_id
+        +str token_hash
+        +datetime expires_at
+        +bool revoked
+    }
+    class Project {
+        +int id
+        +str name
+        +str task_type
+        +int status
+        +str storage_path
+        +int owner_user_id
+    }
+    class ProjectMember {
+        +int id
+        +int project_id
+        +int user_id
+        +str role_code
+    }
+    class Dataset {
+        +int id
+        +int project_id
+        +str name
+        +str kind
+        +str source_path
+        +int file_count
+        +int annotation_count
+        +str split_ratio
+        +int status
+    }
+    class Image {
+        +int id
+        +int dataset_id
+        +str filename
+        +str file_path
+        +int width
+        +int height
+        +int file_size
+        +str md5
+        +str split
+        +str annotation_path
+        +str annotation_status
+        +int annotation_version
+        +JSONB provenance_json
+        +bool is_golden
+    }
+    class Category {
+        +int id
+        +int project_id
+        +str name
+        +str supercategory
+        +str color
+        +bool enabled
+    }
+    class SchemaMigration {
+        +int id
+        +int project_id
+        +JSONB from_schema
+        +JSONB to_schema
+        +JSONB migration_map
+        +int operator_id
+    }
+    class Annotation {
+        +int id
+        +int image_id
+        +int category_id
+        +str shape_type
+        +JSONB geometry_json
+        +float confidence
+        +str source
+        +bool nms_applied
+        +bool hidden
+        +int creator_id
+        +JSONB provenance_json
+        +str noise_state
+    }
+    class AnnotationHistory {
+        +int id
+        +int image_id
+        +int version
+        +int operator_id
+        +str action
+        +JSONB diff_json
+        +str reject_reason
+    }
+    class DatasetSnapshot {
+        +int id
+        +int dataset_id
+        +int version
+        +str fingerprint
+        +JSONB file_fingerprints_json
+        +int schema_version
+        +str manifest_path
+    }
+    class TrainingTask {
+        <<M3 · revision 0002>>
+        +int id
+        +int project_id
+        +int dataset_id
+        +str name
+        +str model_family
+        +str model_variant
+        +str pretrained
+        +int epochs
+        +int batch
+        +int imgsz
+        +str device
+        +int patience
+        +JSONB hyperparams_json
+        +str status
+        +JSONB progress
+        +JSONB metrics_json
+        +str log_path
+        +str output_path
+        +int pid
+        +int dataset_snapshot_id
+        +int random_seed
+        +bool noise_aware
+    }
+    class TrainingQueue {
+        <<M3 · revision 0002>>
+        +int id
+        +int task_id
+        +int position
+        +int priority
+        +str status
+    }
+    class ModelVersion {
+        <<M3 · revision 0002>>
+        +int id
+        +int project_id
+        +int task_id
+        +str version
+        +str family
+        +str format
+        +str weight_path
+        +JSONB metrics_snapshot
+    }
+    class Pipeline {
+        <<M3 · revision 0002>>
+        +int id
+        +int project_id
+        +str name
+        +int input_dataset_id
+        +JSONB ontology_json
+        +str annotator_engine
+        +float conf_threshold
+        +str split_ratio
+        +str model_family
+        +str model_variant
+        +int epochs
+        +int batch
+        +int imgsz
+        +str device
+        +bool noise_aware
+        +str status
+        +str stage
+        +int output_dataset_id
+        +int training_task_id
+    }
+    class GoldenSetSample {
+        +int id
+        +int project_id
+        +int image_id
+        +int annotator_a_id
+        +int annotator_b_id
+        +int arbitrated_by
+        +float kappa
+        +str status
+        +datetime frozen_at
+    }
+
+    User <|-- BaseMixin
+    Project <|-- BaseMixin
+    Dataset <|-- BaseMixin
+    Image <|-- BaseMixin
+    Category <|-- BaseMixin
+    Annotation <|-- BaseMixin
+    SchemaMigration <|-- BaseMixin
+    TrainingTask <|-- BaseMixin
+    ModelVersion <|-- BaseMixin
+    Pipeline <|-- BaseMixin
+
+    User "1" --> "0..*" UserRole
+    Role "1" --> "0..*" UserRole
+    User "1" --> "0..*" RefreshToken
+    User "1" --> "0..*" Project : owner
+    Project "1" --> "0..*" ProjectMember
+    User "1" --> "0..*" ProjectMember
+    Project "1" --> "0..*" Dataset
+    Project "1" --> "0..*" Category
+    Project "1" --> "0..*" SchemaMigration
+    Dataset "1" --> "0..*" Image
+    Image "1" --> "0..*" Annotation
+    Category "1" --> "0..*" Annotation
+    Image "1" --> "0..*" AnnotationHistory
+    Dataset "1" --> "0..*" DatasetSnapshot
+    DatasetSnapshot "1" --> "0..*" TrainingTask : 绑定(不可变)
+    Project "1" --> "0..*" TrainingTask
+    TrainingTask "1" --> "0..1" TrainingQueue
+    Project "1" --> "0..*" ModelVersion
+    Project "1" --> "0..*" Pipeline
+    Pipeline "0..*" --> "1" Dataset : input_dataset
+    Pipeline "0..1" --> "1" Dataset : output_dataset
+    Pipeline "0..1" --> "1" TrainingTask : 入队
+    Project "1" --> "0..*" GoldenSetSample
+    GoldenSetSample "0..*" --> "1" Image
+
+%% ============================================================
+%% 3.6 服务/适配器/执行器类图（后端非 ORM 层）
+%% ============================================================
+classDiagram
+    direction TB
+    class AuthService {
+        +login(username, password, db) TokenPair
+        +refresh(refresh_token, db) TokenPair
+        +logout(token, db) void
+        +me(user_id, db) UserMe
+    }
+    class ProjectService {
+        +create(owner_id, dto, db) Project
+        +list_for_user(user_id, db) Project[]
+        +get_checked(project_id, user_id, db) Project
+        +add_member(project_id, dto, db) Member
+        +archive(project_id, db) void
+    }
+    class DatasetService {
+        +create(project_id, dto, db) Dataset
+        +list(project_id, db) Dataset[]
+        +register_images(dataset_id, files, db) Image[]
+        +stats(dataset_id, db) DatasetStats
+        +set_split(dataset_id, ratio, db) void
+    }
+    class UploadService {
+        +init(dataset_id, req, db) UploadInitResponse
+        +save_part(upload_id, part_no, bytes, db) PartAck
+        +complete(upload_id, db) UploadResult
+        +list_parts(upload_id) int[]
+    }
+    class ImportService {
+        +import_annotations(dataset_id, req, db) ImportResult
+        +build_class_mapping(project_id, source_names) MappingUI
+    }
+    class ExportService {
+        +export(dataset_id, req, db) ExportResult
+        +to_yolo(dataset_id, out_dir, ratio) void
+        +to_coco(dataset_id, out_path) void
+        +to_voc(dataset_id, out_dir) void
+    }
+    class AnnotationService {
+        +get_image_annotations(image_id, db) AnnotationSet
+        +save(image_id, dto, operator_id, db) SaveResult
+        +apply_nms(image_id, iou, db) NmsResult
+        +diff(image_id, from_v, to_v, db) Diff
+    }
+    class AutoAnnotationService {
+        +create_task(dataset_id, dto, operator_id, db) TaskId
+        +execute(task_id) void
+        -write_provenance(image_id, model, params) void
+    }
+    class SamService {
+        +refine_mask(image_id, box_or_points, db) MaskResult
+    }
+    class ReviewService {
+        +submit(image_id, operator_id, db) void
+        +review(image_id, dto, operator_id, db) void
+        +queue(project_id, db) Image[]
+    }
+    class ProvenanceService {
+        +record(kind, payload, db) void
+        +by_image(image_id, db) Lineage
+        +aggregate(project_id, by, db) Aggregate
+    }
+    class SnapshotService {
+        +create(dataset_id, operator_id, db) Snapshot
+        +get(snapshot_id, db) Snapshot
+        +audit_by_model(model_version_id, db) Snapshot[]
+    }
+    class TrainingService {
+        <<M3>>
+        +create(project_id, dto, db) TrainingTask
+        +cancel(task_id, db) void
+        +metrics(task_id, db) Metrics
+    }
+    class PipelineService {
+        <<M3>>
+        +create(project_id, dto, db) Pipeline
+        +run(pipeline_id, db) void
+        +cancel(pipeline_id, db) void
+    }
+    class GoldenService {
+        +setup(project_id, dto, db) void
+        +arbitrate(sample_id, db) void
+        +freeze(sample_id, db) void
+        +regression(project_id, dto, db) RegressionReport
+    }
+    class ModelWeightService {
+        +ensure(name) WeightRef
+        +fetch_all() Manifest
+        +fingerprint(path) str
+    }
+    class ModelPool {
+        <<singleton>>
+        +load(key, loader_fn) Handle
+        +unload(key, reason) void
+        +acquire_exclusive(reason) Context
+        +snapshot() PoolSnapshot
+    }
+    class Predictor {
+        +detect(image, ontology, params) Detections
+        +segment(image, prompts, params) Masks
+    }
+    class RexOmniAdapter {
+        +load(device) void
+        +predict(image, ontology) Detections
+        +unload() void
+    }
+    class SamAdapter {
+        +load(device) void
+        +refine(image, boxes_or_points) Masks
+        +unload() void
+    }
+    class AutodistillWrapper {
+        +predict(image_path, ontology) Detections
+        +trigger_training(target_cfg) void
+    }
+    class CaptionOntology {
+        +str version
+        +to_prompts() str[]
+    }
+    class QueueScheduler {
+        <<M3>>
+        +start() void
+        +enqueue(task_id) void
+        +cancel(task_id) void
+        +recover_on_boot() void
+    }
+    class TrainingRunner {
+        <<M3>>
+        +run(task_id) void
+        -parse_results_csv(path) Metrics
+    }
+    class PipelineRunner {
+        <<M3>>
+        +execute(pipeline_id) void
+        -stage_annotate() void
+        -stage_build_dataset() void
+        -stage_enqueue_training() void
+    }
+    class TaskRunner {
+        +submit(fn, on_progress) TaskId
+        +status(task_id) TaskStatus
+    }
+    class SseManager {
+        +subscribe(topic) Queue
+        +publish(topic, type, payload) void
+        +snapshot(topic) dict
+    }
+
+    AutoAnnotationService --> ModelPool
+    AutoAnnotationService --> Predictor
+    AutoAnnotationService --> ProvenanceService
+    AutoAnnotationService --> TaskRunner
+    SamService --> ModelPool
+    SamService --> Predictor
+    Predictor --> RexOmniAdapter
+    Predictor --> SamAdapter
+    AutodistillWrapper --> RexOmniAdapter
+    AutodistillWrapper --> CaptionOntology
+    AutoAnnotationService --> AutodistillWrapper
+    RexOmniAdapter --> ModelWeightService
+    SamAdapter --> ModelWeightService
+    QueueScheduler --> ModelPool
+    QueueScheduler --> TrainingRunner
+    QueueScheduler --> SseManager
+    TrainingRunner --> TrainingService
+    PipelineRunner --> AutoAnnotationService
+    PipelineRunner --> ExportService
+    PipelineRunner --> SnapshotService
+    PipelineRunner --> TrainingService
+    PipelineRunner --> SseManager
+    PipelineService --> PipelineRunner
+    QueueScheduler --> TaskRunner
+    SseManager --> TrainingService

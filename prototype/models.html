@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>模型版本 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="models">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">模型版本</h1>
+          <div class="page-sub">
+            <span>线上 <span class="badge badge--muted"><svg class="ico"><use href="#i-model"></use></svg>v12 · mAP50-95 <span class="num">0.640</span></span></span>
+            <span class="muted">·</span>
+            <span>最新训练结果 <span class="num">0.671</span>（v13 · 训练中 · 未发布）</span>
+            <span class="muted">·</span>
+            <span>版本绑定快照 ID + 随机种子 + 实验记录 ID</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>导出 ONNX</button>
+          <button class="btn focus-ring" type="button"><svg class="ico"><use href="#i-compare"></use></svg>版本对比</button>
+        </div>
+      </div>
+
+      <!-- ============ 汇总 ============ -->
+      <div class="g-4 mt-16">
+        <div class="metric">
+          <span class="metric__label">版本总数</span>
+          <span class="metric__value num">5</span>
+          <span class="metric__thr">线上 <span class="num">1</span> · 候选 <span class="num">2</span> · 归档 <span class="num">2</span></span>
+        </div>
+        <div class="metric metric--hero">
+          <span class="metric__label">线上 mAP50-95</span>
+          <span class="metric__value num">0.640</span>
+          <span class="metric__thr">95% CI <span class="num">[0.626, 0.654]</span> · 门槛 ≥ 0.60</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">盲测 mAP50</span>
+          <span class="metric__value num">0.842</span>
+          <span class="metric__thr">自评 <span class="num">0.883</span> · 域外落差 <span class="delta-down">−4.1%</span></span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">ONNX 导出</span>
+          <span class="metric__value num">3</span>
+          <span class="metric__thr">成功 <span class="num">2</span> · 失败 <span class="num">1</span> · 排队 <span class="num">1</span></span>
+        </div>
+      </div>
+
+      <div class="g-main-side mt-16">
+
+        <!-- ============ 左：版本列表 + 对比 ============ -->
+        <div class="stack">
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-model"></use></svg>版本列表</div>
+              <span class="hint-11">勾选两个版本可对比；发布 / 回滚需金标准回归通过</span>
+              <span class="spacer"></span>
+              <div class="filter-chips">
+                <button class="chip is-active focus-ring" type="button">全部 <span class="num">5</span></button>
+                <button class="chip focus-ring" type="button">候选</button>
+                <button class="chip focus-ring" type="button">已归档</button>
+              </div>
+            </div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack stack--8">
+
+                <!-- v14 候选 -->
+                <div class="ver-card">
+                  <span>
+                    <span class="ver-no">v14</span>
+                    <span class="ver-sub">候选</span>
+                  </span>
+                  <span style="min-width:0">
+                    <span class="row gap-8">
+                      <span class="badge badge--neutral"><svg class="ico"><use href="#i-pipeline"></use></svg>一键流水线</span>
+                      <span class="hint-11">#1043 · 快照 v13 · <span class="num">7c1e04ba9e62</span> · seed <span class="num">42</span></span>
+                    </span>
+                    <span class="ver-sub">伪标签入训 · noise_aware 开启 · 跳过人工闭环</span>
+                  </span>
+                  <span class="row gap-8">
+                    <span class="num" style="font-size:13px;color:var(--text-primary)">0.648</span>
+                    <span class="hint-11 num">[0.634, 0.662]</span>
+                    <span class="badge badge--warn"><svg class="ico"><use href="#i-clock"></use></svg>未上线</span>
+                  </span>
+                </div>
+
+                <!-- v13 训练中 -->
+                <div class="ver-card is-selected">
+                  <span>
+                    <span class="ver-no">v13</span>
+                    <span class="ver-sub">训练中</span>
+                  </span>
+                  <span style="min-width:0">
+                    <span class="row gap-8">
+                      <span class="badge badge--info"><svg class="ico"><use href="#i-train"></use></svg>人工闭环</span>
+                      <span class="hint-11">#1042 · 快照 v12 · <span class="num">a3f9c2e14d7b</span> · seed <span class="num">42</span></span>
+                    </span>
+                    <span class="ver-sub">yolov11m · ep <span class="num">64</span>/100 · 当前 best 权重</span>
+                  </span>
+                  <span class="row gap-8">
+                    <span class="num" style="font-size:13px;color:var(--text-primary)">0.671</span>
+                    <span class="hint-11 num">[0.659, 0.683]</span>
+                    <span class="badge badge--info"><i class="dot dot--running"></i>ep 64/100</span>
+                  </span>
+                </div>
+
+                <!-- v12 线上 -->
+                <div class="ver-card ver-card--current">
+                  <span>
+                    <span class="ver-no">v12</span>
+                    <span class="ver-sub">线上</span>
+                  </span>
+                  <span style="min-width:0">
+                    <span class="row gap-8">
+                      <span class="badge badge--neutral"><svg class="ico"><use href="#i-train"></use></svg>人工闭环</span>
+                      <span class="hint-11">#1031 · 快照 v11 · <span class="num">5b2e71da4c1f</span> · seed <span class="num">42</span></span>
+                    </span>
+                    <span class="ver-sub">yolov11m · 100 ep · 盲测 mAP50 <span class="num">0.842</span></span>
+                  </span>
+                  <span class="row gap-8">
+                    <span class="num" style="font-size:13px;color:var(--text-primary)">0.640</span>
+                    <span class="hint-11 num">[0.626, 0.654]</span>
+                    <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>线上</span>
+                  </span>
+                </div>
+
+                <!-- v11 归档 -->
+                <div class="ver-card">
+                  <span>
+                    <span class="ver-no">v11</span>
+                    <span class="ver-sub">归档</span>
+                  </span>
+                  <span style="min-width:0">
+                    <span class="row gap-8">
+                      <span class="badge badge--neutral"><svg class="ico"><use href="#i-train"></use></svg>人工闭环</span>
+                      <span class="hint-11">#1026 · 快照 v10 · <span class="num">3e7b91c5d204</span> · seed <span class="num">42</span></span>
+                    </span>
+                    <span class="ver-sub">yolov8l · 100 ep · 归档于 10-14</span>
+                  </span>
+                  <span class="row gap-8">
+                    <span class="num" style="font-size:13px">0.612</span>
+                    <span class="hint-11 num">[0.598, 0.626]</span>
+                    <span class="badge badge--neutral"><svg class="ico"><use href="#i-slash"></use></svg>归档</span>
+                  </span>
+                </div>
+
+                <!-- v10 归档 -->
+                <div class="ver-card">
+                  <span>
+                    <span class="ver-no">v10</span>
+                    <span class="ver-sub">归档</span>
+                  </span>
+                  <span style="min-width:0">
+                    <span class="row gap-8">
+                      <span class="badge badge--neutral"><svg class="ico"><use href="#i-train"></use></svg>人工闭环</span>
+                      <span class="hint-11">#1018 · 快照 v9 · <span class="num">9ac41d3f7b62</span> · seed <span class="num">42</span></span>
+                    </span>
+                    <span class="ver-sub">yolov8n · 100 ep · 首个可用基线</span>
+                  </span>
+                  <span class="row gap-8">
+                    <span class="num" style="font-size:13px">0.574</span>
+                    <span class="hint-11 num">[0.559, 0.589]</span>
+                    <span class="badge badge--neutral"><svg class="ico"><use href="#i-slash"></use></svg>归档</span>
+                  </span>
+                </div>
+
+              </div>
+              <div class="row gap-8 mt-12">
+                <button class="btn btn--sm btn--primary focus-ring" type="button" disabled style="opacity:.4;pointer-events:none" title="金标准回归未跑，发布按钮禁用">发布为线上</button>
+                <button class="btn btn--sm focus-ring" type="button"><svg class="ico"><use href="#i-refresh"></use></svg>回滚到 v12</button>
+                <button class="btn btn--sm btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-flask"></use></svg>查看实验记录</button>
+              </div>
+              <div class="hint-11 mt-8">发布与回滚均需先在金标准集跑回归（McNemar + AP 门槛）；当前 v13 门禁未跑，因提示词 v2.2 回归被拦截（见金标准集）。</div>
+            </div>
+          </section>
+
+          <!-- 版本对比 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-compare"></use></svg>指标对比 · v13 vs v12</div>
+              <span class="hint-11">CI 为 Bootstrap 95% 区间 · 评估口径 COCO API / torchmetrics</span>
+              <span class="spacer"></span>
+              <a class="btn btn--sm btn--ghost focus-ring" href="eval.html"><svg class="ico"><use href="#i-chart"></use></svg>完整评估报告</a>
+            </div>
+            <table class="data">
+              <colgroup><col style="width:132px"><col style="width:96px"><col style="width:96px"><col style="width:96px"><col style="width:150px"><col></colgroup>
+              <thead>
+                <tr><th>指标</th><th class="num">v13</th><th class="num">v12</th><th class="num">Δ</th><th class="num">95% CI</th><th>判读</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>mAP50</td><td class="num">0.902</td><td class="num">0.883</td>
+                  <td class="num delta-up">+0.019</td><td class="num">[+0.004, +0.034]</td>
+                  <td class="hint-11">不含 0 · 显著提升</td>
+                </tr>
+                <tr>
+                  <td>mAP50-95</td><td class="num">0.671</td><td class="num">0.640</td>
+                  <td class="num delta-up">+0.031</td><td class="num">[+0.008, +0.054]</td>
+                  <td class="hint-11">不含 0 · 显著提升</td>
+                </tr>
+                <tr>
+                  <td>Precision</td><td class="num">0.886</td><td class="num">0.867</td>
+                  <td class="num delta-up">+0.019</td><td class="num">[+0.001, +0.037]</td>
+                  <td class="hint-11">误报减少</td>
+                </tr>
+                <tr>
+                  <td>Recall</td><td class="num">0.836</td><td class="num">0.847</td>
+                  <td class="num delta-down">−0.011</td><td class="num">[−0.029, +0.007]</td>
+                  <td class="hint-11" style="color:var(--warning-text)">含 0 · 不显著，trough 拖累</td>
+                </tr>
+                <tr>
+                  <td>F1</td><td class="num">0.860</td><td class="num">0.857</td>
+                  <td class="num delta-up">+0.003</td><td class="num">[−0.012, +0.018]</td>
+                  <td class="hint-11">持平</td>
+                </tr>
+                <tr>
+                  <td>推理延迟 (ms)</td><td class="num">12.4</td><td class="num">12.4</td>
+                  <td class="num">0</td><td class="num">—</td>
+                  <td class="hint-11">同架构，无变化</td>
+                </tr>
+                <tr>
+                  <td>参数量</td><td class="num">20.1 M</td><td class="num">20.1 M</td>
+                  <td class="num">0</td><td class="num">—</td>
+                  <td class="hint-11">yolov11m</td>
+                </tr>
+                <tr>
+                  <td>盲测 mAP50</td><td class="num">—</td><td class="num">0.842</td>
+                  <td class="num">—</td><td class="num">—</td>
+                  <td class="hint-11" style="color:var(--warning-text)">v13 未跑盲测，发布前必跑</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- ONNX 导出 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-download"></use></svg>ONNX 导出记录</div>
+              <span class="hint-11">导出记录纳入版本管理，与权重一同归档</span>
+              <span class="spacer"></span>
+              <button class="btn btn--sm focus-ring" type="button"><svg class="ico"><use href="#i-plus"></use></svg>新建导出</button>
+            </div>
+            <table class="data">
+              <colgroup><col style="width:64px"><col style="width:64px"><col style="width:104px"><col style="width:104px"><col style="width:96px"><col style="width:112px"><col><col style="width:112px"></colgroup>
+              <thead>
+                <tr><th>版本</th><th class="num">opset</th><th>动态 batch</th><th>动态 imgsz</th><th class="num">大小</th><th>状态</th><th>说明</th><th>时间</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge--neutral">v13</span></td>
+                  <td class="num">17</td>
+                  <td><span class="switch is-on" title="开"><i></i></span></td>
+                  <td><span class="switch is-on" title="开"><i></i></span></td>
+                  <td class="num">—</td>
+                  <td><span class="badge badge--neutral"><i class="dot dot--queued"></i>排队</span></td>
+                  <td class="hint-11">训练完成后自动导出</td>
+                  <td class="num" style="color:var(--text-tertiary)">—</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--pass">v12</span></td>
+                  <td class="num">17</td>
+                  <td><span class="switch is-on" title="开"><i></i></span></td>
+                  <td><span class="switch is-on" title="开"><i></i></span></td>
+                  <td class="num">39.8 MB</td>
+                  <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td>
+                  <td class="hint-11">边缘部署已采用</td>
+                  <td class="num" style="color:var(--text-tertiary)">10-16 20:14</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--pass">v12</span></td>
+                  <td class="num">12</td>
+                  <td><span class="switch" title="关"><i></i></span></td>
+                  <td><span class="switch" title="关"><i></i></span></td>
+                  <td class="num">—</td>
+                  <td><span class="badge badge--fail"><svg class="ico"><use href="#i-x"></use></svg>failed</span></td>
+                  <td class="hint-11" style="color:var(--warning-text)">opset 12 不支持当前激活导出路径，已改用 17</td>
+                  <td class="num" style="color:var(--text-tertiary)">10-16 19:40</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--neutral">v11</span></td>
+                  <td class="num">17</td>
+                  <td><span class="switch is-on" title="开"><i></i></span></td>
+                  <td><span class="switch" title="关"><i></i></span></td>
+                  <td class="num">39.8 MB</td>
+                  <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td>
+                  <td class="hint-11">固定 imgsz 640</td>
+                  <td class="num" style="color:var(--text-tertiary)">10-14 12:02</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+        </div>
+
+        <!-- ============ 右：时间线 + 门禁 + 备注 ============ -->
+        <div class="stack">
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-clock"></use></svg>版本演进</div></div>
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="vtl">
+                <div class="vtl-item vtl-item--now">
+                  <div class="vtl-t">v14 候选 · 一键流水线产出</div>
+                  <div class="vtl-m">10-17 22:10 · mAP50-95 <span class="num">0.648</span> · 未上线</div>
+                </div>
+                <div class="vtl-item vtl-item--now">
+                  <div class="vtl-t">v13 训练中 · #1042</div>
+                  <div class="vtl-m">10-17 21:12 入队 · ep <span class="num">64</span>/100 · best <span class="num">0.671</span></div>
+                </div>
+                <div class="vtl-item">
+                  <div class="vtl-t">v12 发布为线上 · #1031</div>
+                  <div class="vtl-m">10-16 20:30 · 金标准回归通过（Δ <span class="num">+0.028</span>，p <span class="num">0.21</span>）</div>
+                </div>
+                <div class="vtl-item">
+                  <div class="vtl-t">v11 归档</div>
+                  <div class="vtl-m">10-14 12:40 · 被 v12 取代</div>
+                </div>
+                <div class="vtl-item vtl-item--fail">
+                  <div class="vtl-t">提示词 v2.2 回归被拦截</div>
+                  <div class="vtl-m">10-17 21:52 · ΔmAP50-95 <span class="num">−2.1%</span> · p <span class="num">0.038</span></div>
+                </div>
+                <div class="vtl-item">
+                  <div class="vtl-t">v10 首个可用基线</div>
+                  <div class="vtl-m">10-08 15:20 · mAP50-95 <span class="num">0.574</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="gate-banner gate-banner--info">
+            <span class="gate-banner__icon"><svg class="ico"><use href="#i-shield"></use></svg></span>
+            <div class="gate-banner__copy">
+              <div class="gate-banner__title">v13 发布门禁未通过</div>
+              <div class="gate-banner__desc">
+                金标准回归未跑（提示词 v2.2 变更仍处拦截态），且盲测 mAP50 缺失。发布前需完成：金标准回归 + 盲测验证。
+              </div>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-file"></use></svg>版本备注</div></div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack stack--12">
+                <div class="stack" style="gap:3px">
+                  <span class="row gap-8"><span class="badge badge--pass">v12</span><span class="hint-11">周唯 · 10-16 20:30</span></span>
+                  <span class="hint-11">盲测 0.842 / 自评 0.883，域外落差 4.1%， calf 与 trough 仍是短板。</span>
+                </div>
+                <div class="stack" style="gap:3px">
+                  <span class="row gap-8"><span class="badge badge--info">v13</span><span class="hint-11">吴江 · 10-17 21:12</span></span>
+                  <span class="hint-11">与 v12 同架构同超参，唯一变量为数据快照 v12（+220 样本、飞轮第 7 轮回灌）。</span>
+                </div>
+                <div class="stack" style="gap:3px">
+                  <span class="row gap-8"><span class="badge badge--neutral">v14</span><span class="hint-11">系统 · 10-17 22:10</span></span>
+                  <span class="hint-11">一键流水线产物，伪标签入训开启噪声感知；未走人工闭环，仅作对照。</span>
+                </div>
+              </div>
+              <div class="hint-11 mt-12">版本备注与数据集快照、训练任务、实验记录三者互相关联，可从任一环节反向追溯。</div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>快照与血缘 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="lineage">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">快照与血缘</h1>
+          <div class="page-sub">
+            <span>数据集不可变快照 · 指纹冻结 · 双向审计</span>
+            <span class="muted">·</span>
+            <span>当前快照 <span class="badge badge--muted"><svg class="ico"><use href="#i-lock"></use></svg>v12 · <span class="num">a3f9c2e14d7b</span></span></span>
+            <span class="muted">·</span>
+            <span>标签 schema <span class="num">v3</span></span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>导出 manifest</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-plus"></use></svg>创建快照</button>
+        </div>
+      </div>
+
+      <!-- ============ 汇总 ============ -->
+      <div class="g-4 mt-16">
+        <div class="metric">
+          <span class="metric__label">快照总数</span>
+          <span class="metric__value num">13</span>
+          <span class="metric__thr">v1 → v13 · 首版 09-02</span>
+        </div>
+        <div class="metric metric--hero">
+          <span class="metric__label">当前快照标签</span>
+          <span class="metric__value num">24,116</span>
+          <span class="metric__thr">8,420 张 · 6 类 · schema v3</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">可回溯训练</span>
+          <span class="metric__value num">27</span>
+          <span class="metric__thr">全部绑定 snapshot_id + seed</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">schema 迁移</span>
+          <span class="metric__value num">3</span>
+          <span class="metric__thr">最近 10-15 · 全部可回滚</span>
+        </div>
+      </div>
+
+      <!-- ============ 血缘链 ============ -->
+      <section class="panel mt-16">
+        <div class="panel__head">
+          <div class="panel__title"><svg class="ico"><use href="#i-git"></use></svg>全链路血缘 · 线上模型 v12</div>
+          <span class="hint-11">模型 → 训练任务 → 数据集快照 → 标注文件指纹 → 原始素材，逐跳可点开</span>
+        </div>
+        <div class="panel__body" style="padding:14px 16px">
+          <div class="ln-chain">
+            <div class="ln-node">
+              <span class="ln-node__k">模型版本</span>
+              <span class="ln-node__v">v12 · yolo-v12.pt</span>
+              <span class="ln-node__m">mAP50-95 <span class="num">0.640</span> · 线上</span>
+            </div>
+            <div class="ln-arrow"><svg class="ico"><use href="#i-arrow-right"></use></svg></div>
+            <div class="ln-node">
+              <span class="ln-node__k">训练任务</span>
+              <span class="ln-node__v">#1031 · yolov11m</span>
+              <span class="ln-node__m">seed <span class="num">42</span> · 100 ep · bs 16</span>
+            </div>
+            <div class="ln-arrow"><svg class="ico"><use href="#i-arrow-right"></use></svg></div>
+            <div class="ln-node">
+              <span class="ln-node__k">数据集快照</span>
+              <span class="ln-node__v">v11 · 5b2e71da4c1f</span>
+              <span class="ln-node__m">8,200 样本 · schema v3</span>
+            </div>
+            <div class="ln-arrow"><svg class="ico"><use href="#i-arrow-right"></use></svg></div>
+            <div class="ln-node">
+              <span class="ln-node__k">标注文件</span>
+              <span class="ln-node__v">labels.json · c71a90f2be48</span>
+              <span class="ln-node__m">23,486 标签 · 文件级指纹</span>
+            </div>
+            <div class="ln-arrow"><svg class="ico"><use href="#i-arrow-right"></use></svg></div>
+            <div class="ln-node">
+              <span class="ln-node__k">原始素材</span>
+              <span class="ln-node__v">images/ · e40b2d7fa913</span>
+              <span class="ln-node__m">8,200 张 · 分片上传</span>
+            </div>
+          </div>
+          <div class="hint-11 mt-12">
+            快照一旦冻结即不可变；训练入队、导出、一键流水线生成数据集时自动创建。指纹为 <span class="mono">SHA-256</span>（文件级 + 整体级）双份落库。
+          </div>
+        </div>
+      </section>
+
+      <div class="g-side-main mt-16">
+
+        <!-- ============ 右窄栏：快照详情 ============ -->
+        <section class="panel">
+          <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-file"></use></svg>快照 v12 详情</div></div>
+          <div class="panel__body" style="padding:12px 14px">
+            <div class="stack stack--12">
+              <div class="kv-line"><span class="kv-line__k">数据集</span><span class="kv-line__v">现场采集-v3</span></div>
+              <div class="kv-line"><span class="kv-line__k">整体指纹</span><span class="kv-line__v num" style="font-size:11px">a3f9c2e14d7b…</span></div>
+              <div class="kv-line"><span class="kv-line__k">schema</span><span class="kv-line__v">v3 · 6 类</span></div>
+              <div class="kv-line"><span class="kv-line__k">样本 / 标签</span><span class="kv-line__v"><span class="num">8,420</span> / <span class="num">24,116</span></span></div>
+              <div class="kv-line"><span class="kv-line__k">划分</span><span class="kv-line__v num">6,728 / 846 / 846</span></div>
+              <div class="kv-line"><span class="kv-line__k">触发</span><span class="kv-line__v">导出触发</span></div>
+              <div class="kv-line"><span class="kv-line__k">创建人</span><span class="kv-line__v">周唯 · 10-17 21:54</span></div>
+            </div>
+            <div class="mt-12" style="padding-top:10px;border-top:1px solid var(--border-hairline)">
+              <div class="hint-11">manifest 路径</div>
+              <div class="mono mt-4" style="font-size:11px;color:var(--text-secondary);word-break:break-all">
+                /snapshots/12/现场采集-v3/v12/manifest.json
+              </div>
+              <div class="hint-11 mt-12">文件级指纹（前 5 项）</div>
+              <div class="stack stack--8 mt-6">
+                <div class="kv-line"><span class="kv-line__k num">labels.json</span><span class="kv-line__v num" style="font-size:11px">c71a90f2be48</span></div>
+                <div class="kv-line"><span class="kv-line__k num">images/</span><span class="kv-line__v num" style="font-size:11px">e40b2d7fa913</span></div>
+                <div class="kv-line"><span class="kv-line__k num">dataset.yaml</span><span class="kv-line__v num" style="font-size:11px">2fd5c80613ae</span></div>
+                <div class="kv-line"><span class="kv-line__k num">classes.txt</span><span class="kv-line__v num" style="font-size:11px">7a1e9b4c20d5</span></div>
+                <div class="kv-line"><span class="kv-line__k num">train.txt</span><span class="kv-line__v num" style="font-size:11px">b8c04f1d72e6</span></div>
+              </div>
+            </div>
+            <div class="row gap-8 mt-12">
+              <button class="btn btn--sm focus-ring" type="button"><svg class="ico"><use href="#i-clock"></use></svg>回溯到此快照</button>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-compare"></use></svg>与 v11 比对</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 主栏：快照历史 ============ -->
+        <section class="panel panel--flush">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-layers"></use></svg>快照历史</div>
+            <span class="hint-11">历史可回溯，训练仅供绑已冻结快照</span>
+            <span class="spacer"></span>
+            <div class="filter-chips">
+              <button class="chip is-active focus-ring" type="button">全部 <span class="num">13</span></button>
+              <button class="chip focus-ring" type="button">导出触发</button>
+              <button class="chip focus-ring" type="button">训练入队</button>
+              <button class="chip focus-ring" type="button">一键流水线</button>
+            </div>
+          </div>
+          <table class="data">
+            <colgroup><col style="width:52px"><col style="width:112px"><col style="width:118px"><col style="width:72px"><col style="width:76px"><col style="width:56px"><col><col style="width:88px"><col style="width:80px"></colgroup>
+            <thead>
+              <tr><th>版本</th><th>创建时间</th><th>触发来源</th><th class="num">样本</th><th class="num">标签</th><th class="num">schema</th><th>整体指纹</th><th>创建人</th><th class="ta-r">操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge--info">v13</span></td>
+                <td class="num" style="color:var(--text-tertiary)">10-17 22:10</td>
+                <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-pipeline"></use></svg>一键流水线</span></td>
+                <td class="num">2,140</td>
+                <td class="num">6,418</td>
+                <td class="num">v3</td>
+                <td class="num">7c1e04ba9e62</td>
+                <td>系统</td>
+                <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">回溯</button></td>
+              </tr>
+              <tr class="is-selected">
+                <td><span class="badge badge--pass">v12</span> <span class="badge badge--muted">当前</span></td>
+                <td class="num" style="color:var(--text-tertiary)">10-17 21:54</td>
+                <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-download"></use></svg>导出触发</span></td>
+                <td class="num">8,420</td>
+                <td class="num">24,116</td>
+                <td class="num">v3</td>
+                <td class="num">a3f9c2e14d7b</td>
+                <td>周唯</td>
+                <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">详情</button></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge--neutral">v11</span></td>
+                <td class="num" style="color:var(--text-tertiary)">10-16 19:32</td>
+                <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-train"></use></svg>训练入队</span></td>
+                <td class="num">8,200</td>
+                <td class="num">23,486</td>
+                <td class="num">v3</td>
+                <td class="num">5b2e71da4c1f</td>
+                <td>吴江</td>
+                <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">回溯</button></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge--neutral">v10</span></td>
+                <td class="num" style="color:var(--text-tertiary)">10-14 11:08</td>
+                <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-download"></use></svg>导出触发</span></td>
+                <td class="num">7,860</td>
+                <td class="num">22,104</td>
+                <td class="num">v2</td>
+                <td class="num">3e7b91c5d204</td>
+                <td>吴江</td>
+                <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">回溯</button></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge--neutral">v9</span></td>
+                <td class="num" style="color:var(--text-tertiary)">10-11 16:44</td>
+                <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-plus"></use></svg>手动创建</span></td>
+                <td class="num">7,240</td>
+                <td class="num">20,318</td>
+                <td class="num">v2</td>
+                <td class="num">9ac41d3f7b62</td>
+                <td>周唯</td>
+                <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">回溯</button></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge--neutral">v8</span></td>
+                <td class="num" style="color:var(--text-tertiary)">10-06 09:20</td>
+                <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-train"></use></svg>训练入队</span></td>
+                <td class="num">6,580</td>
+                <td class="num">18,242</td>
+                <td class="num">v2</td>
+                <td class="num">d16a8f3b9c07</td>
+                <td>陈默</td>
+                <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">回溯</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="panel__foot">
+            <span class="hint-11">仅展示最近 6 个快照，共 13 个；更早在「全部」筛选中展开。</span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ============ 血缘查询 ============ -->
+      <section class="panel panel--flush mt-16">
+        <div class="panel__head">
+          <div class="panel__title"><svg class="ico"><use href="#i-search"></use></svg>血缘查询</div>
+          <div class="filter-chips">
+            <button class="chip focus-ring" type="button">按图</button>
+            <button class="chip focus-ring" type="button">按标签</button>
+            <button class="chip is-active focus-ring" type="button">按来源</button>
+            <button class="chip focus-ring" type="button">按操作者</button>
+          </div>
+          <span class="spacer"></span>
+          <span class="hint-11">当前快照 v12 · 24,116 条标签</span>
+        </div>
+        <table class="data">
+          <colgroup><col style="width:168px"><col style="width:88px"><col><col style="width:112px"><col style="width:96px"><col style="width:120px"></colgroup>
+          <thead>
+            <tr><th>来源</th><th class="num">标签数</th><th>占比</th><th class="num">平均置信度</th><th class="num">涉及图片</th><th>最近操作者</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="row gap-8"><i class="prov prov--vlm-rex"></i><span class="mono">vlm_rex</span></span></td>
+              <td class="num">11,842</td>
+              <td><span class="hbar-cell"><span class="hbar"><i style="width:100%"></i></span><span class="hbar-pct num">49.1%</span></span></td>
+              <td class="num">0.82</td>
+              <td class="num">7,904</td>
+              <td>Rex-Omni-3B · 提示词 v2.1</td>
+            </tr>
+            <tr>
+              <td><span class="row gap-8"><i class="prov prov--manual"></i><span class="mono">manual</span></span></td>
+              <td class="num">8,416</td>
+              <td><span class="hbar-cell"><span class="hbar"><i style="width:71.1%"></i></span><span class="hbar-pct num">34.9%</span></span></td>
+              <td class="num">—</td>
+              <td class="num">5,318</td>
+              <td>林清越 · 陈默</td>
+            </tr>
+            <tr>
+              <td><span class="row gap-8"><i class="prov prov--sam21"></i><span class="mono">sam21</span></span></td>
+              <td class="num">2,107</td>
+              <td><span class="hbar-cell"><span class="hbar"><i style="width:17.8%"></i></span><span class="hbar-pct num">8.7%</span></span></td>
+              <td class="num">0.91</td>
+              <td class="num">1,406</td>
+              <td>SAM2.1 · mask 精修</td>
+            </tr>
+            <tr>
+              <td><span class="row gap-8"><i class="prov prov--al-recommend"></i><span class="mono">al_recommend</span></span></td>
+              <td class="num">1,264</td>
+              <td><span class="hbar-cell"><span class="hbar"><i style="width:10.7%"></i></span><span class="hbar-pct num">5.2%</span></span></td>
+              <td class="num">0.44</td>
+              <td class="num">1,264</td>
+              <td>飞轮第 7 轮 · uncertainty</td>
+            </tr>
+            <tr>
+              <td><span class="row gap-8"><i class="prov prov--track"></i><span class="mono">track</span></span></td>
+              <td class="num">372</td>
+              <td><span class="hbar-cell"><span class="hbar"><i style="width:3.1%"></i></span><span class="hbar-pct num">1.5%</span></span></td>
+              <td class="num">0.88</td>
+              <td class="num">216</td>
+              <td>SAM3 跟踪传播 · barn_cam03</td>
+            </tr>
+            <tr>
+              <td><span class="row gap-8"><i class="prov prov--import"></i><span class="mono">import</span></span></td>
+              <td class="num">115</td>
+              <td><span class="hbar-cell"><span class="hbar"><i style="width:1.0%;min-width:2px"></i></span><span class="hbar-pct num">0.5%</span></span></td>
+              <td class="num">—</td>
+              <td class="num">96</td>
+              <td>导入 · coco_cattle_v2.json</td>
+            </tr>
+            <tr style="background:var(--bg-inset)">
+              <td class="text-caps">合计</td>
+              <td class="num" style="color:var(--text-primary);font-weight:600">24,116</td>
+              <td class="hint-11">占比为四舍五入值，合计可能不足 100%</td>
+              <td class="num">0.79</td>
+              <td class="num">8,420</td>
+              <td class="hint-11">与快照 v12 标签总数一致</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============ schema 演进 ============ -->
+      <section class="panel panel--flush mt-16">
+        <div class="panel__head">
+          <div class="panel__title"><svg class="ico"><use href="#i-tag"></use></svg>schema 演进迁移</div>
+          <span class="hint-11">表结构迁移走 Alembic 版本链；类别改名 / 合并属业务迁移，记录于此并可回滚</span>
+        </div>
+        <table class="data">
+          <colgroup><col style="width:112px"><col style="width:96px"><col><col style="width:96px"><col style="width:96px"><col style="width:120px"><col style="width:80px"></colgroup>
+          <thead>
+            <tr><th>时间</th><th>版本</th><th>类别 from → to 映射</th><th class="num">影响标签</th><th class="num">影响图片</th><th>操作者</th><th class="ta-r">回滚</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-15 14:02</td>
+              <td><span class="badge badge--neutral">v2 → v3</span></td>
+              <td><span class="mono">vehicle</span> 由 <span class="mono">person</span> 中拆分独立成类</td>
+              <td class="num">1,842</td>
+              <td class="num">612</td>
+              <td>周唯（质量工程师）</td>
+              <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">回滚</button></td>
+            </tr>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">10-08 10:26</td>
+              <td><span class="badge badge--neutral">v1 → v2</span></td>
+              <td><span class="mono">trough</span> 从 <span class="mono">feeder</span> 拆出（原合并标注解绑）</td>
+              <td class="num">2,406</td>
+              <td class="num">884</td>
+              <td>周唯（质量工程师）</td>
+              <td class="ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">回滚</button></td>
+            </tr>
+            <tr>
+              <td class="num" style="color:var(--text-tertiary)">09-22 17:40</td>
+              <td><span class="badge badge--neutral">v1 初始</span></td>
+              <td>新增 <span class="mono">person</span> / <span class="mono">vehicle</span> 两类</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td>何叙（管理员）</td>
+              <td class="ta-r"><span class="hint-11">基线</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="panel__foot">
+          <span class="hint-11">旧快照按创建时的 schema 版本回溯，导出时按需降级或映射；迁移记录与 Alembic 版本链按时间对齐。</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

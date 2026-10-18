@@ -1,0 +1,30 @@
+# ============================================================
+# MarkFlow backend · .gitignore
+# 说明：虚拟环境建在 backend/.venv（由 uv 管理），务必忽略，勿提交。
+# ============================================================
+
+# --- Python 虚拟环境（uv 创建，非源码）---
+.venv/
+venv/
+env/
+
+# --- 字节码 / 缓存 ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# --- 工具缓存 ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- 本地环境配置（仅提交 .env.example）---
+.env
+
+# --- 编辑器 / OS ---
+.idea/
+.vscode/
+.DS_Store

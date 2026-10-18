@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>质量看板 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="quality">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">质量看板</h1>
+          <div class="page-sub">
+            <span>快照 <span class="num">v12</span> · <span class="num">a3f9c2e14d7b</span></span>
+            <span class="muted">·</span>
+            <span>统计窗口 2026-10-01 → 2026-10-17</span>
+            <span class="muted">·</span>
+            <span>样本 <span class="num">1,000</span> 抽样 / <span class="num">8,420</span> 全量</span>
+            <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>6 项门槛 5 通过</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <div class="seg seg--xs" role="group" aria-label="层级">
+            <button class="seg__btn is-active focus-ring" type="button">标注层</button>
+            <button class="seg__btn focus-ring" type="button">数据层</button>
+            <button class="seg__btn focus-ring" type="button">模型层</button>
+          </div>
+          <button class="btn focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>导出报告</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-lightning"></use></svg>重跑质量计算</button>
+        </div>
+      </div>
+
+      <!-- ============ 常驻面包屑 ============ -->
+      <div class="readonly-bar" style="border-style:solid;height:38px">
+        <svg class="ico ico--14" style="color:var(--text-tertiary)"><use href="#i-quality"></use></svg>
+        <span>质量看板</span><span class="muted">/</span>
+        <span>标注层</span><span class="muted">/</span>
+        <span>IAA</span><span class="muted">/</span>
+        <span style="color:var(--text-primary);font-family:var(--font-mono)">calf</span>
+        <span class="spacer"></span>
+        <button class="btn btn--sm btn--ghost focus-ring" type="button" title="筛选已写进 URL 参数，可分享给同组 · 技术串：debug=quality:iaa:calf">
+          <svg class="ico ico--14"><use href="#i-copy"></use></svg>筛选已同步至链接 · 复制
+        </button>
+      </div>
+
+      <!-- ============ 六项门槛条 ============ -->
+      <div class="g-6">
+        <a class="metric metric--pass" href="#iaa" style="text-decoration:none">
+          <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+          <span class="metric__label">IAA · Kappa</span>
+          <span class="metric__value">0.83</span>
+          <span class="metric__thr">门槛 ≥ 0.80</span>
+        </a>
+        <a class="metric metric--pass" href="#data" style="text-decoration:none">
+          <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+          <span class="metric__label">脏数据率</span>
+          <span class="metric__value">0.8<small>%</small></span>
+          <span class="metric__thr">门槛 &lt; 5%</span>
+        </a>
+        <a class="metric metric--pass" href="#model" style="text-decoration:none">
+          <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+          <span class="metric__label">ECE</span>
+          <span class="metric__value">0.063</span>
+          <span class="metric__thr">门槛 ≤ 0.10</span>
+        </a>
+        <a class="metric metric--pass" href="#model" style="text-decoration:none">
+          <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+          <span class="metric__label">回归 AP</span>
+          <span class="metric__value">−0.2<small>%</small></span>
+          <span class="metric__thr">门槛不下降</span>
+        </a>
+        <a class="metric metric--warn" href="#data" style="text-decoration:none">
+          <span class="metric__badge badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>预警</span>
+          <span class="metric__label">长尾类别</span>
+          <span class="metric__value">2</span>
+          <span class="metric__thr">门槛 ≤ 1 · trough / calf</span>
+        </a>
+        <a class="metric metric--pass" href="#noise" style="text-decoration:none">
+          <span class="metric__badge badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>达标</span>
+          <span class="metric__label">噪声率</span>
+          <span class="metric__value">4.7<small>%</small></span>
+          <span class="metric__thr">门槛 &lt; 8%</span>
+        </a>
+      </div>
+
+      <!-- ============ 标注层 · 三张卡 ============ -->
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px" id="iaa">
+
+        <!-- IAA -->
+        <section class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-user"></use></svg>标注一致性 IAA</div>
+            <span class="badge badge--pass">Fleiss Kappa 0.83</span>
+          </div>
+          <div class="panel__body" style="padding:12px 16px 14px">
+            <div class="row gap-8" style="font-size:11px;color:var(--text-tertiary)">
+              <span>scope <span class="num" style="color:var(--text-secondary)">vlm_human</span></span>
+              <span class="muted">·</span>
+              <span>样本 <span class="num" style="color:var(--text-secondary)">1,000</span></span>
+              <span class="muted">·</span>
+              <span class="num">2026-10-15</span>
+            </div>
+            <div class="mt-12">
+              <div class="hbar-row"><span class="hbar-row__k">vehicle</span><span class="hbar"><i style="width:93%"></i></span><span class="hbar-row__v">0.93</span><span class="hbar-row__s"><span class="badge badge--pass">pass</span></span></div>
+              <div class="hbar-row"><span class="hbar-row__k">cattle</span><span class="hbar"><i style="width:91%"></i></span><span class="hbar-row__v">0.91</span><span class="hbar-row__s"><span class="badge badge--pass">pass</span></span></div>
+              <div class="hbar-row"><span class="hbar-row__k">person</span><span class="hbar"><i style="width:88%"></i></span><span class="hbar-row__v">0.88</span><span class="hbar-row__s"><span class="badge badge--pass">pass</span></span></div>
+              <div class="hbar-row"><span class="hbar-row__k">feeder</span><span class="hbar"><i style="width:86%"></i></span><span class="hbar-row__v">0.86</span><span class="hbar-row__s"><span class="badge badge--pass">pass</span></span></div>
+              <div class="hbar-row"><span class="hbar-row__k" style="color:var(--danger-text)">calf</span><span class="hbar"><i class="is-fail" style="width:74%"></i></span><span class="hbar-row__v" style="color:var(--danger-text)">0.74</span><span class="hbar-row__s"><span class="badge badge--fail">fail</span></span></div>
+              <div class="hbar-row"><span class="hbar-row__k" style="color:var(--danger-text)">trough</span><span class="hbar"><i class="is-fail" style="width:68%"></i></span><span class="hbar-row__v" style="color:var(--danger-text)">0.68</span><span class="hbar-row__s"><span class="badge badge--fail">fail</span></span></div>
+            </div>
+            <div class="hint-11 mt-12">calf / trough 一致性低于门槛，多因「小牛 vs 成牛」「料槽 vs 饲栏」边界模糊，已进仲裁队列 12 条。</div>
+          </div>
+        </section>
+
+        <!-- 置信度分布 -->
+        <section class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-chart"></use></svg>置信度分布</div>
+            <span class="badge badge--warn">0.4–0.5 偏高</span>
+          </div>
+          <div class="panel__body" style="padding:12px 16px 14px">
+            <div class="row gap-8" style="font-size:11px;color:var(--text-tertiary)">
+              <span>样本 <span class="num" style="color:var(--text-secondary)">8,420</span> · 框 <span class="num" style="color:var(--text-secondary)">24,116</span></span>
+            </div>
+            <div class="histo mt-12" aria-hidden="true">
+              <div class="histo__col"><i class="histo__bar" style="height:22%"></i></div>
+              <div class="histo__col"><i class="histo__bar" style="height:38%"></i></div>
+              <div class="histo__col"><i class="histo__bar" style="height:56%"></i></div>
+              <div class="histo__col"><i class="histo__bar" style="height:74%"></i></div>
+              <div class="histo__col"><i class="histo__bar histo__bar--hl" style="height:92%"></i></div>
+              <div class="histo__col"><i class="histo__bar" style="height:64%"></i></div>
+              <div class="histo__col"><i class="histo__bar" style="height:52%"></i></div>
+              <div class="histo__col"><i class="histo__bar" style="height:41%"></i></div>
+              <div class="histo__col"><i class="histo__bar" style="height:33%"></i></div>
+              <div class="histo__col"><i class="histo__bar" style="height:24%"></i></div>
+            </div>
+            <div class="histo__x" style="font-size:9px;color:var(--text-muted);font-family:var(--font-mono);display:flex;gap:3px">
+              <span>.05</span><span>.15</span><span>.25</span><span>.35</span><span style="color:var(--warning-text)">.45</span><span>.55</span><span>.65</span><span>.75</span><span>.85</span><span>.95</span>
+            </div>
+            <div class="hint-11 mt-12">0.4–0.5 区间堆积 <span class="num" style="color:var(--warning-text)">3,142</span> 框（13%），是仲裁与重标的优先区；&lt; 0.4 已进入噪声判定。</div>
+          </div>
+        </section>
+
+        <!-- 噪声三态 -->
+        <section class="panel" id="noise">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-filter"></use></svg>噪声估计</div>
+            <span class="badge badge--pass">estimated_noise_rate 4.7%</span>
+          </div>
+          <div class="panel__body" style="padding:12px 16px 14px">
+            <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-tertiary)">
+              <span>来源 <span class="num" style="color:var(--text-secondary)">vlm_rex</span> 预标注 · thr 0.35</span>
+              <span>门槛 &lt; 8%</span>
+            </div>
+
+            <div class="stack mt-12" style="gap:8px">
+              <div class="row" style="justify-content:space-between">
+                <span class="row gap-8" style="font-size:12px;color:var(--text-primary)">
+                  <svg class="ico ico--14" style="color:var(--nz-suspect)"><use href="#i-warn"></use></svg>noise_suspect
+                </span>
+                <span class="num" style="font-size:13px">118</span>
+              </div>
+              <div class="hint-11" style="margin-left:22px">模型自评可疑，待人工判定；不参与训练。</div>
+
+              <div class="row" style="justify-content:space-between">
+                <span class="row gap-8" style="font-size:12px;color:var(--text-tertiary);text-decoration:line-through">
+                  <svg class="ico ico--14" style="color:var(--nz-filtered);text-decoration:none"><use href="#i-x"></use></svg>noise_filtered
+                </span>
+                <span class="num" style="font-size:13px;color:var(--text-tertiary)">86</span>
+              </div>
+              <div class="hint-11" style="margin-left:22px">已从训练集剔除，导出时不出现在标签文件里。</div>
+
+              <div class="row" style="justify-content:space-between">
+                <span class="row gap-8" style="font-size:12px;color:var(--text-secondary)">
+                  <svg class="ico ico--14" style="color:var(--nz-downweighted)"><use href="#i-arrow-down"></use></svg>downweighted
+                </span>
+                <span class="num" style="font-size:13px;color:var(--text-secondary)">214</span>
+              </div>
+              <div class="hint-11" style="margin-left:22px">保留但降权 0.5，训练时按 noise_aware 生效。</div>
+            </div>
+
+            <div class="hint-11 mt-12">三态互斥，同一框只能落一个状态；状态变更写 annotation_history。</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ 数据层 ============ -->
+      <div class="g-main-side" id="data">
+        <div class="stack">
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-database"></use></svg>类别分布与长尾</div>
+              <span class="hint-11">按实例数排序 · 共 24,116 框 · 长尾阈值 &lt; 300</span>
+            </div>
+            <table class="data">
+              <colgroup><col style="width:132px"><col style="width:88px"><col><col style="width:80px"><col style="width:104px"></colgroup>
+              <thead>
+                <tr><th>类别</th><th class="num">实例数</th><th>占比</th><th class="num">样本数</th><th>判定</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="row gap-6"><i class="prov prov--manual"></i>cattle</span></td>
+                  <td class="num">14,564</td>
+                  <td>
+                    <span class="hbar-cell">
+                      <span class="hbar"><i style="width:60.4%;min-width:2px"></i></span>
+                      <span class="hbar-pct num">60.4%</span>
+                    </span>
+                  </td>
+                  <td class="num">3,122</td>
+                  <td><span class="badge badge--neutral">head</span></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-6"><i class="prov prov--manual"></i>feeder</span></td>
+                  <td class="num">4,916</td>
+                  <td>
+                    <span class="hbar-cell">
+                      <span class="hbar"><i style="width:20.4%;min-width:2px"></i></span>
+                      <span class="hbar-pct num">20.4%</span>
+                    </span>
+                  </td>
+                  <td class="num">1,884</td>
+                  <td><span class="badge badge--neutral">body</span></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-6"><i class="prov prov--manual"></i>person</span></td>
+                  <td class="num">2,355</td>
+                  <td>
+                    <span class="hbar-cell">
+                      <span class="hbar"><i style="width:9.8%;min-width:2px"></i></span>
+                      <span class="hbar-pct num">9.8%</span>
+                    </span>
+                  </td>
+                  <td class="num">1,120</td>
+                  <td><span class="badge badge--neutral">body</span></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-6"><i class="prov prov--manual"></i>vehicle</span></td>
+                  <td class="num">1,919</td>
+                  <td>
+                    <span class="hbar-cell">
+                      <span class="hbar"><i style="width:8.0%;min-width:2px"></i></span>
+                      <span class="hbar-pct num">8.0%</span>
+                    </span>
+                  </td>
+                  <td class="num">902</td>
+                  <td><span class="badge badge--neutral">body</span></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-6"><i class="prov prov--vlm-rex"></i>calf</span></td>
+                  <td class="num">250</td>
+                  <td>
+                    <span class="hbar-cell">
+                      <span class="hbar"><i class="is-warn" style="width:1.0%;min-width:2px"></i></span>
+                      <span class="hbar-pct num">1.0%</span>
+                    </span>
+                  </td>
+                  <td class="num">186</td>
+                  <td><span class="badge badge--warn">长尾</span></td>
+                </tr>
+                <tr>
+                  <td><span class="row gap-6"><i class="prov prov--vlm-rex"></i>trough</span></td>
+                  <td class="num">112</td>
+                  <td>
+                    <span class="hbar-cell">
+                      <span class="hbar"><i class="is-warn" style="width:0.5%;min-width:2px"></i></span>
+                      <span class="hbar-pct num">0.5%</span>
+                    </span>
+                  </td>
+                  <td class="num">88</td>
+                  <td><span class="badge badge--fail">长尾</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-warn"></use></svg>脏数据构成</div>
+              <span class="badge badge--pass">合计 0.8% · 69 / 8,420 · 门槛 &lt; 5%</span>
+            </div>
+            <div class="panel__body" style="padding:12px 16px 14px">
+              <div class="hbar-row"><span class="hbar-row__k">空标注</span><span class="hbar"><i class="is-warn" style="width:52%"></i></span><span class="hbar-row__v">42</span><span class="hbar-row__s hint-11">有图无框</span></div>
+              <div class="hbar-row"><span class="hbar-row__k">重复框</span><span class="hbar"><i class="is-warn" style="width:22%"></i></span><span class="hbar-row__v">18</span><span class="hbar-row__s hint-11">IoU &gt; 0.9</span></div>
+              <div class="hbar-row"><span class="hbar-row__k">异常框</span><span class="hbar"><i class="is-warn" style="width:11%"></i></span><span class="hbar-row__v">9</span><span class="hbar-row__s hint-11">越界/极小</span></div>
+              <div class="hint-11 mt-12">69 个问题样本，导出时默认跳过；勾选「保留」会写回数据集并留痕。</div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-grid"></use></svg>域分布</div>
+            </div>
+            <div class="panel__body" style="padding:12px 16px 14px">
+              <div style="display:flex;height:10px;border-radius:2px;overflow:hidden">
+                <i style="width:62%;background:var(--chart-1)"></i>
+                <i style="width:21%;background:var(--chart-2)"></i>
+                <i style="width:17%;background:var(--chart-3)"></i>
+              </div>
+              <div class="legend-inline" style="flex-direction:column;align-items:flex-start;gap:6px">
+                <span><i style="background:var(--chart-1)"></i>现场采集 <span class="num">62%</span></span>
+                <span><i style="background:var(--chart-2)"></i>公开数据 <span class="num">21%</span></span>
+                <span><i style="background:var(--chart-3)"></i>视频抽帧 <span class="num">17%</span></span>
+              </div>
+              <div class="hint-11 mt-12">域间 AP 差异：公开数据 <span class="num delta-down">−0.062</span>，视频抽帧 <span class="num delta-down">−0.041</span>，均在 CI 内。</div>
+            </div>
+          </section>
+
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-tag"></use></svg>抽样覆盖</div>
+            </div>
+            <div class="panel__body" style="padding:12px 16px 14px">
+              <div class="kv-line"><span class="kv-line__k">已人工确认</span><span class="kv-line__v"><em>6,204</em> / 8,420</span></div>
+              <div class="kv-line"><span class="kv-line__k">待审核</span><span class="kv-line__v"><em>47</em> 样本</span></div>
+              <div class="kv-line"><span class="kv-line__k">金标准子集</span><span class="kv-line__v"><em>120</em> 张 · 已冻结</span></div>
+              <div class="hint-11 mt-8">抽样按域分层，公开数据域超采 1.5× 以覆盖稀疏场景。</div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <!-- ============ 模型层 ============ -->
+      <div id="model">
+        <div class="group-title">模型层 · 与当前快照绑定的评估结果</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+          <section class="panel">
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="row" style="justify-content:space-between">
+                <span class="hint-11">mAP50-95</span>
+                <span class="badge badge--pass">≥ 0.60</span>
+              </div>
+              <div class="row gap-8 mt-6" style="align-items:baseline">
+                <span class="num" style="font-size:22px;color:var(--text-primary)">0.671</span>
+                <span class="num delta-up" style="font-size:11px">+0.031</span>
+              </div>
+              <svg class="spark" viewBox="0 0 260 44" preserveAspectRatio="none" style="margin-top:8px">
+                <polyline fill="none" stroke="var(--chart-1)" stroke-width="1.6" points="0,38 32,34 64,30 96,27 128,22 160,18 192,14 224,11 258,8"/>
+                <circle cx="258" cy="8" r="2.2" fill="var(--chart-1)"/>
+              </svg>
+              <div class="hint-11">近 9 个快照 · 单调上升</div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="row" style="justify-content:space-between">
+                <span class="hint-11">ECE 校准误差</span>
+                <span class="badge badge--pass">≤ 0.10</span>
+              </div>
+              <div class="row gap-8 mt-6" style="align-items:baseline">
+                <span class="num" style="font-size:22px;color:var(--text-primary)">0.063</span>
+                <span class="num delta-up" style="font-size:11px">−0.008</span>
+              </div>
+              <svg class="spark" viewBox="0 0 260 44" preserveAspectRatio="none" style="margin-top:8px">
+                <polyline fill="none" stroke="var(--chart-2)" stroke-width="1.6" points="0,12 32,16 64,14 96,20 128,22 160,26 192,24 224,28 258,30"/>
+                <circle cx="258" cy="30" r="2.2" fill="var(--chart-2)"/>
+              </svg>
+              <div class="hint-11">越低越好 · 高分段仍轻度过度自信</div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="row" style="justify-content:space-between">
+                <span class="hint-11">单帧推理延迟</span>
+                <span class="badge badge--muted">P95</span>
+              </div>
+              <div class="row gap-8 mt-6" style="align-items:baseline">
+                <span class="num" style="font-size:22px;color:var(--text-primary)">24<small style="font-size:11px;color:var(--text-tertiary)"> ms</small></span>
+                <span class="num delta-flat" style="font-size:11px">±0</span>
+              </div>
+              <svg class="spark" viewBox="0 0 260 44" preserveAspectRatio="none" style="margin-top:8px">
+                <polyline fill="none" stroke="var(--chart-3)" stroke-width="1.6" points="0,22 32,20 64,24 96,21 128,23 160,22 192,25 224,21 258,23"/>
+                <circle cx="258" cy="23" r="2.2" fill="var(--chart-3)"/>
+              </svg>
+              <div class="hint-11">RTX 4090 · batch 1 · imgsz 640</div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

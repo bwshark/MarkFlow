@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>一键流水线 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="pipeline">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">一键流水线</h1>
+          <div class="page-sub">
+            <span class="badge badge--muted"><svg class="ico"><use href="#i-pipeline"></use></svg>pipeline <span class="num">#7</span></span>
+            <span class="muted">AutoPipeline</span>
+            <span>自动标注 → 数据集生成 → 训练入队，全程无人值守</span>
+            <span class="muted">·</span>
+            <span>启动 <span class="num">22:02:14</span> · 已运行 <span class="num">00:19:42</span></span>
+            <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>低置信占比 13% · 门槛 ≤ 15%</span>
+            <span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>跳过人工修正</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <div class="seg seg--xs" role="group" aria-label="运行模式">
+            <button class="seg__btn is-active focus-ring" type="button">全自动</button>
+            <button class="seg__btn focus-ring" type="button">人工复核</button>
+          </div>
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-pause"></use></svg>暂停</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-plus"></use></svg>新建流水线</button>
+        </div>
+      </div>
+
+      <!-- ============ 三步进度 ============ -->
+      <section class="panel panel--flush">
+        <div class="stepper">
+          <div class="step step--done">
+            <span class="step__idx"><svg class="ico" style="width:13px;height:13px"><use href="#i-check"></use></svg></span>
+            <div>
+              <div class="step__title">自动标注 <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>done</span></div>
+              <div class="step__desc">
+                8,420 张 / 8,420 · Rex-Omni thr 0.35<br>
+                用时 <span class="num">12 分 08 秒</span> · 生成 24,116 框
+              </div>
+            </div>
+          </div>
+
+          <div class="step step--running">
+            <span class="step__idx"><span class="shape shape--half" style="color:var(--accent)"></span></span>
+            <div>
+              <div class="step__title">数据集生成 <span class="badge badge--info">running · 62%</span></div>
+              <div class="step__desc">
+                split 8:1:1 · 正在写 labels/lists<br>
+                依赖 ① 完成后启动 · ETA <span class="num">00:03:10</span>
+              </div>
+              <div class="pbar mt-8" style="height:3px"><i style="width:62%"></i></div>
+            </div>
+          </div>
+
+          <div class="step step--pending">
+            <span class="step__idx">3</span>
+            <div>
+              <div class="step__title">训练入队 <span class="badge badge--muted">pending</span></div>
+              <div class="step__desc">
+                v11m · 100 ep · bs 16 · imgsz 640<br>
+                依赖 ② 的快照就绪，入队后排第 <span class="num">4</span> 位
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="g-main-side">
+
+        <!-- ============ 左 ============ -->
+        <div class="stack">
+
+          <!-- 配置摘要 -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-settings"></use></svg>本次配置</div>
+              <span class="hint-11">配置来自 pipeline 模板 · 可在新建时覆盖</span>
+            </div>
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="group-title">本体 ONTOLOGY</div>
+              <div class="row gap-6" style="flex-wrap:wrap">
+                <span class="chip is-active">cattle <span class="num">14,564</span></span>
+                <span class="chip is-active">feeder <span class="num">4,916</span></span>
+                <span class="chip is-active">person <span class="num">2,355</span></span>
+                <span class="chip is-active">vehicle <span class="num">1,919</span></span>
+                <span class="chip is-active">calf <span class="num">250</span></span>
+                <span class="chip is-active">trough <span class="num">112</span></span>
+              </div>
+
+              <div class="g-2 mt-16">
+                <div class="field">
+                  <span class="field__label">标注引擎</span>
+                  <div class="kv-line"><span class="kv-line__v">rex-omni-3b v1.2</span><span class="spacer"></span><span class="badge badge--muted">source = vlm_rex</span></div>
+                </div>
+                <div class="field">
+                  <span class="field__label">置信度阈值</span>
+                  <div class="kv-line"><span class="kv-line__v"><em>0.35</em> · 低于阈值丢弃</span></div>
+                </div>
+                <div class="field">
+                  <span class="field__label">切分比例</span>
+                  <div class="kv-line"><span class="kv-line__v"><em>8 : 1 : 1</em> · 6736 / 842 / 842</span></div>
+                </div>
+                <div class="field">
+                  <span class="field__label">训练参数</span>
+                  <div class="kv-line"><span class="kv-line__v">v11m · 100 ep · bs 16 · imgsz 640</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 运行日志 -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-list-view"></use></svg>运行日志</div>
+              <span class="row gap-6" style="font-size:10px;color:var(--text-tertiary)"><i class="dot dot--success dot--5"></i>SSE 已连接</span>
+            </div>
+            <div class="panel__body" style="padding:12px 16px 14px">
+              <div class="logblock">
+                <div class="logblock__ln is-hl"><i>01</i><span><span class="k">[stage1]</span> start · 8,420 images · model rex-omni-3b v1.2</span></div>
+                <div class="logblock__ln"><i>02</i><span><span class="k">[stage1]</span> batch 64/132 · 4,096 imgs · 2,318 框 · thr 0.35</span></div>
+                <div class="logblock__ln"><i>03</i><span><span class="k">[stage1]</span> batch 132/132 · done in <span class="ok">12m08s</span></span></div>
+                <div class="logblock__ln is-hl"><i>04</i><span><span class="k">[stage1]</span> 24,116 boxes · 3,142 below 0.5 · 118 noise_suspect</span></div>
+                <div class="logblock__ln"><i>05</i><span><span class="k">[stage2]</span> build snapshot <span class="k">v13</span> · fp 7c1e04ba9e62 · 6 classes</span></div>
+                <div class="logblock__ln is-hl"><i>06</i><span><span class="k">[stage2]</span> split 6736/842/842 · seed 42</span></div>
+                <div class="logblock__ln"><i>07</i><span><span class="k">[stage2]</span> writing labels/train · 4,208/6,736</span></div>
+                <div class="logblock__ln"><i>08</i><span><span class="warn">[stage2] skip 69 dirty samples (空标注 42 / 重复 18 / 异常 9)</span></span></div>
+                <div class="logblock__ln"><i>09</i><span><span class="k">[stage3]</span> <span style="color:var(--text-muted)">waiting for snapshot ready…</span></span></div>
+              </div>
+              <div class="hint-11 mt-8">全自动模式下，stage1 产物直接进 stage2，不做人工审核；审核态记为 auto_generated。</div>
+            </div>
+          </section>
+
+          <!-- 产物 -->
+          <div>
+            <div class="group-title">产物 ARTIFACTS</div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+              <div class="panel" style="border-color:var(--accent-border)">
+                <div class="panel__body" style="padding:12px 14px">
+                  <div class="row" style="justify-content:space-between">
+                    <span class="hint-11">数据集快照</span>
+                    <span class="badge badge--info"><span class="shape shape--half"></span>生成中</span>
+                  </div>
+                  <div class="num mt-6" style="font-size:16px;color:var(--text-primary)">v13</div>
+                  <div class="hint-11 mt-4">fp <span class="num" style="color:var(--text-secondary)">7c1e04ba9e62</span> · 8,351 样本</div>
+                  <div class="hint-11 mt-4" style="color:var(--text-tertiary)">父快照 v12 · <span class="num">a3f9c2e14d7b</span></div>
+                  <div class="pbar mt-8" style="height:3px"><i style="width:62%"></i></div>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel__body" style="padding:12px 14px">
+                  <div class="row" style="justify-content:space-between">
+                    <span class="hint-11">训练任务</span>
+                    <span class="badge badge--muted">待入队</span>
+                  </div>
+                  <div class="num mt-6" style="font-size:16px;color:var(--text-primary)">#1043</div>
+                  <div class="hint-11 mt-4">队列第 <span class="num">4</span> 位 · v11m · 100 ep</div>
+                  <div class="hint-11 mt-4" style="color:var(--text-tertiary)">等待快照 v13 就绪</div>
+                </div>
+              </div>
+              <div class="panel" style="border-style:dashed">
+                <div class="panel__body" style="padding:12px 14px">
+                  <div class="row" style="justify-content:space-between">
+                    <span class="hint-11">模型</span>
+                    <span class="badge badge--muted">待生成</span>
+                  </div>
+                  <div class="num mt-6" style="font-size:16px;color:var(--text-tertiary)">—</div>
+                  <div class="hint-11 mt-4">训练完成后由 gate 校验，通过才落库</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ 右：审计 ============ -->
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-layers"></use></svg>产物审计</div>
+              <span class="badge badge--warn">auto_generated</span>
+            </div>
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="kv-line"><span class="kv-line__k">source</span><span class="kv-line__v"><em>vlm_rex</em></span></div>
+              <div class="kv-line"><span class="kv-line__k">审核态</span><span class="kv-line__v"><em>auto_generated</em></span></div>
+              <div class="kv-line"><span class="kv-line__k">生成方</span><span class="kv-line__v">pipeline #7</span></div>
+              <div class="kv-line"><span class="kv-line__k">人工修正</span><span class="kv-line__v" style="color:var(--warning-text)">已跳过</span></div>
+              <div class="kv-line"><span class="kv-line__k">引擎版本</span><span class="kv-line__v">rex-omni-3b v1.2</span></div>
+              <div class="kv-line"><span class="kv-line__k">阈值</span><span class="kv-line__v">0.35</span></div>
+
+              <div class="mt-12" style="padding:10px;border:1px dashed var(--warning-border);border-radius:var(--radius-sm);background:var(--warning-subtle)">
+                <div class="row gap-6" style="font-size:11px;font-weight:600;color:var(--warning-text)">
+                  <svg class="ico" style="width:11px;height:11px"><use href="#i-warn"></use></svg>可追溯性提示
+                </div>
+                <div class="mt-4" style="font-size:11px;color:var(--text-secondary);line-height:1.55">
+                  该快照未经人工修正，全部框的 source 记为 vlm_rex，置信度分布偏乐观。
+                  用它训出的模型不能直接进金标准，需先跑一遍回归门禁。
+                </div>
+              </div>
+
+              <a class="link mt-12" href="dataset.html" style="font-size:11px;display:inline-block">与人工闭环产物对比 →</a>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-clock"></use></svg>历史运行</div>
+            </div>
+            <table class="data">
+              <thead><tr><th class="num">#</th><th>结果</th><th class="num">耗时</th></tr></thead>
+              <tbody>
+                <tr><td class="num">7</td><td><span class="badge badge--info"><span class="shape shape--half"></span>运行中</span></td><td class="num">19m42s</td></tr>
+                <tr><td class="num">6</td><td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>成功</span></td><td class="num">31m05s</td></tr>
+                <tr><td class="num">5</td><td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>成功</span></td><td class="num">29m48s</td></tr>
+                <tr><td class="num">4</td><td><span class="badge badge--fail"><svg class="ico"><use href="#i-x"></use></svg>失败</span></td><td class="num">06m12s</td></tr>
+              </tbody>
+            </table>
+            <div class="panel__foot">
+              <span class="hint-11">#4 失败原因：磁盘配额不足（stage2）</span>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

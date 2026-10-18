@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>金标准集 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="golden">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">金标准集</h1>
+          <div class="page-sub">
+            <span class="badge badge--muted"><svg class="ico"><use href="#i-lock"></use></svg>frozen · 只读</span>
+            <span class="num">120</span> 张 · <span class="num">6</span> 类 · <span class="num">1,204</span> 实例
+            <span class="muted">·</span>
+            <span>冻结于 <span class="num">2026-10-15 14:02</span> · 操作人 周唯（质量工程师）</span>
+            <span class="num" style="color:var(--text-tertiary)">fp 9d41b7c0e5a8</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>导出标注</button>
+          <button class="btn focus-ring" type="button"><svg class="ico"><use href="#i-user"></use></svg>发起盲标</button>
+        </div>
+      </div>
+
+      <!-- ============ 门禁拦截（FAIL hero） ============ -->
+      <div class="gate-banner gate-banner--hero">
+        <span class="gate-banner__icon"><svg class="ico"><use href="#i-warn"></use></svg></span>
+        <div class="gate-banner__copy">
+          <div class="gate-banner__title">变更被门禁拦截 · 金标准回归未通过</div>
+          <div class="gate-banner__desc">
+            Rex-Omni 提示词 <span class="num">v2.2</span> · mAP50-95 <span class="num delta-down">−2.1%</span>（95% CI 下限 <span class="num">−3.4%</span>）· McNemar <span class="num">p = 0.038</span>（显著退化）·
+            退化集中在 calf <span class="num delta-down">−0.094</span> 与 trough <span class="num delta-down">−0.071</span>。
+          </div>
+          <div class="mt-8" style="font-size:11px;color:var(--text-tertiary)">
+            变更已冻结，不能晋级；可回滚提示词或全量重标后重跑。门禁记录写入 gate_log#2214。
+          </div>
+        </div>
+        <div class="stack" style="gap:8px;flex:none;align-items:flex-end">
+          <span class="badge badge--fail badge--lg" style="height:32px"><svg class="ico"><use href="#i-x"></use></svg>fail</span>
+          <button class="btn btn--primary focus-ring" type="button" disabled
+                  style="opacity:.4;pointer-events:none" title="门禁未通过，晋级按钮禁用">全量重标 8,420 张</button>
+          <button class="btn focus-ring" type="button"><svg class="ico"><use href="#i-refresh"></use></svg>回滚提示词</button>
+        </div>
+      </div>
+
+      <div class="g-main-side">
+
+        <!-- ============ 左 ============ -->
+        <div class="stack">
+
+          <!-- 双盲进度 -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-eye-off"></use></svg>双盲标注进度</div>
+              <span class="badge badge--pass">IAA 0.91 · 门槛 ≥ 0.80 · human_human</span>
+            </div>
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="stack" style="gap:14px">
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:12px;color:var(--text-secondary)">
+                    <span class="row gap-8"><i class="prov prov--manual"></i>标注员 A · 林清越</span>
+                    <span class="num">120 / 120 · 100%</span>
+                  </div>
+                  <div class="pbar mt-6"><i style="width:100%;background:var(--success)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:12px;color:var(--text-secondary)">
+                    <span class="row gap-8"><i class="prov prov--manual"></i>标注员 B · 陈默</span>
+                    <span class="num">120 / 120 · 100%</span>
+                  </div>
+                  <div class="pbar mt-6"><i style="width:100%;background:var(--success)"></i></div>
+                </div>
+                <div class="row gap-16" style="padding-top:4px;border-top:1px solid var(--border-hairline)">
+                  <div>
+                    <div class="hint-11">分歧样本</div>
+                    <div class="num" style="font-size:18px;color:var(--text-primary)">12</div>
+                  </div>
+                  <div>
+                    <div class="hint-11">已仲裁</div>
+                    <div class="num" style="font-size:18px;color:var(--success-text)">12</div>
+                  </div>
+                  <div>
+                    <div class="hint-11">待仲裁</div>
+                    <div class="num" style="font-size:18px;color:var(--text-tertiary)">0</div>
+                  </div>
+                  <span class="spacer"></span>
+                  <span class="badge badge--info"><svg class="ico"><use href="#i-check-double"></use></svg>arbitrated 12/12</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 历史回归 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-clock"></use></svg>历史回归记录</div>
+              <span class="hint-11">每次变更都在金标准集上跑一次 · 显著退化自动拦截</span>
+            </div>
+            <table class="data">
+              <colgroup><col style="width:132px"><col style="width:176px"><col style="width:120px"><col style="width:80px"><col></colgroup>
+              <thead>
+                <tr><th>时间</th><th>变更类型</th><th class="num">ΔmAP50-95</th><th class="num">p 值</th><th>结论</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-17 21:52</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-tag"></use></svg>提示词</span> Rex-Omni v2.2</td>
+                  <td class="num delta-down">−2.1%</td>
+                  <td class="num">0.038</td>
+                  <td><span class="badge badge--fail"><svg class="ico"><use href="#i-x"></use></svg>拦截</span></td>
+                </tr>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-16 18:04</td>
+                  <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-model"></use></svg>引擎</span> rex-omni-3b</td>
+                  <td class="num delta-up">+0.6%</td>
+                  <td class="num">0.44</td>
+                  <td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>放行</span></td>
+                </tr>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-15 22:10</td>
+                  <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-settings"></use></svg>超参</span> imgsz 640→768</td>
+                  <td class="num delta-up">+0.3%</td>
+                  <td class="num">0.61</td>
+                  <td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>放行</span></td>
+                </tr>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-14 20:33</td>
+                  <td><span class="badge badge--info"><svg class="ico"><use href="#i-flywheel"></use></svg>策略</span> uncertainty</td>
+                  <td class="num delta-up">+1.1%</td>
+                  <td class="num">0.08</td>
+                  <td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>放行</span></td>
+                </tr>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-12 19:20</td>
+                  <td><span class="badge badge--muted"><svg class="ico"><use href="#i-layers"></use></svg>快照</span> v11 · 5b2e71da4c1f</td>
+                  <td class="num delta-up">+0.9%</td>
+                  <td class="num">0.12</td>
+                  <td><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>放行</span></td>
+                </tr>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-10 21:05</td>
+                  <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-model"></use></svg>引擎</span> rex-omni-3b v1.1</td>
+                  <td class="num delta-down">−0.4%</td>
+                  <td class="num">0.52</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-refresh"></use></svg>回滚</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="panel__foot">
+              <span class="hint-11">判定规则：Δ &lt; 0 且 p &lt; 0.05 → 拦截；CI 下限 &lt; −2% → 拦截；其余放行并留痕</span>
+              <span class="spacer"></span>
+              <a class="link" href="eval.html">查看最近一次评估 →</a>
+            </div>
+          </section>
+
+          <!-- 只读提示 -->
+          <div class="readonly-bar">
+            <svg class="ico ico--14"><use href="#i-lock"></use></svg>
+            金标准集已冻结，任何修改需先解冻并走变更评审；解冻会重建快照并重置历史回归基线。
+            <span class="spacer"></span>
+            <a class="link" href="quality.html">查看 IAA 明细 →</a>
+          </div>
+        </div>
+
+        <!-- ============ 右 ============ -->
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-golden"></use></svg>集合规格</div>
+              <span class="badge badge--muted"><svg class="ico"><use href="#i-lock"></use></svg>frozen</span>
+            </div>
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="row gap-16" style="align-items:center">
+                <svg width="76" height="76" viewBox="0 0 76 76" style="transform:rotate(-90deg)" aria-hidden="true">
+                  <circle cx="38" cy="38" r="31" fill="none" stroke="var(--bg-inset)" stroke-width="6"/>
+                  <circle cx="38" cy="38" r="31" fill="none" stroke="var(--info)" stroke-width="6"
+                          stroke-dasharray="194.8" stroke-dashoffset="77.9" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="num" style="font-size:24px;color:var(--text-primary)">120</div>
+                  <div class="hint-11">张 · 建议区间 50–200</div>
+                  <div class="hint-11 mt-4" style="color:var(--success-text)">在推荐区间内</div>
+                </div>
+              </div>
+
+              <div class="group-title mt-16">逐类覆盖 · 门槛 ≥ 10</div>
+              <div class="kv-line"><span class="kv-line__k">cattle</span><span class="kv-line__v">587</span><span class="spacer"></span><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>ok</span></div>
+              <div class="kv-line"><span class="kv-line__k">feeder</span><span class="kv-line__v">236</span><span class="spacer"></span><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>ok</span></div>
+              <div class="kv-line"><span class="kv-line__k">vehicle</span><span class="kv-line__v">128</span><span class="spacer"></span><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>ok</span></div>
+              <div class="kv-line"><span class="kv-line__k">person</span><span class="kv-line__v">168</span><span class="spacer"></span><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>ok</span></div>
+              <div class="kv-line"><span class="kv-line__k">calf</span><span class="kv-line__v">76</span><span class="spacer"></span><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>ok</span></div>
+              <div class="kv-line"><span class="kv-line__k" style="color:var(--danger-text)">trough</span><span class="kv-line__v" style="color:var(--danger-text)">9</span><span class="spacer"></span><span class="badge badge--fail"><svg class="ico"><use href="#i-warn"></use></svg>不足</span></div>
+
+              <div class="hint-11 mt-12">trough 仅 9 框，低于 ≥10 门槛；金标准的 trough 结论稳定性弱，解读 AP 时留意见下方注记。</div>
+              <div class="mt-8" style="font-size:11px;color:var(--text-tertiary);line-height:1.55">
+                status <span class="num" style="color:var(--text-primary)">frozen</span> · 冻结后不可增删样本，只能整体重建；
+                重建会生成新 fingerprint 并作废旧回归基线。
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-check-double"></use></svg>仲裁入口</div>
+            </div>
+            <div class="panel__body" style="padding:12px 16px 14px">
+              <div class="kv-line"><span class="kv-line__k">本轮分歧</span><span class="kv-line__v"><em>12</em> 条</span></div>
+              <div class="kv-line"><span class="kv-line__k">已仲裁</span><span class="kv-line__v"><em>12</em> 条</span></div>
+              <div class="kv-line"><span class="kv-line__k">仲裁人</span><span class="kv-line__v">周唯</span></div>
+              <div class="hint-11 mt-8">仲裁结论写入 annotation_history，并作为下一轮 IAA 的 ground truth。</div>
+              <a class="btn btn--sm mt-12 focus-ring" href="review.html" style="justify-content:center">进入审核台</a>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-refresh"></use></svg>下一版重建</div>
+              <span class="badge badge--st-draft">draft</span>
+            </div>
+            <div class="panel__body" style="padding:12px 16px 14px">
+              <div class="kv-line"><span class="kv-line__k">标注进度</span><span class="kv-line__v"><em>62</em> / 120 张</span></div>
+              <div class="pbar mt-8" style="height:4px"><i style="width:51.7%"></i></div>
+              <div class="hint-11 mt-8">
+                draft 可增删样本；冻结前必须重过一遍回归门禁，通过后才写入新 fingerprint。
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -50,16 +50,16 @@ cp .env.example .env
 
 # ① 创建/复用虚拟环境（uv venv；隔离铁律：venv 位于受管运行时目录下，禁止全局安装）
 #    Windows 下解释器也可传受管绝对路径：--python C:/Users/xinmi/.workbuddy/binaries/python/versions/3.13.12/python.exe
-uv venv "C:/Users/xinmi/.workbuddy/binaries/python/envs/markflow" --python 3.13
+uv venv "D:/Workspace/study/MarkFlow/backend/.venv" --python 3.13
 
 # ② 安装依赖（uv pip 与 pip 用法一致；镜像源读 backend/pyproject.toml 的 [tool.uv]，无需每次传 -i）
 #    T01 子集依赖（完整清单见 requirements.txt，分批安装策略见下文「依赖分批安装」）
-uv pip install --python "C:/Users/xinmi/.workbuddy/binaries/python/envs/markflow/Scripts/python.exe" \
+uv pip install --python "D:/Workspace/study/MarkFlow/backend/.venv\Scripts\python.exe" \
     "fastapi>=0.115,<1.0" "uvicorn[standard]>=0.30,<1.0" "pydantic-settings>=2.3,<3.0" \
     "SQLAlchemy>=2.0.30,<3.0" "alembic>=1.13,<2.0" "psycopg[binary]>=3.2,<4.0"
 
 # ③ 激活后按常规方式运行（venv 为标准布局，激活与 python -m venv 创建的完全一致）
-source "C:/Users/xinmi/.workbuddy/binaries/python/envs/markflow/Scripts/activate"   # Windows: ...\Scripts\activate
+source "D:/Workspace/study/MarkFlow/backend/.venv\Scripts\activate"   # Windows: ...\Scripts\activate
 
 # ④ 测试库（一次性）：与开发库物理隔离，pytest 只跑它，绝不污染 markflow 开发库
 docker exec markflow-postgres createdb -U markflow markflow_test
@@ -120,7 +120,7 @@ bash deploy/scripts/init-storage.sh        # 生成 backend/storage/{projects,da
 `requirements.txt` 按设计文档 §6.1 **全量声明** M1+M2 运行依赖；实际安装按任务分批，避免解析器反复重算 torch。安装命令统一走 uv：
 
 ```bash
-UV_PY="C:/Users/xinmi/.workbuddy/binaries/python/envs/markflow/Scripts/python.exe"   # venv 解释器路径
+UV_PY="D:/Workspace/study/MarkFlow/backend/.venv/Scripts/python.exe"   # venv 解释器路径
 
 # T01（已装）：fastapi / uvicorn[standard] / pydantic-settings / SQLAlchemy / alembic / psycopg[binary]
 uv pip install --python "$UV_PY" "fastapi>=0.115,<1.0" "uvicorn[standard]>=0.30,<1.0" \

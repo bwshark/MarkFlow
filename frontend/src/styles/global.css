@@ -1,0 +1,78 @@
+/* ============================================================
+   MarkFlow · global.css
+   全局 reset / 滚动条 / AntD 覆写（表头粘性、阴影清零等）
+   依赖 tokens.css（必须先引入）；组件库主题变量见 styles/antd-theme.ts
+   ============================================================ */
+
+/* ---------------- 0. Reset / base（原型 app.css 第 0 节逐字拷贝） ---------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+
+body {
+  min-width: 1440px;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-13);
+  line-height: var(--lh-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input, select, textarea { font: inherit; color: inherit; }
+table { border-collapse: collapse; width: 100%; }
+img { display: block; max-width: 100%; }
+b, strong { font-weight: 600; }
+::selection { background: var(--accent-subtle); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border: 3px solid transparent; background-clip: content-box; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); background-clip: content-box; }
+
+/* ---------------- AntD 覆写（设计 §1.3.1：零阴影政策 + 表头粘性） ---------------- */
+/* 表格表头粘性（对应原型 table.data th 的 position: sticky） */
+.ant-table-wrapper .ant-table-thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+/* 弹层阴影：仅 --shadow-overlay / --shadow-popover 两种（原型唯二允许投影） */
+.ant-modal-content,
+.ant-drawer-content {
+  box-shadow: var(--shadow-overlay);
+}
+.ant-popover-inner,
+.ant-tooltip-inner,
+.ant-tooltip .ant-tooltip-arrow-content,
+.ant-select-dropdown,
+.ant-dropdown-menu,
+.ant-notification-notice,
+.ant-message-notice {
+  box-shadow: var(--shadow-popover);
+}
+
+/* AntD 默认按钮/输入不追加额外投影，保持 hairline 分层 */
+.ant-btn { box-shadow: none; }
+.ant-input-affix-wrapper,
+.ant-input { box-shadow: none; }
+
+/* Input 描边（设计 §1.3.1：hoverBorderColor=--border-strong、activeBorderColor=--border-focus；
+   聚焦环 2px 由 controlOutline/controlOutlineWidth token 落地，此处只补描边色） */
+.ant-input:hover,
+.ant-input-affix-wrapper:hover { border-color: var(--border-strong); }
+.ant-input:focus,
+.ant-input:focus-within,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper:focus-within { border-color: var(--border-focus); }
+
+/* Menu 项高 32px（设计 §1.3.1；v4 menuItemHeight 非公开类型 token，按 CSS 覆写口径落地） */
+.ant-menu-item,
+.ant-menu-submenu-title { height: var(--ctrl-h); line-height: var(--ctrl-h); }

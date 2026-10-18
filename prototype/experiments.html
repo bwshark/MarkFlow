@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>实验记录 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="experiments">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">实验记录</h1>
+          <div class="page-sub">
+            <span>快照 ID + 随机种子 + 超参 + 权重指纹 + 指标 CI · 一键复现</span>
+            <span class="muted">·</span>
+            <span>基线 <span class="badge badge--muted"><svg class="ico"><use href="#i-flask"></use></svg>exp-0131 · mAP50-95 <span class="num">0.640</span></span></span>
+            <span class="muted">·</span>
+            <span>MLflow 同步 <span class="num">24</span> / <span class="num">24</span></span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>同步 MLflow</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-refresh"></use></svg>一键复现选中</button>
+        </div>
+      </div>
+
+      <!-- ============ 汇总 ============ -->
+      <div class="g-4 mt-16">
+        <div class="metric">
+          <span class="metric__label">实验总数</span>
+          <span class="metric__value num">24</span>
+          <span class="metric__thr">训练 <span class="num">18</span> · 消融 <span class="num">6</span></span>
+        </div>
+        <div class="metric metric--hero">
+          <span class="metric__label">最佳 mAP50-95</span>
+          <span class="metric__value num">0.671</span>
+          <span class="metric__thr">exp-0142 · 相对基线 <span class="delta-up">+0.031</span></span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">可完整复现</span>
+          <span class="metric__value num">22</span>
+          <span class="metric__thr"><span class="num">2</span> 条环境镜像未锁定</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">种子波动</span>
+          <span class="metric__value num">±0.004</span>
+          <span class="metric__thr">由 exp-0130 / exp-0142 测得</span>
+        </div>
+      </div>
+
+      <!-- ============ 实验列表 ============ -->
+      <section class="panel panel--flush mt-16">
+        <div class="panel__head">
+          <div class="panel__title"><svg class="ico"><use href="#i-flask"></use></svg>实验列表</div>
+          <div class="search" style="width:210px;margin-left:10px">
+            <svg class="ico ico--14"><use href="#i-search"></use></svg>
+            <input class="search__input" type="text" placeholder="搜索 run / 快照指纹" aria-label="搜索实验">
+          </div>
+          <span class="spacer"></span>
+          <div class="filter-chips">
+            <button class="chip is-active focus-ring" type="button">全部 <span class="num">24</span></button>
+            <button class="chip focus-ring" type="button">人工闭环</button>
+            <button class="chip focus-ring" type="button">一键流水线</button>
+            <button class="chip focus-ring" type="button">消融</button>
+          </div>
+        </div>
+        <table class="data">
+          <colgroup>
+            <col style="width:92px"><col style="width:158px"><col style="width:60px"><col style="width:128px">
+            <col style="width:48px"><col style="width:216px"><col style="width:152px"><col style="width:84px"><col style="width:96px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Run</th><th>名称 / 训练任务</th><th class="num">快照</th><th>快照指纹</th>
+              <th class="num">seed</th><th>超参</th><th class="num">mAP50-95</th><th class="num">Δ 基线</th><th>来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-selected">
+              <td><span class="mono">exp-0142</span></td>
+              <td><span>飞轮第 7 轮回灌</span> <span class="badge badge--muted">#1042</span></td>
+              <td class="num">v12</td>
+              <td class="num">a3f9c2e14d7b</td>
+              <td class="num">42</td>
+              <td class="hint-11">yolov11m · 100 ep · bs 16 · imgsz 640</td>
+              <td class="num" style="color:var(--text-primary);font-weight:600">0.671 <span class="hint-11">[0.659, 0.683]</span></td>
+              <td class="num delta-up">+0.031</td>
+              <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-train"></use></svg>人工闭环</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono">exp-0143</span></td>
+              <td><span>一键流水线伪标签</span> <span class="badge badge--muted">#1043</span></td>
+              <td class="num">v13</td>
+              <td class="num">7c1e04ba9e62</td>
+              <td class="num">42</td>
+              <td class="hint-11">yolov11m · 100 ep · bs 16 · imgsz 640 · noise_aware</td>
+              <td class="num">0.648 <span class="hint-11">[0.634, 0.662]</span></td>
+              <td class="num delta-up">+0.008</td>
+              <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-pipeline"></use></svg>一键流水线</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono">exp-0141</span></td>
+              <td><span>imgsz 768 消融</span> <span class="badge badge--muted">#1041</span></td>
+              <td class="num">v12</td>
+              <td class="num">a3f9c2e14d7b</td>
+              <td class="num">42</td>
+              <td class="hint-11">yolov11l · 120 ep · bs 8 · imgsz 768</td>
+              <td class="num">0.669 <span class="hint-11">[0.656, 0.682]</span></td>
+              <td class="num delta-up">+0.029</td>
+              <td><span class="badge badge--info"><svg class="ico"><use href="#i-flask"></use></svg>消融</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono">exp-0131</span></td>
+              <td><span>基线（线上 v12）</span> <span class="badge badge--muted">#1031</span></td>
+              <td class="num">v11</td>
+              <td class="num">5b2e71da4c1f</td>
+              <td class="num">42</td>
+              <td class="hint-11">yolov11m · 100 ep · bs 16 · imgsz 640</td>
+              <td class="num">0.640 <span class="hint-11">[0.626, 0.654]</span></td>
+              <td class="num" style="color:var(--text-muted)">基线</td>
+              <td><span class="badge badge--neutral"><svg class="ico"><use href="#i-train"></use></svg>人工闭环</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono">exp-0130</span></td>
+              <td><span>随机种子消融</span> <span class="badge badge--muted">#1030</span></td>
+              <td class="num">v11</td>
+              <td class="num">5b2e71da4c1f</td>
+              <td class="num">1234</td>
+              <td class="hint-11">yolov11m · 100 ep · bs 16 · imgsz 640</td>
+              <td class="num">0.637 <span class="hint-11">[0.623, 0.651]</span></td>
+              <td class="num delta-down">−0.003</td>
+              <td><span class="badge badge--info"><svg class="ico"><use href="#i-flask"></use></svg>消融</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono">exp-0129</span></td>
+              <td><span>早停 patience 30</span> <span class="badge badge--muted">#1029</span></td>
+              <td class="num">v11</td>
+              <td class="num">5b2e71da4c1f</td>
+              <td class="num">42</td>
+              <td class="hint-11">yolov11m · 100 ep · bs 16 · patience 30</td>
+              <td class="num">0.634 <span class="hint-11">[0.620, 0.648]</span></td>
+              <td class="num delta-down">−0.006</td>
+              <td><span class="badge badge--info"><svg class="ico"><use href="#i-flask"></use></svg>消融</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="panel__foot">
+          <span class="hint-11">基线为 exp-0131（线上 v12）；Δ 列均为与基线的差值，CI 为 Bootstrap 95% 区间。</span>
+        </div>
+      </section>
+
+      <div class="g-side-main mt-16">
+
+        <!-- ============ 左：一键复现 ============ -->
+        <section class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-refresh"></use></svg>一键复现 · exp-0142</div>
+            <span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>1 项待确认</span>
+          </div>
+          <div class="panel__body" style="padding:0">
+            <div>
+              <div class="repro-item">
+                <span><svg class="ico" style="color:var(--success-text)"><use href="#i-check"></use></svg></span>
+                <span>
+                  <span class="repro-k">数据集快照 v12</span>
+                  <span class="repro-v">a3f9c2e14d7b · 8,420 样本 · 24,116 标签 · 可拉取</span>
+                </span>
+                <span class="badge badge--pass">就绪</span>
+              </div>
+              <div class="repro-item">
+                <span><svg class="ico" style="color:var(--success-text)"><use href="#i-check"></use></svg></span>
+                <span>
+                  <span class="repro-k">随机种子</span>
+                  <span class="repro-v">42</span>
+                </span>
+                <span class="badge badge--pass">就绪</span>
+              </div>
+              <div class="repro-item">
+                <span><svg class="ico" style="color:var(--success-text)"><use href="#i-check"></use></svg></span>
+                <span>
+                  <span class="repro-k">超参</span>
+                  <span class="repro-v">epochs 100 · batch 16 · imgsz 640 · optimizer auto · patience 50</span>
+                </span>
+                <span class="badge badge--pass">就绪</span>
+              </div>
+              <div class="repro-item">
+                <span><svg class="ico" style="color:var(--success-text)"><use href="#i-check"></use></svg></span>
+                <span>
+                  <span class="repro-k">预训练权重</span>
+                  <span class="repro-v">yolov11m.pt · fp 6c0b8e13d2a7 · 已缓存</span>
+                </span>
+                <span class="badge badge--pass">就绪</span>
+              </div>
+              <div class="repro-item">
+                <span><svg class="ico" style="color:var(--success-text)"><use href="#i-check"></use></svg></span>
+                <span>
+                  <span class="repro-k">标签 schema</span>
+                  <span class="repro-v">v3 · 6 类 · 与快照创建时一致</span>
+                </span>
+                <span class="badge badge--pass">就绪</span>
+              </div>
+              <div class="repro-item">
+                <span><svg class="ico" style="color:var(--success-text)"><use href="#i-check"></use></svg></span>
+                <span>
+                  <span class="repro-k">代码版本</span>
+                  <span class="repro-v">commit 4f2c9ab1 · DVC rev 3b9e7c15</span>
+                </span>
+                <span class="badge badge--pass">就绪</span>
+              </div>
+              <div class="repro-item">
+                <span><svg class="ico" style="color:var(--warning-text)"><use href="#i-warn"></use></svg></span>
+                <span>
+                  <span class="repro-k">环境镜像</span>
+                  <span class="repro-v">ultralytics 8.3.x · 未锁定小版本，可能影响位级复现</span>
+                </span>
+                <span class="badge badge--warn">待确认</span>
+              </div>
+            </div>
+          </div>
+          <div class="panel__foot">
+            <div class="stack" style="gap:8px">
+              <div class="row gap-8">
+                <button class="btn btn--sm btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-refresh"></use></svg>复现此实验</button>
+                <button class="btn btn--sm btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-copy"></use></svg>复制配置</button>
+                <button class="btn btn--sm btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>导出 YAML</button>
+              </div>
+              <span class="hint-11">复现将按记录重建快照与训练配置并创建新的训练任务，产出新的实验记录，不覆盖原记录。</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 右：实验详情 ============ -->
+        <div class="stack">
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-file"></use></svg>exp-0142 详情</div>
+              <a class="link" href="train.html" style="margin-left:auto;font-size:11px">查看训练任务 #1042</a>
+            </div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack stack--12">
+                <div class="kv-line"><span class="kv-line__k">训练任务</span><span class="kv-line__v">#1042 · v11m-cattle-det</span></div>
+                <div class="kv-line"><span class="kv-line__k">数据快照</span><span class="kv-line__v">v12 · <em>a3f9c2e14d7b</em></span></div>
+                <div class="kv-line"><span class="kv-line__k">随机种子</span><span class="kv-line__v num">42</span></div>
+                <div class="kv-line"><span class="kv-line__k">预训练权重指纹</span><span class="kv-line__v num" style="font-size:11px">6c0b8e13d2a7…</span></div>
+                <div class="kv-line"><span class="kv-line__k">MLflow run</span><span class="kv-line__v num" style="font-size:11px">8f2c1ad4e7b6</span></div>
+                <div class="kv-line"><span class="kv-line__k">DVC rev</span><span class="kv-line__v num" style="font-size:11px">3b9e7c15</span></div>
+                <div class="kv-line"><span class="kv-line__k">日志路径</span><span class="kv-line__v mono" style="font-size:11px">runs/v11m-1042/</span></div>
+                <div class="kv-line"><span class="kv-line__k">创建时间</span><span class="kv-line__v num">10-17 21:12</span></div>
+              </div>
+              <div class="mt-12" style="padding-top:10px;border-top:1px solid var(--border-hairline)">
+                <div class="hint-11">指标快照（含 Bootstrap 95% CI）</div>
+                <div class="stack stack--8 mt-6">
+                  <div class="kv-line"><span class="kv-line__k">mAP50</span><span class="kv-line__v num">0.902 <span class="hint-11">[0.889, 0.914]</span></span></div>
+                  <div class="kv-line"><span class="kv-line__k">mAP50-95</span><span class="kv-line__v num">0.671 <span class="hint-11">[0.659, 0.683]</span></span></div>
+                  <div class="kv-line"><span class="kv-line__k">Precision</span><span class="kv-line__v num">0.886 <span class="hint-11">[0.868, 0.903]</span></span></div>
+                  <div class="kv-line"><span class="kv-line__k">Recall</span><span class="kv-line__v num">0.836 <span class="hint-11">[0.812, 0.859]</span></span></div>
+                  <div class="kv-line"><span class="kv-line__k">F1</span><span class="kv-line__v num">0.860 <span class="hint-11">[0.845, 0.874]</span></span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="gate-banner gate-banner--info">
+            <span class="gate-banner__icon"><svg class="ico"><use href="#i-info"></use></svg></span>
+            <div class="gate-banner__copy">
+              <div class="gate-banner__title">如何判断提升来自数据而非随机性</div>
+              <div class="gate-banner__desc">
+                exp-0130 仅换随机种子，mAP50-95 波动 <span class="num">±0.004</span>；exp-0142 相对基线提升 <span class="num">+0.031</span>，为种子波动的近 8 倍，且 CI <span class="num">[+0.008, +0.054]</span> 不含 0 —— 可判定提升来自飞轮回灌的数据。
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

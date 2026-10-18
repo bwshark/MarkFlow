@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>数据集详情 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="dataset">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <div class="ds-title-row">
+            <h1 class="ds-title">畜牧-牛只-现场采集-v3</h1>
+            <span class="type-badge type-badge--detection">detection</span>
+            <span class="badge badge--neutral"><svg class="ico"><use href="#i-database"></use></svg>8,420 样本</span>
+            <span class="badge badge--neutral">6 类</span>
+            <span class="fp-chip">
+              快照 v12 · a3f9c2e14d7b
+              <button class="icon-btn icon-btn--sm focus-ring" title="复制完整指纹" aria-label="复制指纹" style="width:16px;height:16px">
+                <svg class="ico" style="width:11px;height:11px"><use href="#i-copy"></use></svg>
+              </button>
+            </span>
+            <span class="badge badge--info"><svg class="ico"><use href="#i-lock"></use></svg>已冻结</span>
+          </div>
+          <div class="page-sub">
+            <span>金标准子集 <span class="num">120</span> 张已锁定，冻结后仅允许增补</span>
+            <span class="muted">·</span>
+            <span>创建于 <span class="num">2026-10-17 21:12</span></span>
+            <span class="muted">·</span>
+            <span>关联训练 <span class="num">v11m · #1042</span></span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn focus-ring" type="button" id="btnImport"><svg class="ico"><use href="#i-upload"></use></svg>导入</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>导出</button>
+        </div>
+      </div>
+
+      <!-- ============ 筛选条 ============ -->
+      <div class="filterbar">
+        <div class="search">
+          <svg class="ico ico--14"><use href="#i-search"></use></svg>
+          <input class="input focus-ring" type="search" placeholder="搜索文件名 / 类别 / fingerprint" aria-label="搜索样本">
+        </div>
+        <div class="filter-chips">
+          <button class="chip is-active focus-ring" type="button">全部 <span class="num">8,420</span></button>
+          <button class="chip focus-ring" type="button">未标注 <span class="num">316</span></button>
+          <button class="chip focus-ring" type="button">低置信 &lt;0.5 <span class="num">742</span></button>
+          <button class="chip focus-ring" type="button">noise_suspect <span class="num">118</span></button>
+          <button class="chip focus-ring" type="button">is_golden <span class="num">120</span></button>
+          <button class="chip focus-ring" type="button">已审核 <span class="num">6,204</span></button>
+        </div>
+        <span class="spacer"></span>
+        <div class="seg" role="group" aria-label="视图">
+          <button class="seg__btn is-active focus-ring" type="button" title="网格视图"><svg class="ico ico--14"><use href="#i-grid-view"></use></svg></button>
+          <button class="seg__btn focus-ring" type="button" title="列表视图"><svg class="ico ico--14"><use href="#i-list-view"></use></svg></button>
+        </div>
+        <select class="select focus-ring" aria-label="排序">
+          <option>按置信度升序</option>
+          <option>按置信度降序</option>
+          <option>按采集时间</option>
+          <option>按类别</option>
+        </select>
+      </div>
+
+      <!-- ============ 样本网格 + 右栏 ============ -->
+      <div class="ds-body">
+
+        <section>
+          <div class="row row--between" style="margin-bottom:10px">
+            <span class="hint-11">30 / 8,420 · 当前筛选「全部」· 视图 4:3</span>
+            <span class="hint-11">角标：conf / source / noise_state / is_golden</span>
+          </div>
+
+          <div class="sample-grid">
+
+            <a class="tile" href="annotate.html" title="样本 02418 · c 0.94">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02418" style="object-position:46% 32%">
+              <span class="tile__tr">
+                <span class="tile__flag tile__flag--golden"><svg class="ico"><use href="#i-lock"></use></svg></span>
+              </span>
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf">c 0.94</span></span>
+              <span class="tile__br">×4</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02419 · c 0.88">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02419" style="object-position:58% 36%">
+              <span class="tile__foot"><i class="prov prov--sam21"></i><span class="tile__conf">c 0.88</span></span>
+              <span class="tile__br">×3</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02420 · c 0.61">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02420" style="object-position:72% 40%">
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf">c 0.61</span></span>
+              <span class="tile__br">×6</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02421 · c 0.42 · noise_suspect">
+              <img class="frame-img" src="assets/img/frame-04.png" alt="样本 02421" style="object-position:66% 30%">
+              <span class="tile__tr">
+                <span class="tile__flag tile__flag--noise"><svg class="ico"><use href="#i-warn"></use></svg></span>
+              </span>
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf tile__conf--low">c 0.42</span></span>
+              <span class="tile__br">×2</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02422 · c 0.97 · is_golden">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02422" style="object-position:44% 40%">
+              <span class="tile__tr">
+                <span class="tile__flag tile__flag--golden"><svg class="ico"><use href="#i-lock"></use></svg></span>
+              </span>
+              <span class="tile__foot"><i class="prov prov--manual"></i><span class="tile__conf">c 0.97</span></span>
+              <span class="tile__br">×5</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02423 · c 0.74">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02423" style="object-position:54% 48%">
+              <span class="tile__foot"><i class="prov prov--al-recommend"></i><span class="tile__conf">c 0.74</span></span>
+              <span class="tile__br">×4</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02424 · c 0.32 · noise_suspect">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02424" style="object-position:56% 38%">
+              <span class="tile__tr">
+                <span class="tile__flag tile__flag--noise"><svg class="ico"><use href="#i-warn"></use></svg></span>
+              </span>
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf tile__conf--low">c 0.32</span></span>
+              <span class="tile__br">×1</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02425 · c 0.91">
+              <img class="frame-img" src="assets/img/frame-04.png" alt="样本 02425" style="object-position:62% 42%">
+              <span class="tile__foot"><i class="prov prov--sam21"></i><span class="tile__conf">c 0.91</span></span>
+              <span class="tile__br">×3</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02426 · c 0.55">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02426" style="object-position:45% 34%">
+              <span class="tile__foot"><i class="prov prov--import"></i><span class="tile__conf">c 0.55</span></span>
+              <span class="tile__br">×7</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02427 · c 0.86">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02427" style="object-position:48% 38%">
+              <span class="tile__foot"><i class="prov prov--track"></i><span class="tile__conf">c 0.86</span></span>
+              <span class="tile__br">×4</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02428 · c 0.79">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02428" style="object-position:44% 40%">
+              <span class="tile__foot"><i class="prov prov--al-recommend"></i><span class="tile__conf">c 0.79</span></span>
+              <span class="tile__br">×2</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02429 · c 0.68">
+              <img class="frame-img" src="assets/img/frame-04.png" alt="样本 02429" style="object-position:47% 38%">
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf">c 0.68</span></span>
+              <span class="tile__br">×5</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02430 · c 0.99 · is_golden">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02430" style="object-position:68% 44%">
+              <span class="tile__tr">
+                <span class="tile__flag tile__flag--golden"><svg class="ico"><use href="#i-lock"></use></svg></span>
+              </span>
+              <span class="tile__foot"><i class="prov prov--manual"></i><span class="tile__conf">c 0.99</span></span>
+              <span class="tile__br">×3</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02431 · c 0.47">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02431" style="object-position:43% 42%">
+              <span class="tile__foot"><i class="prov prov--import"></i><span class="tile__conf tile__conf--low">c 0.47</span></span>
+              <span class="tile__br">×2</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02432 · c 0.93">
+              <img class="frame-img" src="assets/img/frame-04.png" alt="样本 02432" style="object-position:38% 34%">
+              <span class="tile__foot"><i class="prov prov--sam21"></i><span class="tile__conf">c 0.93</span></span>
+              <span class="tile__br">×6</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02433 · c 0.71">
+              <img class="frame-img" src="assets/img/frame-04.png" alt="样本 02433" style="object-position:50% 50%">
+              <span class="tile__foot"><i class="prov prov--track"></i><span class="tile__conf">c 0.71</span></span>
+              <span class="tile__br">×3</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02434 · c 0.38 · noise_suspect">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02434" style="object-position:49% 36%">
+              <span class="tile__tr">
+                <span class="tile__flag tile__flag--noise"><svg class="ico"><use href="#i-warn"></use></svg></span>
+              </span>
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf tile__conf--low">c 0.38</span></span>
+              <span class="tile__br">×1</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02435 · c 0.84">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02435" style="object-position:57% 40%">
+              <span class="tile__foot"><i class="prov prov--manual"></i><span class="tile__conf">c 0.84</span></span>
+              <span class="tile__br">×4</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02436 · c 0.90">
+              <img class="frame-img" src="assets/img/frame-04.png" alt="样本 02436" style="object-position:52% 34%">
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf">c 0.90</span></span>
+              <span class="tile__br">×5</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02437 · c 0.66">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02437" style="object-position:60% 36%">
+              <span class="tile__foot"><i class="prov prov--import"></i><span class="tile__conf">c 0.66</span></span>
+              <span class="tile__br">×3</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02438 · c 0.45 · noise_suspect">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02438" style="object-position:46% 38%">
+              <span class="tile__tr">
+                <span class="tile__flag tile__flag--noise"><svg class="ico"><use href="#i-warn"></use></svg></span>
+              </span>
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf tile__conf--low">c 0.45</span></span>
+              <span class="tile__br">×2</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02439 · c 0.95 · is_golden">
+              <img class="frame-img" src="assets/img/frame-04.png" alt="样本 02439" style="object-position:44% 40%">
+              <span class="tile__tr">
+                <span class="tile__flag tile__flag--golden"><svg class="ico"><use href="#i-lock"></use></svg></span>
+              </span>
+              <span class="tile__foot"><i class="prov prov--manual"></i><span class="tile__conf">c 0.95</span></span>
+              <span class="tile__br">×6</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02440 · c 0.81">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02440" style="object-position:70% 42%">
+              <span class="tile__foot"><i class="prov prov--sam21"></i><span class="tile__conf">c 0.81</span></span>
+              <span class="tile__br">×3</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02441 · c 0.58">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02441" style="object-position:50% 50%">
+              <span class="tile__foot"><i class="prov prov--track"></i><span class="tile__conf">c 0.58</span></span>
+              <span class="tile__br">×4</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02442 · c 0.92">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02442" style="object-position:46% 32%">
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf">c 0.92</span></span>
+              <span class="tile__br">×5</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02443 · c 0.87">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02443" style="object-position:58% 36%">
+              <span class="tile__foot"><i class="prov prov--sam21"></i><span class="tile__conf">c 0.87</span></span>
+              <span class="tile__br">×4</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02444 · c 0.63">
+              <img class="frame-img" src="assets/img/frame-04.png" alt="样本 02444" style="object-position:66% 30%">
+              <span class="tile__foot"><i class="prov prov--vlm-rex"></i><span class="tile__conf">c 0.63</span></span>
+              <span class="tile__br">×2</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02445 · c 0.49">
+              <img class="frame-img" src="assets/img/frame-01.png" alt="样本 02445" style="object-position:72% 40%">
+              <span class="tile__foot"><i class="prov prov--import"></i><span class="tile__conf tile__conf--low">c 0.49</span></span>
+              <span class="tile__br">×3</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02446 · c 0.98 · is_golden">
+              <img class="frame-img" src="assets/img/frame-02.png" alt="样本 02446" style="object-position:54% 48%">
+              <span class="tile__tr">
+                <span class="tile__flag tile__flag--golden"><svg class="ico"><use href="#i-lock"></use></svg></span>
+              </span>
+              <span class="tile__foot"><i class="prov prov--manual"></i><span class="tile__conf">c 0.98</span></span>
+              <span class="tile__br">×7</span>
+            </a>
+
+            <a class="tile" href="annotate.html" title="样本 02447 · c 0.76">
+              <img class="frame-img" src="assets/img/frame-04.png" alt="样本 02447" style="object-position:62% 42%">
+              <span class="tile__foot"><i class="prov prov--al-recommend"></i><span class="tile__conf">c 0.76</span></span>
+              <span class="tile__br">×3</span>
+            </a>
+
+          </div>
+
+          <div class="row row--between" style="margin-top:14px">
+            <span class="hint-11">第 1–30 条 · 共 8,420 条 · 快照 v12（只读）</span>
+            <div class="row gap-6">
+              <button class="btn btn--sm btn--ghost focus-ring" type="button" disabled>上一页</button>
+              <button class="btn btn--sm focus-ring" type="button">下一页</button>
+            </div>
+          </div>
+
+          <!-- 隔离区：脏数据率的落点，与右栏脏数据卡同源 -->
+          <section class="quarantine" style="margin-top:12px">
+            <div class="quarantine__main">
+              <div class="quarantine__title">待隔离样本 <span class="num">69</span></div>
+              <div class="quarantine__desc">不参与训练快照 · 逐条人工判定后才可回流</div>
+            </div>
+            <div class="quarantine__items">
+              <div class="quarantine__item"><span class="num">42</span>空标注</div>
+              <div class="quarantine__item"><span class="num">18</span>重复 MD5</div>
+              <div class="quarantine__item"><span class="num">9</span>异常框</div>
+            </div>
+            <span class="spacer"></span>
+            <button class="btn btn--sm btn--ghost focus-ring" type="button">
+              <svg class="ico ico--14"><use href="#i-chevron-right"></use></svg>查看隔离区
+            </button>
+          </section>
+        </section>
+
+        <!-- ============ 右栏 ============ -->
+        <aside class="rail">
+
+          <!-- 类别分布 -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title">类别分布</div>
+              <div style="text-align:right;line-height:1.4">
+                <div class="num" style="font-size:12px;color:var(--text-secondary)">24,116 框</div>
+                <div class="hint-11">其中人工确认 5,376</div>
+              </div>
+            </div>
+            <div class="panel__body">
+
+              <div class="dist-row">
+                <span class="dist-row__name">cattle</span>
+                <span class="dist-row__bar"><i style="width:60.4%;min-width:2px"></i></span>
+                <span class="dist-row__num">14,564</span>
+                <span class="dist-row__pct num">60.4%</span>
+              </div>
+              <div class="dist-row">
+                <span class="dist-row__name">feeder</span>
+                <span class="dist-row__bar"><i style="width:20.4%;min-width:2px"></i></span>
+                <span class="dist-row__num">4,916</span>
+                <span class="dist-row__pct num">20.4%</span>
+              </div>
+              <div class="dist-row">
+                <span class="dist-row__name">person</span>
+                <span class="dist-row__bar"><i style="width:9.8%;min-width:2px"></i></span>
+                <span class="dist-row__num">2,355</span>
+                <span class="dist-row__pct num">9.8%</span>
+              </div>
+              <div class="dist-row">
+                <span class="dist-row__name">vehicle</span>
+                <span class="dist-row__bar"><i style="width:8.0%;min-width:2px"></i></span>
+                <span class="dist-row__num">1,919</span>
+                <span class="dist-row__pct num">8.0%</span>
+              </div>
+              <div class="dist-row is-tail">
+                <span class="dist-row__name">calf<span class="tail-flag">长尾</span></span>
+                <span class="dist-row__bar"><i style="width:1.0%;min-width:2px"></i></span>
+                <span class="dist-row__num">250</span>
+                <span class="dist-row__pct num">1.0%</span>
+              </div>
+              <div class="dist-row is-tail">
+                <span class="dist-row__name">trough<span class="tail-flag">长尾</span></span>
+                <span class="dist-row__bar"><i style="width:0.5%;min-width:2px"></i></span>
+                <span class="dist-row__num">112</span>
+                <span class="dist-row__pct num">0.5%</span>
+              </div>
+
+              <div class="hint-11 mt-12">
+                trough 金标准仅 <span class="num">9</span> 张，未达「每类 ≥ 10 张」门槛
+              </div>
+            </div>
+          </section>
+
+          <!-- 域分布 -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title">域分布</div>
+              <span class="hint-11">8,420 样本</span>
+            </div>
+            <div class="panel__body">
+              <div class="stackbar">
+                <i style="width:62%;background:var(--chart-1)"></i>
+                <i style="width:21%;background:var(--chart-6)"></i>
+                <i style="width:17%;background:var(--chart-2)"></i>
+              </div>
+              <div class="legend-inline">
+                <span><i style="background:var(--chart-1)"></i>现场采集 <span class="num">62%</span></span>
+                <span><i style="background:var(--chart-6)"></i>公开数据 <span class="num">21%</span></span>
+                <span><i style="background:var(--chart-2)"></i>视频抽帧 <span class="num">17%</span></span>
+              </div>
+              <div class="hint-11 mt-12">
+                盲测集取自「公开数据」域，避免同源泄漏
+              </div>
+            </div>
+          </section>
+
+          <!-- 脏数据 -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title">脏数据率</div>
+              <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>pass</span>
+            </div>
+            <div class="panel__body">
+              <div class="dirty-num">
+                <b>0.8%</b>
+                <span class="hint-11">门槛 &lt; 5%</span>
+              </div>
+              <div class="pbar mt-8" style="height:4px"><i style="width:0.8%;background:var(--success);min-width:2px"></i></div>
+              <div class="dirty-list">
+                <div class="dirty-row"><i></i>空标注<span class="num">42</span></div>
+                <div class="dirty-row"><i></i>重复 MD5<span class="num">18</span></div>
+                <div class="dirty-row"><i></i>异常框（&lt; 4px / 越界）<span class="num">9</span></div>
+              </div>
+              <div class="hint-11 mt-8">69 / 8,420 样本 · 待隔离，未计入训练快照</div>
+            </div>
+          </section>
+
+          <!-- 快照 -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-layers"></use></svg>快照 v12</div>
+              <span class="badge badge--muted"><svg class="ico"><use href="#i-lock"></use></svg>frozen</span>
+            </div>
+            <div class="panel__body">
+              <dl style="margin:0">
+                <div class="kv-row"><dt>版本</dt><dd>v12（父 v11）</dd></div>
+                <div class="kv-row"><dt>指纹</dt><dd class="num" style="line-height:1.55">a3f9c2e14d7b08c6<br>5e1f9a2b3d4c5e6f<br>7a1c4d92e0b83f6a<br>5d21c74e98b0a3f5</dd></div>
+                <div class="kv-row"><dt>算法</dt><dd>SHA-256 · manifest.json</dd></div>
+                <div class="kv-row"><dt>创建于</dt><dd>2026-10-17 21:12:07</dd></div>
+                <div class="kv-row"><dt>关联训练</dt><dd>v11m · #1042</dd></div>
+              </dl>
+              <button class="btn btn--sm btn--block focus-ring mt-8" type="button">
+                <svg class="ico ico--14"><use href="#i-copy"></use></svg>复制完整指纹
+              </button>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+
+      <!-- ============ 底部导出面板 ============ -->
+      <section class="panel panel--flush">
+        <div class="panel__head">
+          <div class="panel__title"><svg class="ico"><use href="#i-download"></use></svg>导出</div>
+          <span class="hint-11">当前筛选条件将作用于导出范围</span>
+        </div>
+        <div class="export-bar">
+          <div class="export-group">
+            <span class="export-group__label">格式</span>
+            <div class="seg seg--lg" role="group" aria-label="导出格式">
+              <button class="seg__btn is-active focus-ring" type="button">YOLO</button>
+              <button class="seg__btn focus-ring" type="button">YOLO-Seg</button>
+              <button class="seg__btn focus-ring" type="button">COCO</button>
+              <button class="seg__btn focus-ring" type="button">VOC</button>
+              <button class="seg__btn focus-ring" type="button">CreateML</button>
+            </div>
+          </div>
+
+          <div class="divider-v" style="height:24px"></div>
+
+          <div class="export-group">
+            <span class="export-group__label">划分比例</span>
+            <div class="split-inputs">
+              <input class="input input--mono focus-ring" value="8" aria-label="train 比例">
+              <span>:</span>
+              <input class="input input--mono focus-ring" value="1" aria-label="val 比例">
+              <span>:</span>
+              <input class="input input--mono focus-ring" value="1" aria-label="test 比例">
+            </div>
+            <span class="hint-11">train / val / test</span>
+          </div>
+
+          <div class="divider-v" style="height:24px"></div>
+
+          <div class="export-group">
+            <button class="check is-on" type="button" aria-pressed="true" aria-label="导出后自动创建快照">
+              <svg class="ico"><use href="#i-check"></use></svg>
+            </button>
+            <span style="font-size:12px;color:var(--text-secondary)">导出后自动创建快照</span>
+          </div>
+
+          <span class="spacer"></span>
+
+          <span class="hint-11">ZIP · 含 manifest.json · 预计 <span class="num" style="color:var(--text-secondary)">2.1 GB</span></span>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>开始导出</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ 导入映射弹窗（F-P0-06 类别名冲突处理） ============ -->
+<div class="modal-scrim" id="importModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+
+    <div class="modal__head">
+      <svg class="ico" style="color:var(--accent-text)"><use href="#i-upload"></use></svg>
+      <span class="modal__title" id="importTitle">导入标注 · 类别映射</span>
+      <span class="modal__step">第 3 / 3 步</span>
+      <button class="icon-btn icon-btn--sm focus-ring" type="button" data-close aria-label="关闭"><svg class="ico"><use href="#i-x"></use></svg></button>
+    </div>
+
+    <div class="modal__body">
+
+      <!-- 步骤条 -->
+      <div class="stepper">
+        <div class="step step--done">
+          <span class="step__idx"><svg class="ico ico--12"><use href="#i-check"></use></svg></span>
+          <span><span class="step__title">选择文件</span><span class="step__desc">coco_cattle_v2.json</span></span>
+        </div>
+        <div class="step step--done">
+          <span class="step__idx"><svg class="ico ico--12"><use href="#i-check"></use></svg></span>
+          <span><span class="step__title">格式识别</span><span class="step__desc">COCO JSON · RLE</span></span>
+        </div>
+        <div class="step step--running">
+          <span class="step__idx">3</span>
+          <span><span class="step__title">类别映射</span><span class="step__desc">2 处需人工确认</span></span>
+        </div>
+      </div>
+
+      <!-- 已识别信息 -->
+      <div class="row gap-8 mt-16" style="flex-wrap:wrap">
+        <span class="badge badge--neutral"><svg class="ico"><use href="#i-file"></use></svg>coco_cattle_v2.json</span>
+        <span class="badge badge--muted">48 MB</span>
+        <span class="badge badge--info"><svg class="ico"><use href="#i-scan"></use></svg>识别为 COCO JSON · RLE 分割</span>
+        <span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>目标格式 YOLO 检测框 · 将触发降级</span>
+        <span class="spacer"></span>
+        <span class="hint-11 num">来源 96 张 · 402 实例 · 7 个类别</span>
+      </div>
+
+      <div class="gate-banner gate-banner--info mt-12">
+        <span class="gate-banner__icon"><svg class="ico"><use href="#i-info"></use></svg></span>
+        <div class="gate-banner__copy">
+          <div class="gate-banner__title">COCO RLE → YOLO 检测框 将按外接矩形降级</div>
+          <div class="gate-banner__desc">
+            本项目任务类型为 <span class="mono">detection</span>，多边形/RLE 导出时取外接矩形并写入降级标记，不静默转换。若需保留分割精度，请在 segmentation 项目中导入。
+          </div>
+        </div>
+      </div>
+
+      <!-- 映射表 -->
+      <div class="mt-16" style="border:1px solid var(--border-hairline);border-radius:var(--radius-md);overflow:hidden">
+        <div class="map-row map-row--head">
+          <span>源类别（COCO）</span><span></span><span>映射到本项目类别</span><span>状态</span>
+        </div>
+
+        <div class="map-row">
+          <span class="row gap-8"><span class="map-src">cattle</span><span class="hint-11">128 实例</span></span>
+          <span class="map-arrow"><svg class="ico ico--14"><use href="#i-arrow-right"></use></svg></span>
+          <span><select class="select select--sm" aria-label="映射 cattle"><option selected>cattle</option><option>calf</option><option>feeder</option><option>trough</option><option>person</option><option>vehicle</option></select></span>
+          <span><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>精确匹配</span></span>
+        </div>
+
+        <div class="map-row">
+          <span class="row gap-8"><span class="map-src">cow</span><span class="hint-11">62 实例</span></span>
+          <span class="map-arrow"><svg class="ico ico--14"><use href="#i-arrow-right"></use></svg></span>
+          <span><select class="select select--sm" aria-label="映射 cow"><option selected>cattle</option><option>calf</option><option>feeder</option><option>trough</option><option>person</option><option>vehicle</option></select></span>
+          <span><span class="badge badge--info"><svg class="ico"><use href="#i-wand"></use></svg>自动映射 · 同义</span></span>
+        </div>
+
+        <div class="map-row">
+          <span class="row gap-8"><span class="map-src">young_cattle</span><span class="hint-11">84 实例</span></span>
+          <span class="map-arrow"><svg class="ico ico--14"><use href="#i-arrow-right"></use></svg></span>
+          <span><select class="select select--sm" aria-label="映射 young_cattle"><option>cattle</option><option selected>calf</option><option>feeder</option><option>trough</option><option>person</option><option>vehicle</option></select></span>
+          <span><span class="badge badge--info"><svg class="ico"><use href="#i-wand"></use></svg>自动映射 · 同义</span></span>
+        </div>
+
+        <div class="map-row" style="background:var(--warning-subtle)">
+          <span class="row gap-8"><span class="map-src map-conflict">feeder_trough</span><span class="hint-11">40 实例</span></span>
+          <span class="map-arrow"><svg class="ico ico--14" style="color:var(--warning-text)"><use href="#i-arrow-right"></use></svg></span>
+          <span><select class="select select--sm" aria-label="映射 feeder_trough"><option>cattle</option><option>calf</option><option>feeder</option><option selected>trough</option><option>person</option><option>vehicle</option></select></span>
+          <span><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>名称冲突 · 需确认</span></span>
+        </div>
+
+        <div class="map-row">
+          <span class="row gap-8"><span class="map-src">person</span><span class="hint-11">38 实例</span></span>
+          <span class="map-arrow"><svg class="ico ico--14"><use href="#i-arrow-right"></use></svg></span>
+          <span><select class="select select--sm" aria-label="映射 person"><option>cattle</option><option>calf</option><option>feeder</option><option>trough</option><option selected>person</option><option>vehicle</option></select></span>
+          <span><span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>精确匹配</span></span>
+        </div>
+
+        <div class="map-row">
+          <span class="row gap-8"><span class="map-src">truck</span><span class="map-src">car</span><span class="hint-11">32 实例</span></span>
+          <span class="map-arrow"><svg class="ico ico--14"><use href="#i-arrow-right"></use></svg></span>
+          <span><select class="select select--sm" aria-label="映射 truck / car"><option>cattle</option><option>calf</option><option>feeder</option><option>trough</option><option>person</option><option selected>vehicle</option></select></span>
+          <span><span class="badge badge--info"><svg class="ico"><use href="#i-sum"></use></svg>合并映射 · 2 → 1</span></span>
+        </div>
+
+        <div class="map-row" style="background:var(--warning-subtle)">
+          <span class="row gap-8"><span class="map-src map-conflict">fence</span><span class="hint-11">18 实例</span></span>
+          <span class="map-arrow"><svg class="ico ico--14" style="color:var(--warning-text)"><use href="#i-arrow-right"></use></svg></span>
+          <span><select class="select select--sm" aria-label="映射 fence"><option selected>忽略（不导入）</option><option>新建类别 fence</option><option>cattle</option><option>calf</option><option>feeder</option><option>trough</option></select></span>
+          <span><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>未匹配 · 需确认</span></span>
+        </div>
+      </div>
+
+      <div class="row gap-16 mt-12" style="flex-wrap:wrap">
+        <span class="hint-11">精确匹配 <span class="num">2</span> · 自动映射 <span class="num">2</span> · 合并 <span class="num">1</span> · 待确认 <span class="num">2</span></span>
+        <span class="spacer"></span>
+        <span class="hint-11">导入数据登记 <span class="mono">source = import</span>，保留原始文件路径与 schema 版本</span>
+      </div>
+
+      <div class="modal__note mt-8">
+        映射结果会写入一条 <span class="mono">schema_migration</span> 记录，可回滚；旧快照按创建时的 schema 版本回溯，不受影响。
+      </div>
+    </div>
+
+    <div class="modal__foot">
+      <span class="modal__note">2 处待确认 · 确认后方可导入（共 <span class="num">402</span> 实例 / <span class="num">96</span> 张）</span>
+      <span class="spacer"></span>
+      <button class="btn btn--sm btn--ghost focus-ring" type="button" data-close>取消</button>
+      <button class="btn btn--sm focus-ring" type="button">上一步</button>
+      <button class="btn btn--sm btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-check"></use></svg>应用映射并导入</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var m = document.getElementById('importModal');
+  if (!m) return;
+  function open() { m.hidden = false; }
+  function close() { m.hidden = true; }
+  var btn = document.getElementById('btnImport');
+  if (btn) btn.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  Array.prototype.forEach.call(m.querySelectorAll('[data-close]'), function (b) {
+    b.addEventListener('click', close);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+  if (location.hash === '#import') open();
+})();
+</script>
+
+</body>
+</html>

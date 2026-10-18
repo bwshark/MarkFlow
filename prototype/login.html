@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>登录 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="login">
+<div class="login">
+
+  <!-- ============ 左：叙事区 ============ -->
+  <section class="login__left">
+    <div class="login__grid"></div>
+
+    <div class="login__brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><path d="M3.5 8V5.2c0-.94.76-1.7 1.7-1.7H8M16 3.5h2.8c.94 0 1.7.76 1.7 1.7V8M20.5 16v2.8c0 .94-.76 1.7-1.7 1.7H16M8 20.5H5.2c-.94 0-1.7-.76-1.7-1.7V16"/><path d="M7.4 15.2c1.3-2.6 2.6-2.6 3.9 0s2.6 2.6 3.9 0"/></svg>
+      </span>
+      <div>
+        <b>MarkFlow</b>
+        <span style="margin-left:8px">智能标注与训练</span>
+      </div>
+    </div>
+
+    <div class="login__middle">
+      <div class="login__eyebrow"><i></i>YOLO ANNOTATION &amp; TRAINING OS</div>
+      <h1 class="login__headline">把素材扔进去，<br>把模型训出来。</h1>
+      <p class="login__sub">
+        一条链路：VLM 预标注 → SAM2.1 掩膜精修 → 人工审核 → 快照入训。<br>
+        另一条链路：一键流水线一次配置跑出基线，无需人工修正。
+      </p>
+
+      <div class="login__caps">
+        <div class="cap-row">
+          <svg class="ico"><use href="#i-flywheel"></use></svg>
+          <span class="cap-row__label">数据飞轮闭环 · 训练不是终点</span>
+          <span class="cap-row__num">第 7 轮</span>
+        </div>
+        <div class="cap-row">
+          <svg class="ico"><use href="#i-golden"></use></svg>
+          <span class="cap-row__label">金标准回归门禁 · 变更必须先过基准</span>
+          <span class="cap-row__num">Kappa 0.83</span>
+        </div>
+        <div class="cap-row">
+          <svg class="ico"><use href="#i-layers"></use></svg>
+          <span class="cap-row__label">全链路可追溯 · 每个标签带 source + fingerprint</span>
+          <span class="cap-row__num">100% 溯源</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login__foot">v2.1 · 单机部署 · FastAPI + Vue3</div>
+  </section>
+
+  <!-- ============ 右：登录卡 ============ -->
+  <section class="login__right">
+    <button class="icon-btn login__theme focus-ring" id="themeToggle" title="切换明暗主题" aria-label="切换主题">
+      <svg class="ico"><use href="#i-sun"></use></svg>
+    </button>
+
+    <form class="login-card" onsubmit="return false">
+      <div class="row row--between" style="align-items:flex-start">
+        <div>
+          <h2 class="login-card__title">登录工作区</h2>
+          <div class="login-card__sub">畜牧-牛只检测 · 快照 v12</div>
+        </div>
+        <span class="type-badge type-badge--detection">detection</span>
+      </div>
+
+      <div class="stack--12" style="margin-top:22px">
+        <label class="field">
+          <span class="field__label">用户名</span>
+          <input class="input input--mono focus-ring" type="text" value="lin.qy" autocomplete="username">
+        </label>
+
+        <label class="field">
+          <span class="field__label">密码</span>
+          <span class="pw-wrap">
+            <input class="input input--mono focus-ring" type="password" value="markflow-2026" autocomplete="current-password" style="padding-right:32px">
+            <button class="icon-btn focus-ring" type="button" title="显示密码" aria-label="显示密码">
+              <svg class="ico ico--14"><use href="#i-eye"></use></svg>
+            </button>
+          </span>
+        </label>
+
+        <div class="field">
+          <span class="field__label">角色</span>
+          <div class="role-seg" role="group" aria-label="角色">
+            <button class="is-active focus-ring" type="button">标注员</button>
+            <button class="focus-ring" type="button">审核员</button>
+            <button class="focus-ring" type="button">训练员</button>
+            <button class="focus-ring" type="button">质量工程师</button>
+          </div>
+        </div>
+
+        <div class="row gap-8" style="height:24px">
+          <button class="check is-on focus-ring" type="button" aria-pressed="true" aria-label="记住此设备">
+            <svg class="ico"><use href="#i-check"></use></svg>
+          </button>
+          <span style="font-size:12px;color:var(--text-secondary)">记住此设备</span>
+        </div>
+
+        <button class="btn btn--primary btn--block focus-ring" type="submit" style="margin-top:2px">进入工作区</button>
+
+        <div class="login-note">
+          <svg class="ico ico--12"><use href="#i-lock"></use></svg>
+          <span>JWT access 2h · refresh 7d · 本地令牌存储</span>
+        </div>
+      </div>
+    </form>
+  </section>
+
+</div>
+</body>
+</html>

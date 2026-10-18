@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>视频标注 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="video">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 任务条 ============ -->
+      <div class="annot-taskbar">
+        <button class="btn btn--icon focus-ring" type="button" title="返回"><svg class="ico"><use href="#i-arrow-left"></use></svg></button>
+        <span class="taskbar-id">barn_cam03_20261017.mp4</span>
+        <span class="badge badge--muted"><svg class="ico"><use href="#i-video"></use></svg>跟踪标注模式</span>
+        <span class="badge badge--info"><i class="dot dot--running"></i>进行中</span>
+        <span class="taskbar-back"></span>
+        <div class="seg seg--xs" role="group" aria-label="标注模式">
+          <button class="seg__btn focus-ring" type="button">抽帧标注</button>
+          <button class="seg__btn is-active focus-ring" type="button">跟踪标注</button>
+        </div>
+        <span class="taskbar-progress">
+          <span class="row" style="justify-content:space-between"><span><span class="num">12</span> / <span class="num">12</span> 轨迹</span><span>抽查 <span class="num">24</span> 帧</span></span>
+          <span class="pbar pbar--thin"><i style="width:11.1%;background:var(--warning)"></i></span>
+        </span>
+        <div class="taskbar-right">
+          <button class="btn btn--sm btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-eye"></use></svg>仅看关键帧</button>
+          <button class="btn btn--sm focus-ring" type="button"><svg class="ico"><use href="#i-check"></use></svg>保存</button>
+          <button class="btn btn--sm btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-review"></use></svg>提交审核</button>
+        </div>
+      </div>
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">视频标注</h1>
+          <div class="page-sub">
+            <span>原始 <span class="num">5,520</span> 帧 · SSIM 去重后 <span class="num">216</span> 帧 · 关键帧 <span class="num">18</span></span>
+            <span class="muted">·</span>
+            <span>时长 <span class="num">00:03:04</span> · <span class="num">1920×1080</span> · <span class="num">30</span> fps</span>
+            <span class="muted">·</span>
+            <span>当前关键帧 <span class="num">#07</span> · <span class="num">00:00:41</span></span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-download"></use></svg>导出逐帧标注</button>
+          <button class="btn focus-ring" type="button"><svg class="ico"><use href="#i-lightning"></use></svg>重新传播</button>
+        </div>
+      </div>
+
+      <div class="g-main-side mt-16">
+
+        <!-- ============ 左：画布 + 时间轴 + 关键帧 ============ -->
+        <div class="stack">
+
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-film"></use></svg>关键帧 #07 · 运动变化</div>
+              <span class="hint-11">帧 <span class="num">1,236</span> / <span class="num">5,520</span></span>
+              <span class="spacer"></span>
+              <div class="seg seg--xs" role="group" aria-label="画布层">
+                <button class="seg__btn is-active focus-ring" type="button">BBox</button>
+                <button class="seg__btn focus-ring" type="button">Mask</button>
+                <button class="seg__btn focus-ring" type="button">轨迹</button>
+              </div>
+            </div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div style="position:relative;height:352px;overflow:hidden;border-radius:var(--radius-sm);border:1px solid var(--border-hairline);background:var(--bg-canvas)">
+                <img src="assets/img/frame-02.png" alt="关键帧 #07"
+                     style="width:100%;height:100%;object-fit:cover;object-position:50% 26%;transform:scale(1.18);transform-origin:34% 34%">
+
+                <!-- 跟踪框（provenance = track，青色） -->
+                <div style="position:absolute;left:14.5%;top:30%;width:20%;height:34%;border:2px solid var(--prov-track);border-radius:2px">
+                  <span style="position:absolute;left:-1px;top:-16px;font:600 10px var(--font-mono);color:var(--text-inverse);background:var(--prov-track);padding:0 4px;border-radius:2px 2px 0 0">cattle · #T03 · c 0.94</span>
+                </div>
+                <div style="position:absolute;left:39%;top:36%;width:15%;height:26%;border:2px solid var(--prov-track);border-radius:2px">
+                  <span style="position:absolute;left:-1px;top:-16px;font:600 10px var(--font-mono);color:var(--text-inverse);background:var(--prov-track);padding:0 4px;border-radius:2px 2px 0 0">calf · #T07 · c 0.91</span>
+                </div>
+                <div style="position:absolute;left:58%;top:44%;width:22%;height:22%;border:2px dashed var(--prov-track);border-radius:2px">
+                  <span style="position:absolute;left:-1px;top:-16px;font:600 10px var(--font-mono);color:var(--prov-track);background:var(--bg-surface);padding:0 4px;border-radius:2px">trough · #T11 · c 0.62</span>
+                </div>
+                <!-- 人工修正框 -->
+                <div style="position:absolute;left:64%;top:22%;width:11%;height:18%;border:2px solid var(--prov-manual);border-radius:2px">
+                  <span style="position:absolute;left:-1px;top:-16px;font:600 10px var(--font-mono);color:var(--text-inverse);background:var(--prov-manual);padding:0 4px;border-radius:2px 2px 0 0">cattle · #T04</span>
+                </div>
+
+                <div class="canvas-readout" style="left:10px;bottom:10px">
+                  <span class="canvas-readout__coords num">1284, 402 · 388×266</span>
+                  <span class="readout-sep"></span>
+                  <span class="hint-11">缩放 <span class="num">100%</span></span>
+                </div>
+              </div>
+
+              <!-- 播放控制 + 时间轴 -->
+              <div class="row gap-8 mt-12">
+                <button class="btn btn--icon focus-ring" type="button" title="上一关键帧"><svg class="ico"><use href="#i-arrow-left"></use></svg></button>
+                <button class="btn btn--icon focus-ring" type="button" title="播放"><svg class="ico"><use href="#i-play"></use></svg></button>
+                <button class="btn btn--icon focus-ring" type="button" title="下一关键帧"><svg class="ico"><use href="#i-arrow-right"></use></svg></button>
+                <span class="num" style="font-size:11px;color:var(--text-secondary)">00:00:41 / 00:03:04</span>
+                <span class="spacer"></span>
+                <span class="kbd-group"><span class="kbd">←</span><span class="kbd">→</span><span class="hint-11">关键帧跳转</span></span>
+                <span class="kbd-group"><span class="kbd">T</span><span class="hint-11">轨迹修正</span></span>
+              </div>
+              <div class="mt-8" style="position:relative;height:24px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);background:var(--bg-inset);overflow:hidden">
+                <i style="position:absolute;left:0;top:0;bottom:0;width:22.4%;background:var(--accent-subtle);border-right:1px solid var(--accent)"></i>
+                <i style="position:absolute;left:1.09%;top:0;bottom:0;width:2px;background:var(--chart-7)"></i>
+                <i style="position:absolute;left:5.45%;top:0;bottom:0;width:2px;background:var(--chart-2)"></i>
+                <i style="position:absolute;left:12.50%;top:0;bottom:0;width:2px;background:var(--text-muted)"></i>
+                <i style="position:absolute;left:18.33%;top:0;bottom:0;width:2px;background:var(--chart-7)"></i>
+                <i style="position:absolute;left:21.38%;top:0;bottom:0;width:2px;background:var(--text-muted)"></i>
+                <i style="position:absolute;left:22.39%;top:0;bottom:0;width:2px;background:var(--chart-2)"></i>
+                <i style="position:absolute;left:33.37%;top:0;bottom:0;width:2px;background:var(--chart-7)"></i>
+                <i style="position:absolute;left:37.39%;top:0;bottom:0;width:2px;background:var(--text-muted)"></i>
+                <i style="position:absolute;left:43.66%;top:0;bottom:0;width:2px;background:var(--chart-2)"></i>
+                <i style="position:absolute;left:51.81%;top:0;bottom:0;width:2px;background:var(--chart-7)"></i>
+                <i style="position:absolute;left:56.20%;top:0;bottom:0;width:2px;background:var(--text-muted)"></i>
+                <i style="position:absolute;left:60.51%;top:0;bottom:0;width:2px;background:var(--chart-2)"></i>
+                <i style="position:absolute;left:70.29%;top:0;bottom:0;width:2px;background:var(--chart-7)"></i>
+                <i style="position:absolute;left:73.55%;top:0;bottom:0;width:2px;background:var(--text-muted)"></i>
+                <i style="position:absolute;left:77.64%;top:0;bottom:0;width:2px;background:var(--chart-2)"></i>
+                <i style="position:absolute;left:85.51%;top:0;bottom:0;width:2px;background:var(--chart-7)"></i>
+                <i style="position:absolute;left:88.77%;top:0;bottom:0;width:2px;background:var(--chart-2)"></i>
+                <i style="position:absolute;left:94.46%;top:0;bottom:0;width:2px;background:var(--text-muted)"></i>
+              </div>
+              <div class="row mt-6">
+                <span class="hint-11">刻度为关键帧位置 · 橙 场景切换 · 青 运动变化 · 灰 固定间隔</span>
+                <span class="spacer"></span>
+                <span class="hint-11">去重后 <span class="num">216</span> 帧均匀分布</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 关键帧条 -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-film"></use></svg>关键帧序列</div>
+              <span class="hint-11">场景切换 <span class="num">6</span> · 运动变化 <span class="num">7</span> · 固定间隔 <span class="num">5</span></span>
+              <span class="spacer"></span>
+              <span class="badge badge--neutral"><svg class="ico"><use href="#i-scan"></use></svg>SSIM ≥ <span class="num">0.92</span> 判重</span>
+            </div>
+            <div class="panel__body" style="padding:8px 14px 12px">
+              <div class="kf-strip">
+                <div class="kf is-key" title="帧 60"><img src="assets/img/frame-01.png" alt="帧 60"><span class="kf__idx">01</span><span class="kf__tag">S</span></div>
+                <div class="kf is-key" title="帧 301"><img src="assets/img/frame-02.png" alt="帧 301"><span class="kf__idx">02</span><span class="kf__tag">M</span></div>
+                <div class="kf is-key" title="帧 690"><img src="assets/img/frame-03.png" alt="帧 690"><span class="kf__idx">03</span><span class="kf__tag">F</span></div>
+                <div class="kf" title="帧 860"><img src="assets/img/frame-04.png" alt="帧 860"><span class="kf__idx">04</span></div>
+                <div class="kf is-key" title="帧 1,012"><img src="assets/img/frame-01.png" alt="帧 1,012"><span class="kf__idx">05</span><span class="kf__tag">S</span></div>
+                <div class="kf is-key" title="帧 1,180"><img src="assets/img/frame-02.png" alt="帧 1,180"><span class="kf__idx">06</span><span class="kf__tag">F</span></div>
+                <div class="kf is-key is-current" title="帧 1,236"><img src="assets/img/frame-03.png" alt="帧 1,236"><span class="kf__idx">07</span><span class="kf__tag">M</span></div>
+                <div class="kf" title="帧 1,540"><img src="assets/img/frame-04.png" alt="帧 1,540"><span class="kf__idx">08</span></div>
+                <div class="kf is-key" title="帧 1,842"><img src="assets/img/frame-01.png" alt="帧 1,842"><span class="kf__idx">09</span><span class="kf__tag">S</span></div>
+                <div class="kf is-key" title="帧 2,064"><img src="assets/img/frame-02.png" alt="帧 2,064"><span class="kf__idx">10</span><span class="kf__tag">F</span></div>
+                <div class="kf is-key" title="帧 2,410"><img src="assets/img/frame-03.png" alt="帧 2,410"><span class="kf__idx">11</span><span class="kf__tag">M</span></div>
+                <div class="kf" title="帧 2,640"><img src="assets/img/frame-04.png" alt="帧 2,640"><span class="kf__idx">12</span></div>
+                <div class="kf is-key" title="帧 2,860"><img src="assets/img/frame-01.png" alt="帧 2,860"><span class="kf__idx">13</span><span class="kf__tag">S</span></div>
+                <div class="kf is-key" title="帧 3,102"><img src="assets/img/frame-02.png" alt="帧 3,102"><span class="kf__idx">14</span><span class="kf__tag">F</span></div>
+                <div class="kf is-key" title="帧 3,340"><img src="assets/img/frame-03.png" alt="帧 3,340"><span class="kf__idx">15</span><span class="kf__tag">M</span></div>
+                <div class="kf" title="帧 3,600"><img src="assets/img/frame-04.png" alt="帧 3,600"><span class="kf__idx">16</span></div>
+                <div class="kf is-key" title="帧 3,880"><img src="assets/img/frame-01.png" alt="帧 3,880"><span class="kf__idx">17</span><span class="kf__tag">S</span></div>
+                <div class="kf is-key" title="帧 4,060"><img src="assets/img/frame-02.png" alt="帧 4,060"><span class="kf__idx">18</span><span class="kf__tag">F</span></div>
+                <div class="kf is-key" title="帧 4,286"><img src="assets/img/frame-03.png" alt="帧 4,286"><span class="kf__idx">19</span><span class="kf__tag">M</span></div>
+                <div class="kf" title="帧 4,500"><img src="assets/img/frame-04.png" alt="帧 4,500"><span class="kf__idx">20</span></div>
+                <div class="kf is-key" title="帧 4,720"><img src="assets/img/frame-01.png" alt="帧 4,720"><span class="kf__idx">21</span><span class="kf__tag">S</span></div>
+                <div class="kf is-key" title="帧 4,900"><img src="assets/img/frame-02.png" alt="帧 4,900"><span class="kf__idx">22</span><span class="kf__tag">M</span></div>
+                <div class="kf is-key" title="帧 5,214"><img src="assets/img/frame-03.png" alt="帧 5,214"><span class="kf__idx">23</span><span class="kf__tag">F</span></div>
+                <div class="kf" title="帧 5,400"><img src="assets/img/frame-04.png" alt="帧 5,400"><span class="kf__idx">24</span></div>
+              </div>
+              <div class="row mt-8">
+                <span class="hint-11">原始 <span class="num">5,520</span> 帧 → SSIM 去重 <span class="num">216</span> 帧 → 按策略选关键帧 <span class="num">18</span> 帧（去重率 <span class="num">96.1%</span>）</span>
+                <span class="spacer"></span>
+                <span class="hint-11">关键帧标注后由 SAM3 向相邻帧传播</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 抽查修正 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-review"></use></svg>抽查修正清单</div>
+              <span class="hint-11">抽查 <span class="num">24</span> 帧 · 发现 <span class="num">8</span> 处待修正</span>
+              <span class="spacer"></span>
+              <button class="btn btn--sm btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-refresh"></use></svg>再抽一批</button>
+            </div>
+            <table class="data">
+              <colgroup><col style="width:76px"><col style="width:96px"><col style="width:118px"><col><col style="width:104px"><col style="width:88px"></colgroup>
+              <thead>
+                <tr><th class="num">帧</th><th class="num">时间</th><th>问题类型</th><th>说明</th><th>轨迹</th><th class="ta-r">处理</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">1,842</td>
+                  <td class="num" style="color:var(--text-tertiary)">00:01:01</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>轨迹漂移</span></td>
+                  <td class="hint-11">遮挡后框体偏到相邻个体，需重设起点</td>
+                  <td><span class="num">#T03</span> · cattle</td>
+                  <td class="ta-r"><button class="btn btn--sm focus-ring" type="button">修正</button></td>
+                </tr>
+                <tr>
+                  <td class="num">2,064</td>
+                  <td class="num" style="color:var(--text-tertiary)">00:01:08</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>ID 切换</span></td>
+                  <td class="hint-11">两牛交错后 ID 互换，需断开轨迹重连</td>
+                  <td><span class="num">#T03 / #T04</span></td>
+                  <td class="ta-r"><button class="btn btn--sm focus-ring" type="button">修正</button></td>
+                </tr>
+                <tr>
+                  <td class="num">2,410</td>
+                  <td class="num" style="color:var(--text-tertiary)">00:01:20</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>遮挡丢失</span></td>
+                  <td class="hint-11">目标被料槽遮挡 12 帧，传播中断</td>
+                  <td><span class="num">#T11</span> · trough</td>
+                  <td class="ta-r"><button class="btn btn--sm focus-ring" type="button">修正</button></td>
+                </tr>
+                <tr>
+                  <td class="num">3,102</td>
+                  <td class="num" style="color:var(--text-tertiary)">00:01:43</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>轨迹漂移</span></td>
+                  <td class="hint-11">快速移动导致 mask 边缘滞后</td>
+                  <td><span class="num">#T07</span> · calf</td>
+                  <td class="ta-r"><button class="btn btn--sm focus-ring" type="button">修正</button></td>
+                </tr>
+                <tr class="is-selected">
+                  <td class="num">1,236</td>
+                  <td class="num" style="color:var(--text-tertiary)">00:00:41</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>遮挡丢失</span></td>
+                  <td class="hint-11">当前帧 · 置信度 <span class="num">0.62</span> 低于阈值，需人工确认</td>
+                  <td><span class="num">#T11</span> · trough</td>
+                  <td class="ta-r"><button class="btn btn--sm btn--primary focus-ring" type="button">修正中</button></td>
+                </tr>
+                <tr>
+                  <td class="num">4,286</td>
+                  <td class="num" style="color:var(--text-tertiary)">00:02:22</td>
+                  <td><span class="badge badge--info"><svg class="ico"><use href="#i-info"></use></svg>漏标</span></td>
+                  <td class="hint-11">画面边缘新增个体未被跟踪</td>
+                  <td><span class="num">#T12</span> · cattle</td>
+                  <td class="ta-r"><button class="btn btn--sm focus-ring" type="button">补标</button></td>
+                </tr>
+                <tr>
+                  <td class="num">4,900</td>
+                  <td class="num" style="color:var(--text-tertiary)">00:02:43</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>ID 切换</span></td>
+                  <td class="hint-11">出画再入画被判为新目标</td>
+                  <td><span class="num">#T04 / #T12</span></td>
+                  <td class="ta-r"><button class="btn btn--sm focus-ring" type="button">修正</button></td>
+                </tr>
+                <tr>
+                  <td class="num">5,214</td>
+                  <td class="num" style="color:var(--text-tertiary)">00:02:53</td>
+                  <td><span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>轨迹漂移</span></td>
+                  <td class="hint-11">光照突变后 mask 收缩</td>
+                  <td><span class="num">#T07</span> · calf</td>
+                  <td class="ta-r"><button class="btn btn--sm focus-ring" type="button">修正</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="panel__foot">
+              <span class="hint-11">修正写回逐帧标注记录，<span class="mono">source = track</span>（人工修正改判 <span class="mono">manual</span>），轨迹 ID 全程保留。</span>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ============ 右：策略 / 传播 / 对象 ============ -->
+        <div class="stack">
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-wand"></use></svg>关键帧提取策略</div></div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack stack--8">
+                <div class="radio-row is-on">
+                  <span class="radio-dot"></span>
+                  <span style="min-width:0">
+                    <span style="font-size:12px;color:var(--text-primary)">场景切换</span>
+                    <span class="hint-11">帧间直方图突变检测 · 命中 <span class="num">6</span> 帧</span>
+                  </span>
+                </div>
+                <div class="radio-row is-on">
+                  <span class="radio-dot"></span>
+                  <span style="min-width:0">
+                    <span style="font-size:12px;color:var(--text-primary)">运动变化</span>
+                    <span class="hint-11">光流幅度超阈值 · 命中 <span class="num">7</span> 帧</span>
+                  </span>
+                </div>
+                <div class="radio-row is-on">
+                  <span class="radio-dot"></span>
+                  <span style="min-width:0">
+                    <span style="font-size:12px;color:var(--text-primary)">固定间隔</span>
+                    <span class="hint-11">每 <span class="num">30</span> 秒取 1 帧 · 命中 <span class="num">5</span> 帧</span>
+                  </span>
+                </div>
+              </div>
+              <div class="mt-12" style="padding-top:10px;border-top:1px solid var(--border-hairline)">
+                <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                  <span>SSIM 去重阈值</span><span class="num">0.92</span>
+                </div>
+                <input class="range mt-6" type="range" min="80" max="99" value="92" aria-label="SSIM 去重阈值" style="width:100%">
+                <div class="hint-11 mt-6">阈值越高保留越多；<span class="num">0.92</span> 下去重率 <span class="num">96.1%</span>。SSIM 仅用于抽帧模式。</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-lightning"></use></svg>SAM3 跟踪传播</div></div>
+            <div class="panel__body" style="padding:12px 14px">
+              <div class="stack stack--12">
+                <div class="kv-line"><span class="kv-line__k">起点</span><span class="kv-line__v">关键帧 #01 首帧标注</span></div>
+                <div class="kv-line"><span class="kv-line__k">传播范围</span><span class="kv-line__v"><span class="num">216</span> 帧</span></div>
+                <div class="kv-line"><span class="kv-line__k">轨迹数</span><span class="kv-line__v"><span class="num">12</span> 条</span></div>
+                <div class="kv-line"><span class="kv-line__k">生成标签</span><span class="kv-line__v"><span class="num">1,842</span> 条</span></div>
+                <div class="kv-line"><span class="kv-line__k">平均置信度</span><span class="kv-line__v"><span class="num">0.88</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">耗时</span><span class="kv-line__v"><span class="num">00:04:12</span></span></div>
+              </div>
+              <div class="mt-12">
+                <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                  <span>抽查覆盖</span><span class="num">24 / 216 帧 · 11.1%</span>
+                </div>
+                <div class="pbar pbar--thin mt-4"><i style="width:11.1%;background:var(--warning)"></i></div>
+              </div>
+              <div class="hint-11 mt-8">抽查覆盖率低于 <span class="num">15%</span> 推荐值，建议再抽一批后再提交审核。</div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-tag"></use></svg>当前帧对象</div><span class="badge badge--muted">4</span></div>
+            <div class="panel__body" style="padding:4px 0">
+              <div class="annot-rows">
+                <div class="annot-row">
+                  <i class="prov prov--track"></i>
+                  <span class="annot-row__name">cattle</span>
+                  <span class="annot-row__conf num">0.94</span>
+                  <span class="annot-row__bar"><i style="width:94%"></i></span>
+                  <span class="hint-11 num">#T03</span>
+                </div>
+                <div class="annot-row">
+                  <i class="prov prov--track"></i>
+                  <span class="annot-row__name">calf</span>
+                  <span class="annot-row__conf num">0.91</span>
+                  <span class="annot-row__bar"><i style="width:91%"></i></span>
+                  <span class="hint-11 num">#T07</span>
+                </div>
+                <div class="annot-row">
+                  <i class="prov prov--track"></i>
+                  <span class="annot-row__name">trough</span>
+                  <span class="annot-row__conf num">0.62</span>
+                  <span class="annot-row__bar annot-row__bar--mid"><i style="width:62%"></i></span>
+                  <span class="hint-11 num" style="color:var(--warning-text)">#T11</span>
+                </div>
+                <div class="annot-row">
+                  <i class="prov prov--manual"></i>
+                  <span class="annot-row__name">cattle</span>
+                  <span class="annot-row__conf num">—</span>
+                  <span class="annot-row__bar"><i style="width:0%"></i></span>
+                  <span class="hint-11 num">#T04</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel__foot">
+              <span class="hint-11">青色为 SAM3 跟踪来源，白色为人工修正；置信度 <span class="num">&lt; 0.70</span> 的轨迹优先进入抽查。</span>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

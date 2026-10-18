@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>推荐清单 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="flywheel">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">推荐清单</h1>
+          <div class="page-sub">
+            <span class="badge badge--info"><svg class="ico"><use href="#i-flywheel"></use></svg>第 7 轮</span>
+            <span>基于 <span class="num">#1042</span> 的预测结果生成 · 候选池 <span class="num">3,240</span> 张</span>
+            <span class="muted">·</span>
+            <span>生成于 <span class="num">21:48:30</span> · 策略 <span class="num">uncertainty</span></span>
+            <span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>本轮预估 +0.4% · 门槛 ≥ 1.0%（未达标）</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <div class="seg seg--xs" role="group" aria-label="主动学习策略">
+            <button class="seg__btn is-active focus-ring" type="button">uncertainty</button>
+            <button class="seg__btn focus-ring" type="button">coreset</button>
+            <button class="seg__btn focus-ring" type="button">LL4AL</button>
+            <button class="seg__btn focus-ring" type="button">多模型分歧</button>
+          </div>
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-refresh"></use></svg>生成新清单</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-tag"></use></svg>开始补标 500 张</button>
+        </div>
+      </div>
+
+      <!-- ============ 三项统计 ============ -->
+      <div class="g-4">
+        <div class="metric">
+          <span class="metric__label">候选池</span>
+          <span class="metric__value">3,240</span>
+          <span class="metric__thr">未标注 314 + 低置信 742 + 无标注视频帧 2,184</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">已推荐</span>
+          <span class="metric__value">500</span>
+          <span class="metric__thr">按 score 降序取前 500，写入推荐清单</span>
+        </div>
+        <div class="metric">
+          <span class="metric__badge badge badge--info"><span class="shape shape--half"></span>进行中</span>
+          <span class="metric__label">已完成</span>
+          <span class="metric__value">186</span>
+          <div class="pbar mt-8" style="height:4px"><i style="width:37.2%"></i></div>
+          <span class="metric__thr">37.2% · 剩余 314 张，预计 2 人日</span>
+        </div>
+        <div class="metric metric--warn">
+          <span class="metric__badge badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>未达标</span>
+          <span class="metric__label">边际收益</span>
+          <span class="metric__value">+0.4<small>% ΔmAP50</small></span>
+          <span class="metric__thr">每 100 张补标增益 ≈ +0.2% · 门槛 ≥ +0.5%</span>
+        </div>
+      </div>
+
+      <div class="g-main-side">
+
+        <!-- ============ 推荐清单表 ============ -->
+        <section class="panel panel--flush">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-list-view"></use></svg>推荐清单 · 第 7 轮</div>
+            <div class="row gap-8">
+              <span class="hint-11">score = 预测熵归一化 · 越高越该标</span>
+              <div class="seg seg--xs" role="group" aria-label="视图">
+                <button class="seg__btn is-active focus-ring" type="button">全部 500</button>
+                <button class="seg__btn focus-ring" type="button">未开始 314</button>
+              </div>
+            </div>
+          </div>
+          <table class="data">
+            <colgroup>
+              <col style="width:32px"><col style="width:48px"><col><col style="width:72px">
+              <col style="width:200px"><col style="width:88px"><col style="width:56px"><col style="width:40px">
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="num">#</th><th></th><th>类别 / 样本</th><th class="num">score</th>
+                <th>推荐理由</th><th>来源</th><th class="num">轮次</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">1</td>
+                <td><span class="thumb"><img src="assets/img/frame-02.png" alt="" style="object-position:52% 38%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--vlm-rex"></i>calf <span class="fp">02418</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.982</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:98.2%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">预测熵 <span class="num">1.84</span> 高于阈值 <span class="num">1.50</span></td>
+                <td><span class="prov-inline"><i class="prov prov--vlm-rex"></i><span>vlm_rex</span></span></td>
+                <td class="num">R7</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">2</td>
+                <td><span class="thumb"><img src="assets/img/frame-04.png" alt="" style="object-position:56% 36%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--vlm-rex"></i>trough <span class="fp">01092</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.957</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:95.7%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">与 LocateAnything 分歧 IoU <span class="num">0.31</span></td>
+                <td><span class="prov-inline"><i class="prov prov--vlm-rex"></i><span>vlm_rex</span></span></td>
+                <td class="num">R7</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">3</td>
+                <td><span class="thumb"><img src="assets/img/frame-03.png" alt="" style="object-position:44% 38%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--al-recommend"></i>cattle <span class="fp">03387</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.941</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:94.1%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">特征空间离群 · 距中心 <span class="num">2.7σ</span></td>
+                <td><span class="prov-inline"><i class="prov prov--al-recommend"></i><span>al_recommend</span></span></td>
+                <td class="num">R7</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">4</td>
+                <td><span class="thumb"><img src="assets/img/frame-01.png" alt="" style="object-position:48% 40%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--vlm-rex"></i>calf <span class="fp">02114</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.918</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:91.8%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">LL4AL 预计降损 <span class="num">0.012</span></td>
+                <td><span class="prov-inline"><i class="prov prov--vlm-rex"></i><span>vlm_rex</span></span></td>
+                <td class="num">R7</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">5</td>
+                <td><span class="thumb"><img src="assets/img/frame-02.png" alt="" style="object-position:56% 42%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--import"></i>cattle <span class="fp">04102</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.884</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:88.4%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">同类簇样本过少 · <span class="num">18</span> 个近邻</td>
+                <td><span class="prov-inline"><i class="prov prov--import"></i><span>import</span></span></td>
+                <td class="num">R6</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">6</td>
+                <td><span class="thumb"><img src="assets/img/frame-04.png" alt="" style="object-position:58% 38%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--al-recommend"></i>trough <span class="fp">00887</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.862</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:86.2%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">多模型分歧 · 3/3 模型不一致</td>
+                <td><span class="prov-inline"><i class="prov prov--al-recommend"></i><span>al_recommend</span></span></td>
+                <td class="num">R7</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">7</td>
+                <td><span class="thumb"><img src="assets/img/frame-01.png" alt="" style="object-position:40% 44%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--vlm-rex"></i>feeder <span class="fp">01203</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.838</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:83.8%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">预测熵 <span class="num">1.62</span> 高于阈值 <span class="num">1.50</span></td>
+                <td><span class="prov-inline"><i class="prov prov--vlm-rex"></i><span>vlm_rex</span></span></td>
+                <td class="num">R7</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">8</td>
+                <td><span class="thumb"><img src="assets/img/frame-03.png" alt="" style="object-position:52% 44%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--track"></i>cattle <span class="fp">05510</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.811</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:81.1%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">跟踪链断裂 · 连续 6 帧无匹配</td>
+                <td><span class="prov-inline"><i class="prov prov--track"></i><span>track</span></span></td>
+                <td class="num">R6</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">9</td>
+                <td><span class="thumb"><img src="assets/img/frame-02.png" alt="" style="object-position:60% 40%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--vlm-rex"></i>person <span class="fp">02998</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.796</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:79.6%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">夜间低照度 · 亮度直方图偏离</td>
+                <td><span class="prov-inline"><i class="prov prov--vlm-rex"></i><span>vlm_rex</span></span></td>
+                <td class="num">R7</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+              <tr>
+                <td class="num" style="color:var(--text-tertiary)">10</td>
+                <td><span class="thumb"><img src="assets/img/frame-04.png" alt="" style="object-position:54% 48%"></span></td>
+                <td><span class="cell-main"><i class="prov prov--al-recommend"></i>vehicle <span class="fp">01140</span></span></td>
+                <td>
+                  <div class="num" style="font-size:11px;color:var(--text-primary)">0.774</div>
+                  <div class="pbar" style="height:6px;margin-top:3px"><i style="width:77.4%"></i></div>
+                </td>
+                <td style="font-size:11px;color:var(--text-secondary)">特征空间离群 · 距中心 <span class="num">2.4σ</span></td>
+                <td><span class="prov-inline"><i class="prov prov--al-recommend"></i><span>al_recommend</span></span></td>
+                <td class="num">R7</td>
+                <td class="row-actions"><a class="link" href="annotate.html">标注</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="panel__foot">
+            <span class="hint-11">显示 1–10 / 500 · score 降序 · 点击行进入标注工作台并自动带上推荐上下文</span>
+            <span class="spacer"></span>
+            <a class="link" href="annotate.html">进入标注 →</a>
+          </div>
+        </section>
+
+        <!-- ============ 右栏 ============ -->
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-chart"></use></svg>轮次收益阶梯</div>
+            </div>
+            <div class="panel__body" style="padding:12px 16px 14px">
+              <svg viewBox="0 0 280 160" style="width:100%;height:160px" role="img" aria-label="逐轮补标量与 mAP 增益">
+                <line x1="8" y1="140" x2="272" y2="140" stroke="var(--chart-grid)"/>
+                <line x1="8" y1="96" x2="272" y2="96" stroke="var(--chart-grid)"/>
+                <line x1="8" y1="52" x2="272" y2="52" stroke="var(--chart-grid)"/>
+                <g fill="var(--chart-1)">
+                  <rect x="17" y="30" width="26" height="110" rx="2"/>
+                  <rect x="69" y="68" width="26" height="72" rx="2"/>
+                  <rect x="121" y="78" width="26" height="62" rx="2"/>
+                  <rect x="173" y="107" width="26" height="33" rx="2"/>
+                  <rect x="225" y="120" width="26" height="20" rx="2" fill="var(--bg-inset)" stroke="var(--border-strong)" stroke-dasharray="3 2"/>
+                </g>
+                <polyline fill="none" stroke="var(--chart-2)" stroke-width="1.6"
+                  points="30,41 82,79.5 134,118 186,123.5"/>
+                <g fill="var(--chart-2)">
+                  <circle cx="30" cy="41" r="2.4"/><circle cx="82" cy="79.5" r="2.4"/>
+                  <circle cx="134" cy="118" r="2.4"/><circle cx="186" cy="123.5" r="2.4"/>
+                </g>
+                <g fill="var(--chart-axis)" font-size="8.5" font-family="ui-monospace,monospace" text-anchor="middle">
+                  <text x="30" y="152">R3 · 320</text>
+                  <text x="82" y="152">R4 · 210</text>
+                  <text x="134" y="152">R5 · 180</text>
+                  <text x="186" y="152">R6 · 96</text>
+                  <text x="238" y="152">R7 · 进行中</text>
+                </g>
+                <g fill="var(--text-tertiary)" font-size="8" font-family="ui-monospace,monospace">
+                  <text x="272" y="16" text-anchor="end">ΔmAP50 +1.8</text>
+                </g>
+              </svg>
+              <div class="row gap-16 mt-6" style="font-size:10px;color:var(--text-tertiary)">
+                <span class="row gap-6"><i style="width:10px;height:10px;background:var(--chart-1);border-radius:1px"></i>补标张数</span>
+                <span class="row gap-6"><svg width="16" height="4"><line x1="0" y1="2" x2="16" y2="2" stroke="var(--chart-2)" stroke-width="2"/></svg>ΔmAP50（%）</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" style="border-color:var(--warning-border);background:var(--warning-subtle)">
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="row gap-8" style="font-size:12px;font-weight:600;color:var(--warning-text)">
+                <svg class="ico ico--14"><use href="#i-warn"></use></svg>接近收敛
+              </div>
+              <div class="mt-6" style="font-size:12px;color:var(--text-secondary);line-height:1.55">
+                已连续 <span class="num" style="color:var(--warning-text)">2</span> 轮 ΔmAP50 低于 <span class="num">0.5%</span>；
+                本轮补完若仍低于该值即判定收敛，转盲测集验证，不再追加推荐量。
+              </div>
+              <div class="row gap-8 mt-12">
+                <a class="link" href="eval.html">转盲测评估 →</a>
+                <span class="spacer"></span>
+                <span class="hint-11">R5 +0.4% · R6 +0.3%</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-info"></use></svg>冷启动说明</div>
+            </div>
+            <div class="panel__body" style="padding:12px 16px 14px">
+              <div class="hint-11" style="line-height:1.6">
+                本轮候选池里有 <span class="num" style="color:var(--text-secondary)">2,184</span> 张来自未标注视频帧，
+                没有历史预测，score 用「与已标注集的视觉距离」近似，可靠性低于图像候选。
+                建议优先处理前 <span class="num" style="color:var(--text-secondary)">300</span> 张。
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

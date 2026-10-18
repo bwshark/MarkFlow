@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>上传管理 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="upload">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">上传管理</h1>
+          <div class="page-sub">
+            <span>分片上传 · 断点续传 · 单文件上限 <span class="num">10 GB</span></span>
+            <span class="muted">·</span>
+            <span>目标数据集 <span class="badge badge--muted"><svg class="ico ico--14"><use href="#i-database"></use></svg>现场采集-v3</span></span>
+            <span class="muted">·</span>
+            <span>项目存储配额 <span class="num">128.4</span> / <span class="num">200</span> GB</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-refresh"></use></svg>重试失败</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-upload"></use></svg>选择文件</button>
+        </div>
+      </div>
+
+      <!-- ============ 汇总 ============ -->
+      <div class="g-4 mt-16">
+        <div class="metric">
+          <span class="metric__label">传输中</span>
+          <span class="metric__value num">1</span>
+          <span class="metric__thr">排队 <span class="num">2</span> · 合并校验 <span class="num">1</span></span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">今日完成</span>
+          <span class="metric__value num">18</span>
+          <span class="metric__thr">共 <span class="num">9.7</span> GB · 平均 <span class="num">31.2</span> MB/s</span>
+        </div>
+        <div class="metric metric--warn">
+          <span class="metric__label">今日拒绝</span>
+          <span class="metric__value num">2</span>
+          <span class="metric__thr">1 个超限 · 1 个类型不在白名单</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">配额剩余</span>
+          <span class="metric__value num">71.6<small>GB</small></span>
+          <span class="metric__thr">已用 <span class="num">64.2%</span> · 低于 85% 告警线</span>
+        </div>
+      </div>
+
+      <div class="g-main-side mt-16">
+
+        <!-- ============ 左：拖放 + 队列 ============ -->
+        <div class="stack">
+
+          <!-- 拖放区 -->
+          <section class="panel">
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="dropzone">
+                <div class="dropzone__title">拖拽文件到此处，或点击选择</div>
+                <div class="dropzone__sub">支持多选；大于 <span class="num">512 MB</span> 的文件自动走分片通道</div>
+                <div class="dz-rules">
+                  <span class="badge badge--neutral">单文件 ≤ <span class="num">10 GB</span></span>
+                  <span class="badge badge--neutral">分片 <span class="num">16 MB</span></span>
+                  <span class="badge badge--neutral">白名单 jpg / png / bmp / mp4 / mov / zip</span>
+                  <span class="badge badge--neutral">LabelMe / YOLO / COCO / VOC 标注包</span>
+                </div>
+                <div class="hint-11 mt-12" style="text-align:center">
+                  类型白名单与磁盘配额在上传前校验；超限或不在白名单的文件直接拒绝，不占用分片通道。
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 进行中 / 排队 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-upload"></use></svg>传输队列</div>
+              <span class="hint-11">同一文件中断后重连，仅补传缺失分片</span>
+            </div>
+            <div>
+              <div class="up-row up-row--head">
+                <span></span><span>文件</span><span>进度</span><span>状态</span><span class="ta-r">速度</span><span class="ta-r">操作</span>
+              </div>
+
+              <div class="up-row">
+                <span><svg class="ico ico--14" style="color:var(--accent-text)"><use href="#i-video"></use></svg></span>
+                <span class="up-name">barn_cam03_20261017.mp4 <span class="hint-11" style="margin-left:6px">3.84 GB · 240 分片</span></span>
+                <span class="row gap-8">
+                  <span class="up-bar" style="flex:1"><i style="width:68%"></i></span>
+                  <span class="num" style="font-size:11px">68%</span>
+                </span>
+                <span class="badge badge--info"><i class="dot dot--running"></i>上传中</span>
+                <span class="num ta-r" style="font-size:11px">38.4 MB/s</span>
+                <span class="row-actions ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">暂停</button></span>
+              </div>
+
+              <div class="up-row">
+                <span><svg class="ico ico--14" style="color:var(--warning-text)"><use href="#i-file"></use></svg></span>
+                <span class="up-name">feedlot_batch07.zip <span class="hint-11" style="margin-left:6px">1.84 GB · 115 分片</span></span>
+                <span class="row gap-8">
+                  <span class="up-bar up-bar--done" style="flex:1"><i style="width:100%"></i></span>
+                  <span class="num" style="font-size:11px">100%</span>
+                </span>
+                <span class="badge badge--warn"><svg class="ico"><use href="#i-clock"></use></svg>合并校验</span>
+                <span class="num ta-r" style="font-size:11px">—</span>
+                <span class="row-actions ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">详情</button></span>
+              </div>
+
+              <div class="up-row">
+                <span><svg class="ico ico--14" style="color:var(--text-muted)"><use href="#i-file"></use></svg></span>
+                <span class="up-name">labelme_export_0912.zip <span class="hint-11" style="margin-left:6px">640 MB · 40 分片</span></span>
+                <span class="row gap-8">
+                  <span class="up-bar" style="flex:1"><i style="width:0%"></i></span>
+                  <span class="num" style="font-size:11px">0%</span>
+                </span>
+                <span class="badge badge--neutral"><i class="dot dot--queued"></i>排队</span>
+                <span class="num ta-r" style="font-size:11px">—</span>
+                <span class="row-actions ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">取消</button></span>
+              </div>
+
+              <div class="up-row">
+                <span><svg class="ico ico--14" style="color:var(--danger-text)"><use href="#i-video"></use></svg></span>
+                <span class="up-name">yard_drone_4k.mp4 <span class="hint-11" style="margin-left:6px">11.8 GB</span></span>
+                <span class="row gap-8">
+                  <span class="up-bar up-bar--fail" style="flex:1"><i style="width:0%"></i></span>
+                  <span class="num" style="font-size:11px">0%</span>
+                </span>
+                <span class="badge badge--fail"><svg class="ico"><use href="#i-x"></use></svg>已拒绝</span>
+                <span class="num ta-r" style="font-size:11px">—</span>
+                <span class="row-actions ta-r"><button class="btn btn--sm btn--ghost focus-ring" type="button">原因</button></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 分片详情 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-dot-grid"></use></svg>分片明细 · barn_cam03_20261017.mp4</div>
+              <span class="badge badge--info"><svg class="ico"><use href="#i-refresh"></use></svg>断点续传 <span class="num">2</span> 次</span>
+            </div>
+            <div class="panel__body" style="padding:14px 16px">
+              <div class="row" style="justify-content:space-between;font-size:12px;color:var(--text-secondary)">
+                <span>已传 <span class="num">164</span> / <span class="num">240</span> 分片 · 剩余 <span class="num">1.22 GB</span></span>
+                <span class="num">ETA 00:00:32</span>
+              </div>
+              <div class="mt-8">
+                <div class="chunk-grid">
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--resume"></i>
+  <i class="chunk-cell chunk-cell--resume"></i>
+  <i class="chunk-cell chunk-cell--resume"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--resume"></i>
+  <i class="chunk-cell chunk-cell--resume"></i>
+  <i class="chunk-cell chunk-cell--resume"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--done"></i>
+  <i class="chunk-cell chunk-cell--run"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+  <i class="chunk-cell"></i>
+</div>
+              </div>
+              <div class="chunk-legend">
+                <span><i style="background:var(--success)"></i>已确认 <span class="num">157</span></span>
+                <span><i style="background:var(--accent)"></i>传输中 <span class="num">1</span></span>
+                <span><i style="background:var(--warning)"></i>中断重传 <span class="num">6</span></span>
+                <span><i style="background:var(--bg-active)"></i>未传 <span class="num">76</span></span>
+                <span class="spacer"></span>
+                <span>合并后校验 <span class="num">sha256</span>，与客户端指纹一致才落库</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 历史记录 -->
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-clock"></use></svg>历史上传</div>
+              <span class="hint-11">近 24 小时</span>
+            </div>
+            <table class="data">
+              <colgroup><col style="width:112px"><col><col style="width:88px"><col style="width:64px"><col style="width:96px"><col></colgroup>
+              <thead>
+                <tr><th>时间</th><th>文件</th><th class="num">大小</th><th class="num">分片</th><th>结果</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-17 21:38</td>
+                  <td class="up-name">night_yard_11.jpg</td>
+                  <td class="num">3.6 MB</td>
+                  <td class="num">1</td>
+                  <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td>
+                  <td class="hint-11">小于 512 MB，走直传通道</td>
+                </tr>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-17 21:12</td>
+                  <td class="up-name">cattle_003.heic</td>
+                  <td class="num">2.1 MB</td>
+                  <td class="num">—</td>
+                  <td><span class="badge badge--fail"><svg class="ico"><use href="#i-x"></use></svg>已拒绝</span></td>
+                  <td class="hint-11">类型 <span class="mono">heic</span> 不在白名单，未进入分片通道</td>
+                </tr>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-17 20:54</td>
+                  <td class="up-name">barn_cam01_20261016.mp4</td>
+                  <td class="num">2.96 GB</td>
+                  <td class="num">185</td>
+                  <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td>
+                  <td class="hint-11">中断 <span class="num">1</span> 次 · 补传 <span class="num">12</span> 分片 · 校验通过</td>
+                </tr>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-17 19:26</td>
+                  <td class="up-name">coco_cattle_v2.json</td>
+                  <td class="num">48 MB</td>
+                  <td class="num">3</td>
+                  <td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td>
+                  <td class="hint-11">导入登记 <span class="mono">source=import</span> · 触发类别映射</td>
+                </tr>
+                <tr>
+                  <td class="num" style="color:var(--text-tertiary)">10-17 18:03</td>
+                  <td class="up-name">drone_paddock_raw.zip</td>
+                  <td class="num">6.4 GB</td>
+                  <td class="num">400</td>
+                  <td><span class="badge badge--fail"><svg class="ico"><use href="#i-x"></use></svg>断点失效</span></td>
+                  <td class="hint-11">中断超过 <span class="num">72</span> 小时，已完成分片已回收，需重新上传</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="panel__foot">
+              <span class="hint-11">上传产物按项目隔离存储：<span class="mono">/projects/12-cattle-det/datasets/现场采集-v3/raw/</span></span>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ============ 右：规则与校验 ============ -->
+        <div class="stack">
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-shield"></use></svg>上传前校验规则</div></div>
+            <div class="panel__body" style="padding:12px 16px">
+              <div class="stack stack--12">
+                <div class="kv-line"><span class="kv-line__k">单文件上限</span><span class="kv-line__v"><span class="num">10 GB</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">分片大小</span><span class="kv-line__v"><span class="num">16 MB</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">类型白名单</span><span class="kv-line__v">jpg · png · bmp · mp4 · mov · zip</span></div>
+                <div class="kv-line"><span class="kv-line__k">合并校验</span><span class="kv-line__v">SHA-256 全文件指纹</span></div>
+                <div class="kv-line"><span class="kv-line__k">配额告警线</span><span class="kv-line__v"><span class="num">85%</span></span></div>
+                <div class="kv-line"><span class="kv-line__k">断点有效期</span><span class="kv-line__v"><span class="num">72</span> 小时</span></div>
+              </div>
+              <div class="hint-11 mt-12">校验在服务端二次执行；前端仅做快速拦截，避免无谓的分片传输。</div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><div class="panel__title"><svg class="ico"><use href="#i-database"></use></svg>项目存储占用</div></div>
+            <div class="panel__body" style="padding:12px 16px">
+              <div class="stack" style="gap:10px">
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span>原始素材 raw/</span><span class="num">82.1 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:41.1%;background:var(--chart-1)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span>快照 snapshots/</span><span class="num">26.4 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:13.2%;background:var(--chart-2)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span>权重 models/</span><span class="num">13.7 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:6.9%;background:var(--chart-3)"></i></div>
+                </div>
+                <div>
+                  <div class="row" style="justify-content:space-between;font-size:11px;color:var(--text-secondary)">
+                    <span>导出 exports/</span><span class="num">6.2 GB</span>
+                  </div>
+                  <div class="pbar pbar--thin mt-4"><i style="width:3.1%;background:var(--chart-4)"></i></div>
+                </div>
+              </div>
+              <div class="row mt-12" style="justify-content:space-between;padding-top:10px;border-top:1px solid var(--border-hairline)">
+                <span class="hint-11">合计</span>
+                <span class="num" style="font-size:13px;color:var(--text-primary)">128.4 / 200 GB</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="gate-banner gate-banner--info">
+            <span class="gate-banner__icon"><svg class="ico"><use href="#i-info"></use></svg></span>
+            <div class="gate-banner__copy">
+              <div class="gate-banner__title">超过 <span class="num">512 MB</span> 请走分片通道</div>
+              <div class="gate-banner__desc">大文件直传一旦中断需整体重来；分片通道保留已确认分片，重连后仅补传缺失部分。</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

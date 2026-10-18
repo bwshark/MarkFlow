@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>训练队列 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="train">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <h1 class="page-title">训练队列</h1>
+          <div class="page-sub">
+            <span class="badge badge--muted"><span class="shape shape--half" style="color:var(--accent)"></span>串行 · 同时仅 1 个任务</span>
+            <span>GPU <span class="num">RTX 4090</span> <span class="num">9.2 / 12 GB</span></span>
+            <span class="muted">·</span>
+            <span>队列 <span class="num">7</span> 个任务，<span class="num">1</span> 运行 / <span class="num">2</span> 排队 / <span class="num">1</span> 恢复中</span>
+            <span class="badge badge--pass"><i class="dot dot--success dot--5"></i>SSE 已连接</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <div class="seg seg--xs" role="group" aria-label="筛选">
+            <button class="seg__btn is-active focus-ring" type="button">全部</button>
+            <button class="seg__btn focus-ring" type="button">进行中</button>
+            <button class="seg__btn focus-ring" type="button">失败</button>
+          </div>
+          <button class="btn btn--ghost focus-ring" type="button">
+            <svg class="ico"><use href="#i-stop"></use></svg>取消所选
+          </button>
+          <button class="btn btn--primary focus-ring" type="button">
+            <svg class="ico"><use href="#i-lightning"></use></svg>新建训练
+          </button>
+        </div>
+      </div>
+
+      <div class="g-main-side">
+
+        <!-- ============ 左：队列 ============ -->
+        <div class="stack">
+
+          <div class="queue-head">
+            <span class="group-title" style="margin:0">队列 · 按入队时间串行执行</span>
+            <span class="hint-11">单卡串行，前序任务结束才启动下一个</span>
+          </div>
+
+          <!-- 1. 运行中 -->
+          <article class="track track--running">
+            <span class="track__state"><span class="shape shape--half" style="color:var(--accent)"></span></span>
+            <div>
+              <div class="track__name">
+                v11m-cattle-det <span class="badge badge--muted">#1042</span>
+                <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>mAP50-95 0.671 · 门槛 ≥ 0.60</span>
+              </div>
+              <div class="track__cfg">yolov11m.pt · 100 ep · bs 16 · imgsz 640 · 快照 v12 · a3f9c2e14d7b · ETA <span class="num">00:41:12</span></div>
+              <div class="track__bar"><i style="width:64%"></i></div>
+            </div>
+            <div class="track__progress">
+              <svg class="track__ring" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="17" fill="none" stroke="var(--bg-inset)" stroke-width="3"/>
+                <circle cx="20" cy="20" r="17" fill="none" stroke="var(--accent)" stroke-width="3"
+                        stroke-dasharray="106.8" stroke-dashoffset="38.4" stroke-linecap="round"/>
+              </svg>
+              <span class="track__epoch">ep <em>64</em>/100</span>
+            </div>
+            <div class="track__slot">
+              <div>显存 <span class="num" style="color:var(--warning-text)">9.2</span>/12 GB</div>
+            </div>
+          </article>
+
+          <!-- 2. 恢复中（必须带固定文案） -->
+          <article class="track track--recovering">
+            <span class="track__state" style="color:var(--st-recovering)"><span class="shape shape--dashed"></span></span>
+            <div>
+              <div class="track__name">
+                v11l-cattle-det <span class="badge badge--muted">#1041</span>
+                <span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>recovering</span>
+              </div>
+              <div class="track__cfg">yolov11l.pt · 120 ep · bs 8 · imgsz 640 · 快照 v12</div>
+              <div class="track__note">
+                <svg class="ico" style="width:11px;height:11px"><use href="#i-warn"></use></svg>
+                连接中断，正在拉取快照 · 已完成 38 ep 的权重复原中
+              </div>
+              <div class="track__bar"><i style="width:32%;background:var(--warning)"></i></div>
+            </div>
+            <div class="track__progress">
+              <span class="track__epoch">ep <em>38</em>/120</span>
+            </div>
+            <div class="track__slot">
+              <div>seq <span class="num">1,038</span></div>
+              <div style="margin-top:3px">重试 2/5</div>
+            </div>
+          </article>
+
+          <!-- 3-4. 排队 -->
+          <article class="track track--queued">
+            <span class="track__state"><span class="shape"></span></span>
+            <div>
+              <div class="track__name">v26n-seg <span class="badge badge--muted">#1044</span></div>
+              <div class="track__cfg">yolo26n-seg.pt · 80 ep · bs 32 · imgsz 640 · 快照 v12</div>
+            </div>
+            <div class="track__progress"><span class="track__epoch">第 <em>2</em> 位</span></div>
+            <div class="track__slot">预计 <span class="num">22:48</span> 启动</div>
+          </article>
+
+          <article class="track track--queued">
+            <span class="track__state"><span class="shape"></span></span>
+            <div>
+              <div class="track__name">v8l-cattle-det <span class="badge badge--muted">#1045</span></div>
+              <div class="track__cfg">yolov8l.pt · 100 ep · bs 12 · imgsz 768 · 快照 v12</div>
+            </div>
+            <div class="track__progress"><span class="track__epoch">第 <em>3</em> 位</span></div>
+            <div class="track__slot">预计 <span class="num">00:12</span> 启动</div>
+          </article>
+
+          <!-- 5. 成功 -->
+          <article class="track track--succeeded">
+            <span class="track__state"><svg class="ico"><use href="#i-check"></use></svg></span>
+            <div>
+              <div class="track__name">
+                v11m-cattle-det <span class="badge badge--muted">#1031</span>
+                <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>gate pass</span>
+              </div>
+              <div class="track__cfg">yolov11m.pt · 100 ep · bs 16 · imgsz 640 · 快照 v11 · 5b2e71da4c1f</div>
+            </div>
+            <div class="track__progress"><span class="track__epoch">mAP50-95 <em>0.640</em></span></div>
+            <div class="track__slot">
+              <div>用时 <span class="num">01:32:08</span></div>
+              <div style="margin-top:3px">20:12 完成</div>
+            </div>
+          </article>
+
+          <!-- 6. 失败 -->
+          <article class="track track--failed">
+            <span class="track__state"><svg class="ico"><use href="#i-x"></use></svg></span>
+            <div>
+              <div class="track__name">
+                v8n-cattle-det <span class="badge badge--muted">#1029</span>
+                <span class="badge badge--fail"><svg class="ico"><use href="#i-warn"></use></svg>CUDA OOM</span>
+              </div>
+              <div class="track__cfg">yolov8n.pt · 150 ep · bs 64 · imgsz 1024 · 快照 v11</div>
+              <div class="track__note" style="color:var(--danger-text)">
+                <svg class="ico" style="width:11px;height:11px"><use href="#i-warn"></use></svg>
+                torch.OutOfMemoryError: 显存需求 13.8 GB &gt; 12 GB（ep 3 中断）
+              </div>
+            </div>
+            <div class="track__progress"><span class="track__epoch">ep <em>3</em>/150</span></div>
+            <div class="track__slot"><a class="link" href="#">查看日志</a></div>
+          </article>
+
+          <!-- 7. 已取消 -->
+          <article class="track track--cancelled">
+            <span class="track__state"><span class="shape shape--slash"></span></span>
+            <div>
+              <div class="track__name">v11x-cattle-det <span class="badge badge--muted">#1028</span></div>
+              <div class="track__cfg">yolov11x.pt · 200 ep · bs 8 · imgsz 896 · 快照 v11</div>
+            </div>
+            <div class="track__progress"><span class="track__epoch">ep <em>27</em>/200</span></div>
+            <div class="track__slot">林清越 取消</div>
+          </article>
+
+          <!-- ============ 新建训练 ============ -->
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-plus"></use></svg>新建训练</div>
+              <span class="hint-11">参数落库后入队，串行执行</span>
+            </div>
+            <div class="panel__body">
+              <div class="field">
+                <span class="field__label">模型族</span>
+                <div class="seg" role="group" aria-label="模型族">
+                  <button class="seg__btn focus-ring" type="button">YOLOv8</button>
+                  <button class="seg__btn is-active focus-ring" type="button">YOLOv11</button>
+                  <button class="seg__btn focus-ring" type="button">YOLOv26</button>
+                </div>
+              </div>
+
+              <div class="g-4 mt-12">
+                <div class="field">
+                  <span class="field__label">规模</span>
+                  <div class="seg seg--xs" role="group" aria-label="规模">
+                    <button class="seg__btn focus-ring" type="button">n</button>
+                    <button class="seg__btn focus-ring" type="button">s</button>
+                    <button class="seg__btn is-active focus-ring" type="button">m</button>
+                    <button class="seg__btn focus-ring" type="button">l</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field__label">Epochs</span>
+                  <input class="input" type="text" value="100" aria-label="Epochs">
+                </div>
+                <div class="field">
+                  <span class="field__label">Batch</span>
+                  <input class="input" type="text" value="16" aria-label="Batch">
+                </div>
+                <div class="field">
+                  <span class="field__label">imgsz</span>
+                  <input class="input" type="text" value="640" aria-label="imgsz">
+                </div>
+              </div>
+
+              <div class="g-4 mt-12">
+                <div class="field">
+                  <span class="field__label">Device</span>
+                  <select class="select" aria-label="Device"><option>cuda:0</option><option>cpu</option></select>
+                </div>
+                <div class="field">
+                  <span class="field__label">Patience</span>
+                  <input class="input" type="text" value="20" aria-label="Patience">
+                </div>
+                <div class="field">
+                  <span class="field__label">Seed</span>
+                  <input class="input" type="text" value="42" aria-label="Seed">
+                </div>
+                <div class="field">
+                  <span class="field__label">预训练权重</span>
+                  <input class="input" type="text" value="yolov11m.pt" aria-label="预训练权重">
+                </div>
+              </div>
+
+              <div class="field mt-12">
+                <span class="field__label">数据快照</span>
+                <select class="select" aria-label="数据快照">
+                  <option>v12 · a3f9c2e14d7b · 8,420 样本 · 已冻结</option>
+                  <option>v11 · 5b2e71da4c1f · 8,100 样本</option>
+                </select>
+              </div>
+
+              <div class="row mt-12" style="gap:16px">
+                <label class="row gap-8" style="font-size:12px;color:var(--text-secondary)">
+                  <span class="switch is-on"></span>noise_aware 加权
+                  <span class="hint-11">按 noise 状态降权，214 条 downweighted</span>
+                </label>
+              </div>
+
+              <div class="row mt-16" style="justify-content:space-between">
+                <span class="hint-11">预计显存 ≈ <span class="num" style="color:var(--text-secondary)">8.4 GB</span> · 预计耗时 <span class="num" style="color:var(--text-secondary)">01:28</span></span>
+                <button class="btn btn--primary focus-ring" type="button">入队</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============ 右：当前任务详情 ============ -->
+        <aside class="stack">
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-train"></use></svg>当前任务</div>
+              <span class="badge badge--info"><span class="shape shape--half"></span>running</span>
+            </div>
+
+            <div class="detail-hero">
+              <svg class="detail-hero__ring" viewBox="0 0 84 84" aria-hidden="true">
+                <circle cx="42" cy="42" r="35" fill="none" stroke="var(--bg-inset)" stroke-width="5"/>
+                <circle cx="42" cy="42" r="35" fill="none" stroke="var(--accent)" stroke-width="5"
+                        stroke-dasharray="219.9" stroke-dashoffset="79.2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="detail-hero__fig">ep <span style="color:var(--accent-text)">64</span> / 100</div>
+                <div class="detail-hero__cap">已用 00:58:12 · 剩余 <span class="num">00:41:12</span></div>
+                <div class="detail-hero__cap">#1042 · v11m-cattle-det</div>
+              </div>
+            </div>
+
+            <div class="panel__body" style="padding:10px 16px 4px">
+              <div class="kv-line"><span class="kv-line__k">权重</span><span class="kv-line__v">yolov11m.pt</span></div>
+              <div class="kv-line"><span class="kv-line__k">数据快照</span><span class="kv-line__v">v12 · <em>a3f9c2e14d7b</em></span></div>
+              <div class="kv-line"><span class="kv-line__k">类别 / 样本</span><span class="kv-line__v">6 类 / 8,420</span></div>
+              <div class="kv-line"><span class="kv-line__k">显存</span><span class="kv-line__v"><em style="color:var(--warning-text)">9.2</em> / 12 GB</span></div>
+            </div>
+
+            <!-- loss 曲线：train 实线 chart-1 / val 虚线 chart-2 -->
+            <div class="panel__body" style="padding:8px 16px 0">
+              <div class="group-title">loss · 64 / 100</div>
+              <svg viewBox="0 0 272 100" style="width:100%;height:100px" role="img" aria-label="训练与验证 loss 曲线">
+                <line x1="4" y1="12" x2="268" y2="12" stroke="var(--chart-grid)"/>
+                <line x1="4" y1="50" x2="268" y2="50" stroke="var(--chart-grid)"/>
+                <line x1="4" y1="88" x2="268" y2="88" stroke="var(--chart-grid)"/>
+                <line x1="170" y1="6" x2="170" y2="90" stroke="var(--border-strong)" stroke-dasharray="3 3"/>
+                <text x="166" y="6" text-anchor="end" font-size="8" fill="var(--chart-axis)" font-family="ui-monospace,monospace">ep 64</text>
+                <polyline fill="none" stroke="var(--chart-1)" stroke-width="1.6" stroke-linejoin="round"
+                  points="4,12 28,41 52,58.3 76,67.7 100,73.5 124,77.1 148,80 170,81.8 196,83.7 220,85.1 244,86.2 264,87.3"/>
+                <polyline fill="none" stroke="var(--chart-2)" stroke-width="1.4" stroke-dasharray="5 3" stroke-linejoin="round"
+                  points="4,6.6 28,34.5 52,51.1 76,62 100,67.7 124,70.6 148,72 170,72.8 196,73.1 220,72.4 244,72.8 264,72"/>
+                <circle cx="170" cy="81.8" r="2.4" fill="var(--chart-1)"/>
+                <text x="4" y="98" font-size="8" fill="var(--chart-axis)" font-family="ui-monospace,monospace">1</text>
+                <text x="132" y="98" font-size="8" fill="var(--chart-axis)" font-family="ui-monospace,monospace">50</text>
+                <text x="252" y="98" font-size="8" fill="var(--chart-axis)" font-family="ui-monospace,monospace">100</text>
+              </svg>
+              <div class="row gap-12 mt-6" style="font-size:10px;color:var(--text-tertiary)">
+                <span class="row gap-6"><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="var(--chart-1)" stroke-width="2"/></svg>train 1.02</span>
+                <span class="row gap-6"><svg width="18" height="4"><line x1="0" y1="2" x2="18" y2="2" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="5 3"/></svg>val 1.24</span>
+              </div>
+            </div>
+
+            <!-- 分项 loss -->
+            <div class="panel__body" style="padding:12px 16px 6px">
+              <div class="group-title">分项 loss</div>
+              <div class="kv-line"><span class="kv-line__k">box_loss</span><span class="kv-line__v" style="width:44px;text-align:right">0.842</span><span class="spacer"></span><span class="spark" style="width:120px;height:14px"><svg width="120" height="14"><polyline fill="none" stroke="var(--chart-3)" stroke-width="1.4" points="0,2 20,5 40,7 60,8.5 80,9.5 100,10.5 118,11"/></svg></span></div>
+              <div class="kv-line"><span class="kv-line__k">cls_loss</span><span class="kv-line__v" style="width:44px;text-align:right">0.512</span><span class="spacer"></span><span class="spark" style="width:120px;height:14px"><svg width="120" height="14"><polyline fill="none" stroke="var(--chart-5)" stroke-width="1.4" points="0,3 20,6 40,8 60,9 80,10 100,10.5 118,11"/></svg></span></div>
+              <div class="kv-line"><span class="kv-line__k">dfl_loss</span><span class="kv-line__v" style="width:44px;text-align:right">0.961</span><span class="spacer"></span><span class="spark" style="width:120px;height:14px"><svg width="120" height="14"><polyline fill="none" stroke="var(--chart-6)" stroke-width="1.4" points="0,2.5 20,4 40,6 60,7.5 80,8.5 100,9 118,9.5"/></svg></span></div>
+            </div>
+
+            <!-- 日志 -->
+            <div class="panel__body" style="padding:10px 16px 14px">
+              <div class="group-title">训练日志</div>
+              <div class="logblock">
+                <div class="logblock__ln"><i>61</i><span>      <span class="k">64/100</span>      1.02      1.24     0.842     0.512     0.961</span></div>
+                <div class="logblock__ln is-hl"><i>62</i><span>      Class     Images  Instances      P      R  mAP50  mAP50-95</span></div>
+                <div class="logblock__ln is-hl"><i>63</i><span>        all       1204       3018  <span class="ok">0.902</span>  <span class="ok">0.847</span>   <span class="ok">0.883</span>     <span class="ok">0.671</span></span></div>
+                <div class="logblock__ln"><i>64</i><span>      cattle        402       1122  0.947  0.918   0.956     0.742</span></div>
+                <div class="logblock__ln"><i>65</i><span>       calf         118        214  0.781  0.702   0.733     0.498</span></div>
+                <div class="logblock__ln"><i>66</i><span>      <span class="warn">Results saved to runs/v11m-1042</span></span></div>
+              </div>
+              <div class="row mt-8" style="font-size:10px;color:var(--text-tertiary)">
+                <span class="row gap-6"><i class="dot dot--success dot--5"></i>SSE 已连接</span>
+                <span class="spacer"></span>
+                <span>快照 seq <span class="num">1042</span> · 自动刷新 2s</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-golden"></use></svg>训练后门禁</div>
+            </div>
+            <div class="panel__body" style="padding:10px 16px 14px">
+              <div class="kv-line"><span class="kv-line__k">mAP50-95</span><span class="kv-line__v"><em>0.671</em></span><span class="spacer"></span><span class="badge badge--pass">≥ 0.60</span></div>
+              <div class="kv-line"><span class="kv-line__k">长尾类别</span><span class="kv-line__v"><em>2</em> 类 AP &lt; 0.55</span><span class="spacer"></span><span class="badge badge--warn">≤ 1</span></div>
+              <div class="kv-line"><span class="kv-line__k">早停</span><span class="kv-line__v">patience 20 · 已 <em>0</em> 轮无提升</span></div>
+              <div class="hint-11 mt-8">门禁在校验后自动放行到评估；不通过则拦截并留痕。</div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

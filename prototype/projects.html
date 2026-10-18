@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>项目 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="projects">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <div class="ds-title-row">
+            <h1 class="ds-title">项目</h1>
+            <span class="badge badge--neutral"><svg class="ico"><use href="#i-project"></use></svg>6 个</span>
+            <span class="badge badge--neutral">14 个数据集</span>
+          </div>
+          <div class="page-sub">
+            <span>项目级隔离：成员仅在所属项目内读写数据，角色决定可执行操作</span>
+            <span class="muted">·</span>
+            <span>本月新增样本 <span class="num">2,180</span></span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-users"></use></svg>成员总览</button>
+          <a class="btn btn--primary focus-ring" href="project-new.html"><svg class="ico"><use href="#i-plus"></use></svg>新建项目</a>
+        </div>
+      </div>
+
+      <!-- ============ 汇总 ============ -->
+      <div class="g-4 mt-16">
+        <div class="metric">
+          <span class="metric__label">进行中</span>
+          <span class="metric__value num">4</span>
+          <span class="metric__thr">2 个已归档 · 1 个冷启动</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">总样本</span>
+          <span class="metric__value num">18,380</span>
+          <span class="metric__thr">跨 14 个数据集</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">已构建金标准</span>
+          <span class="metric__value num">3</span>
+          <span class="metric__thr">1 个未达标（IAA <span class="num">0.71</span> · 门槛 ≥ 0.80）</span>
+        </div>
+        <div class="metric">
+          <span class="metric__label">本月训练</span>
+          <span class="metric__value num">27</span>
+          <span class="metric__thr">失败 <span class="num">2</span> · 平均耗时 00:41</span>
+        </div>
+      </div>
+
+      <!-- ============ 筛选 ============ -->
+      <div class="filterbar mt-16">
+        <div class="search">
+          <svg class="ico ico--14"><use href="#i-search"></use></svg>
+          <input class="search__input" type="text" value="牛只" aria-label="搜索项目">
+        </div>
+        <div class="row" style="gap:6px">
+          <button class="chip is-active focus-ring" type="button">全部 <span class="num">6</span></button>
+          <button class="chip focus-ring" type="button">我参与的 <span class="num">4</span></button>
+          <button class="chip focus-ring" type="button">我管理的 <span class="num">2</span></button>
+          <button class="chip focus-ring" type="button">已归档 <span class="num">2</span></button>
+        </div>
+        <div class="row" style="margin-left:auto;gap:8px">
+          <span class="hint-11">排序</span>
+          <select class="select" aria-label="排序"><option>按最近活动</option><option>按样本量</option><option>按名称</option></select>
+        </div>
+      </div>
+
+      <!-- ============ 项目卡 ============ -->
+      <div class="proj-grid mt-12">
+
+        <a class="proj-card proj-card--current" href="dataset.html">
+          <div class="proj-card__head">
+            <span class="proj-card__name">畜牧-牛只检测</span>
+            <span class="type-badge type-badge--detection">detection</span>
+            <span class="badge badge--info"><svg class="ico"><use href="#i-dot-grid"></use></svg>当前</span>
+          </div>
+          <div class="proj-card__meta">
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-database"></use></svg>3 个数据集</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-tag"></use></svg><span class="num">8,420</span> 样本</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-flywheel"></use></svg>第 <span class="num">7</span> 轮</span>
+          </div>
+          <div class="proj-card__stats">
+            <div class="proj-stat"><span class="proj-stat__k">mAP50-95</span><span class="proj-stat__v">0.671</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">IAA Kappa</span><span class="proj-stat__v">0.83</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">金标准</span><span class="proj-stat__v">120 张</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">待标注</span><span class="proj-stat__v">1,242</span></div>
+          </div>
+          <div class="proj-card__foot">
+            <span class="avatar-group">
+              <span class="avatar avatar--20">LQ</span>
+              <span class="avatar avatar--20">CM</span>
+              <span class="avatar avatar--20">ZR</span>
+              <span class="avatar avatar--20">+2</span>
+            </span>
+            <span class="row gap-8"><i class="dot dot--success"></i><span class="hint-11">21:44 更新</span></span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="dataset.html">
+          <div class="proj-card__head">
+            <span class="proj-card__name">牧场围栏巡检</span>
+            <span class="type-badge type-badge--segmentation">segmentation</span>
+            <span class="badge badge--warn"><svg class="ico"><use href="#i-warn"></use></svg>预警</span>
+          </div>
+          <div class="proj-card__meta">
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-database"></use></svg>2 个数据集</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-tag"></use></svg><span class="num">2,140</span> 样本</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-flywheel"></use></svg>第 <span class="num">2</span> 轮</span>
+          </div>
+          <div class="proj-card__stats">
+            <div class="proj-stat"><span class="proj-stat__k">mAP50-95</span><span class="proj-stat__v">0.514</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">IAA Kappa</span><span class="proj-stat__v" style="color:var(--danger-text)">0.71</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">金标准</span><span class="proj-stat__v">62 张</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">待标注</span><span class="proj-stat__v">880</span></div>
+          </div>
+          <div class="proj-card__foot">
+            <span class="avatar-group">
+              <span class="avatar avatar--20">CM</span>
+              <span class="avatar avatar--20">LQ</span>
+              <span class="avatar avatar--20">+1</span>
+            </span>
+            <span class="hint-11" style="color:var(--warning-text)">IAA 低于门槛，待提示词调整</span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="dataset.html">
+          <div class="proj-card__head">
+            <span class="proj-card__name">犊牛行为识别</span>
+            <span class="type-badge type-badge--detection">detection</span>
+            <span class="badge badge--neutral"><svg class="ico"><use href="#i-clock"></use></svg>冷启动</span>
+          </div>
+          <div class="proj-card__meta">
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-database"></use></svg>1 个数据集</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-tag"></use></svg><span class="num">640</span> 样本</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-flywheel"></use></svg>未开始</span>
+          </div>
+          <div class="proj-card__stats">
+            <div class="proj-stat"><span class="proj-stat__k">mAP50-95</span><span class="proj-stat__v">—</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">IAA Kappa</span><span class="proj-stat__v">—</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">金标准</span><span class="proj-stat__v" style="color:var(--warning-text)">0 张</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">待标注</span><span class="proj-stat__v">640</span></div>
+          </div>
+          <div class="proj-card__foot">
+            <span class="avatar-group">
+              <span class="avatar avatar--20">ZR</span>
+              <span class="avatar avatar--20">LQ</span>
+            </span>
+            <span class="hint-11">尚无可用模型，推荐走 VLM 低置信池</span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="dataset.html">
+          <div class="proj-card__head">
+            <span class="proj-card__name">屠宰线体况评分</span>
+            <span class="type-badge type-badge--detection">detection</span>
+          </div>
+          <div class="proj-card__meta">
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-database"></use></svg>2 个数据集</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-tag"></use></svg><span class="num">1,860</span> 样本</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-flywheel"></use></svg>第 <span class="num">3</span> 轮</span>
+          </div>
+          <div class="proj-card__stats">
+            <div class="proj-stat"><span class="proj-stat__k">mAP50-95</span><span class="proj-stat__v">0.628</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">IAA Kappa</span><span class="proj-stat__v">0.86</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">金标准</span><span class="proj-stat__v">95 张</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">待标注</span><span class="proj-stat__v">412</span></div>
+          </div>
+          <div class="proj-card__foot">
+            <span class="avatar-group">
+              <span class="avatar avatar--20">WJ</span>
+              <span class="avatar avatar--20">CM</span>
+              <span class="avatar avatar--20">+3</span>
+            </span>
+            <span class="row gap-8"><i class="dot dot--running"></i><span class="hint-11">训练中 · #1039</span></span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="dataset.html">
+          <div class="proj-card__head">
+            <span class="proj-card__name">公开基准回归对照</span>
+            <span class="type-badge type-badge--segmentation">segmentation</span>
+            <span class="badge badge--neutral"><svg class="ico"><use href="#i-eye"></use></svg>只读</span>
+          </div>
+          <div class="proj-card__meta">
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-database"></use></svg>4 个数据集</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-tag"></use></svg><span class="num">5,000</span> 样本</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-lock"></use></svg>盲测专用</span>
+          </div>
+          <div class="proj-card__stats">
+            <div class="proj-stat"><span class="proj-stat__k">盲测 mAP50</span><span class="proj-stat__v">0.842</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">自评 mAP50</span><span class="proj-stat__v">0.883</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">域外落差</span><span class="proj-stat__v" style="color:var(--warning-text)">−4.1%</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">最近盲测</span><span class="proj-stat__v">10-15</span></div>
+          </div>
+          <div class="proj-card__foot">
+            <span class="avatar-group">
+              <span class="avatar avatar--20">LQ</span>
+              <span class="avatar avatar--20">WJ</span>
+            </span>
+            <span class="hint-11">独立存放 · 仅质量工程师可见完整标注</span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="dataset.html">
+          <div class="proj-card__head">
+            <span class="proj-card__name">饲料槽占用检测</span>
+            <span class="type-badge type-badge--detection">detection</span>
+            <span class="badge badge--neutral"><svg class="ico"><use href="#i-slash"></use></svg>已归档</span>
+          </div>
+          <div class="proj-card__meta">
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-database"></use></svg>2 个数据集</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-tag"></use></svg><span class="num">320</span> 样本</span>
+            <span class="row gap-8"><svg class="ico ico--14"><use href="#i-flywheel"></use></svg>第 <span class="num">4</span> 轮</span>
+          </div>
+          <div class="proj-card__stats">
+            <div class="proj-stat"><span class="proj-stat__k">mAP50-95</span><span class="proj-stat__v">0.702</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">IAA Kappa</span><span class="proj-stat__v">0.88</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">金标准</span><span class="proj-stat__v">80 张</span></div>
+            <div class="proj-stat"><span class="proj-stat__k">归档于</span><span class="proj-stat__v">09-28</span></div>
+          </div>
+          <div class="proj-card__foot">
+            <span class="avatar-group">
+              <span class="avatar avatar--20">CM</span>
+              <span class="avatar avatar--20">ZR</span>
+            </span>
+            <span class="hint-11">已并入「畜牧-牛只检测」</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="panel__foot mt-16" style="border:1px solid var(--border-hairline);border-radius:var(--radius-md)">
+        <span class="hint-11">任务类型在创建项目时锁定，创建后不可更改；它决定标注工具（矩形 / 多边形）与导出降级策略。</span>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

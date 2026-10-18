@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>新建项目 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="projectnew">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <div class="ds-title-row">
+            <h1 class="ds-title">新建项目</h1>
+            <span class="badge badge--neutral"><svg class="ico"><use href="#i-project"></use></svg>第 1 步 / 共 3 步</span>
+          </div>
+          <div class="page-sub">
+            <span>任务类型在创建时锁定，创建后不可更改</span>
+            <span class="muted">·</span>
+            <span>向导结束后引导构建金标准集（<span class="num">50–200</span> 张）</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn--ghost focus-ring" href="projects.html"><svg class="ico"><use href="#i-x"></use></svg>取消</a>
+          <button class="btn focus-ring" type="button"><svg class="ico"><use href="#i-arrow-left"></use></svg>上一步</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-arrow-right"></use></svg>下一步</button>
+        </div>
+      </div>
+
+      <!-- ============ 步骤条 ============ -->
+      <div class="panel panel--flush mt-16">
+        <div class="stepper">
+          <div class="step step--running">
+            <span class="step__idx">1</span>
+            <div>
+              <div class="step__title">基本信息与任务类型 <span class="badge badge--info"><svg class="ico"><use href="#i-dot-grid"></use></svg>进行中</span></div>
+              <div class="step__desc">项目名称 · detection / segmentation 锁定 · 描述</div>
+            </div>
+          </div>
+          <div class="step step--pending">
+            <span class="step__idx">2</span>
+            <div>
+              <div class="step__title">类别字典</div>
+              <div class="step__desc">类别名 + ontology caption，与任务类型绑定</div>
+            </div>
+          </div>
+          <div class="step step--pending">
+            <span class="step__idx">3</span>
+            <div>
+              <div class="step__title">金标准集引导</div>
+              <div class="step__desc">抽取样本 · 双盲标注 + 仲裁 · IAA ≥ 0.80</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 主体 ============ -->
+      <div class="g-main-side mt-16">
+
+        <!-- 左：第 1 步表单 -->
+        <section class="panel">
+          <div class="panel__head">
+            <div class="panel__title"><svg class="ico"><use href="#i-project"></use></svg>基本信息</div>
+            <span class="hint-11">带 <span style="color:var(--danger-text)">*</span> 为必填</span>
+          </div>
+          <div class="panel__body">
+
+            <div class="field">
+              <span class="field__label">项目名称 <span style="color:var(--danger-text)">*</span></span>
+              <input class="input" type="text" value="畜牧-牛只检测" aria-label="项目名称">
+            </div>
+
+            <div class="field mt-12">
+              <span class="field__label">任务类型 <span style="color:var(--danger-text)">*</span>　<span class="hint-11">锁定后不可更改</span></span>
+              <div class="row gap-8 mt-4" style="gap:12px">
+                <label class="tt-card is-on" style="flex:1">
+                  <span class="tt-dot" aria-hidden="true"></span>
+                  <span class="tt-body">
+                    <span class="row gap-8"><span class="type-badge type-badge--detection">detection</span><b style="font-size:13px">目标检测</b></span>
+                    <span class="hint-11" style="display:block;margin-top:6px">标注工具启用<b>矩形框</b>；导出 YOLO / COCO / VOC / CreateML 原生支持</span>
+                  </span>
+                </label>
+                <label class="tt-card" style="flex:1">
+                  <span class="tt-dot" aria-hidden="true"></span>
+                  <span class="tt-body">
+                    <span class="row gap-8"><span class="type-badge type-badge--segmentation">segmentation</span><b style="font-size:13px">实例分割</b></span>
+                    <span class="hint-11" style="display:block;margin-top:6px">标注工具启用<b>多边形</b>；导出 YOLO-Seg / COCO RLE；转检测格式时执行外接矩形降级并显式警告</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="g-2 mt-16">
+              <div class="field">
+                <span class="field__label">默认标注引擎</span>
+                <select class="select" aria-label="默认标注引擎">
+                  <option>Rex-Omni-3B（主链路）</option>
+                  <option>LocateAnything-3B（备用，P1）</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="field__label">分割精修</span>
+                <select class="select" aria-label="分割精修">
+                  <option>SAM2.1（框 → Mask）</option>
+                  <option>关闭</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field mt-12">
+              <span class="field__label">项目描述</span>
+              <textarea class="input" rows="3" aria-label="项目描述">牛舍监控画面中的牛只、犊牛、饲槽、饮水槽、人员与车辆检测。一手现场采集为主，公开数据用于基准对照。</textarea>
+            </div>
+
+            <div class="g-2 mt-12">
+              <div class="field">
+                <span class="field__label">存储配额</span>
+                <div class="row gap-8">
+                  <input class="input" type="text" value="200" aria-label="存储配额">
+                  <span class="hint-11">GB · 可用 <span class="num">1.4 TB</span></span>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__label">默认划分比例</span>
+                <div class="row gap-8">
+                  <input class="input" type="text" value="8" aria-label="train" style="width:52px">
+                  <span class="hint-11">:</span>
+                  <input class="input" type="text" value="1" aria-label="val" style="width:52px">
+                  <span class="hint-11">:</span>
+                  <input class="input" type="text" value="1" aria-label="test" style="width:52px">
+                  <span class="hint-11">train / val / test</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="panel__foot">
+            <span class="hint-11">类别字典在第 2 步填写；新建后仍可走 schema 演进迁移变更，旧快照保持可回溯。</span>
+          </div>
+        </section>
+
+        <!-- 右：锁定影响摘要 -->
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-info"></use></svg>锁定后的连锁影响</div>
+            </div>
+            <div class="panel__body stack" style="gap:10px">
+              <div class="kv-line"><span class="kv-line__k">标注工具</span><span class="kv-line__v">矩形框（BBox）</span></div>
+              <div class="kv-line"><span class="kv-line__k">Mask 精修</span><span class="kv-line__v">可选开启，独立画布</span></div>
+              <div class="kv-line"><span class="kv-line__k">导出格式</span><span class="kv-line__v">YOLO / COCO / VOC / CreateML</span></div>
+              <div class="kv-line"><span class="kv-line__k">降级策略</span><span class="kv-line__v" style="color:var(--text-tertiary)">不涉及（非分割）</span></div>
+              <div class="kv-line"><span class="kv-line__k">评估口径</span><span class="kv-line__v">COCO API · mAP@IoU 0.5:0.95</span></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-golden"></use></svg>第 3 步预览</div>
+            </div>
+            <div class="panel__body stack" style="gap:10px">
+              <div class="kv-line"><span class="kv-line__k">金标准规模</span><span class="kv-line__v">50 – 200 张</span></div>
+              <div class="kv-line"><span class="kv-line__k">标注方式</span><span class="kv-line__v">双盲 + 仲裁</span></div>
+              <div class="kv-line"><span class="kv-line__k">一致性门槛</span><span class="kv-line__v">IAA ≥ 0.80</span></div>
+              <div class="kv-line"><span class="kv-line__k">隔离规则</span><span class="kv-line__v" style="color:var(--warning-text)">训练划分 / 自动标注 / 导出默认排除</span></div>
+            </div>
+            <div class="panel__foot">
+              <span class="hint-11">金标准集是后续一切回归门禁的基准尺，建议首轮即建立。</span>
+            </div>
+          </section>
+
+          <div class="gate-banner gate-banner--info">
+            <span class="gate-banner__icon"><svg class="ico"><use href="#i-info"></use></svg></span>
+            <div class="gate-banner__copy">
+              <div class="gate-banner__title">冷启动建议</div>
+              <div class="gate-banner__desc">首轮无可用模型时，主动学习改用 VLM 低置信度 / 漏检样本池生成推荐清单。</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

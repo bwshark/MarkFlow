@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>自动标注 · MarkFlow</title>
+<meta name="viewport" content="width=1440">
+<!-- 设计系统：MarkFlow Graphite v1.0（Linear 谱系 · dark-first · hairline） -->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('mf-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="assets/shell.js" defer></script>
+</head>
+<body data-page="autoanno">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <main class="page">
+
+      <!-- ============ 页头 ============ -->
+      <div class="page-head">
+        <div class="page-head__main">
+          <div class="ds-title-row">
+            <h1 class="ds-title">自动标注</h1>
+            <span class="type-badge type-badge--detection">detection</span>
+            <span class="badge badge--neutral"><svg class="ico"><use href="#i-database"></use></svg>现场采集-v3 · 8,420 样本</span>
+            <span class="fp-chip">
+              快照 v12 · a3f9c2e14d7b
+              <button class="icon-btn icon-btn--sm focus-ring" title="复制完整指纹" aria-label="复制指纹" style="width:16px;height:16px">
+                <svg class="ico" style="width:11px;height:11px"><use href="#i-copy"></use></svg>
+              </button>
+            </span>
+          </div>
+          <div class="page-sub">
+            <span>写入标注自动落 provenance：来源模型 · 版本 · 推理参数 · 置信度</span>
+            <span class="muted">·</span>
+            <span>金标准样本（<span class="num">120</span> 张）默认排除</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-scan"></use></svg>预跑 20 张</button>
+          <button class="btn btn--ghost focus-ring" type="button"><svg class="ico"><use href="#i-plus"></use></svg>保存为预设</button>
+          <button class="btn btn--primary focus-ring" type="button"><svg class="ico"><use href="#i-play"></use></svg>开始批量预测</button>
+        </div>
+      </div>
+
+      <div class="g-main-side mt-16">
+
+        <!-- ============ 左：配置 ============ -->
+        <div class="stack" style="gap:16px">
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-wand"></use></svg>标注引擎</div>
+              <span class="hint-11">开放词汇检测 · 输入文本类别（ontology caption）批量预测</span>
+            </div>
+            <div class="panel__body">
+              <div class="row" style="gap:10px;flex-wrap:wrap">
+                <button class="chip is-active focus-ring" type="button">Rex-Omni-3B <span class="badge badge--pass"><svg class="ico"><use href="#i-check"></use></svg>主链路</span></button>
+                <button class="chip focus-ring" type="button" title="P1 · 第二迭代">LocateAnything-3B <span class="badge badge--neutral">备用</span></button>
+                <button class="chip focus-ring" type="button" title="P1 · 第二迭代">SAM3 <span class="badge badge--neutral">文本通道</span></button>
+              </div>
+              <div class="g-2 mt-12">
+                <div class="field">
+                  <span class="field__label">模型版本</span>
+                  <select class="select" aria-label="模型版本"><option>rex-omni-3b v1.2</option><option>rex-omni-3b v1.1</option></select>
+                </div>
+                <div class="field">
+                  <span class="field__label">推理设备</span>
+                  <select class="select" aria-label="推理设备"><option>cuda:0 · RTX 4090</option><option>cpu</option></select>
+                </div>
+              </div>
+              <div class="hint-11 mt-8">返回绝对坐标 xyxy，与 autodistill 格式一致，直接透传；文本检测统一走本通道，SAM2.1 仅做 Mask 精修。</div>
+            </div>
+          </section>
+
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-tag"></use></svg>Ontology 类别文本映射</div>
+              <span class="hint-11">6 类 · 与任务类型绑定</span>
+            </div>
+            <div class="cat-row cat-row--head">
+              <span></span><span>类别名</span><span>ontology caption（引擎输入）</span><span class="num">最近 AP</span><span>来源</span>
+            </div>
+            <div class="cat-row">
+              <span class="cat-swatch" style="background:var(--chart-1);border-color:var(--chart-1)"></span>
+              <span style="font-size:12px">cattle</span>
+              <input class="input" type="text" value="a dairy cow standing or lying in a pen" aria-label="cattle caption">
+              <span class="num" style="font-size:12px;text-align:right">0.941</span>
+              <span class="row gap-8"><i class="prov prov--vlm-rex"></i><span class="hint-11">vlm_rex</span></span>
+            </div>
+            <div class="cat-row">
+              <span class="cat-swatch" style="background:var(--chart-2);border-color:var(--chart-2)"></span>
+              <span style="font-size:12px">calf</span>
+              <input class="input" type="text" value="a young calf, body length under 180 cm" aria-label="calf caption">
+              <span class="num" style="font-size:12px;text-align:right;color:var(--warning-text)">0.712</span>
+              <span class="row gap-8"><i class="prov prov--vlm-rex"></i><span class="hint-11">vlm_rex</span></span>
+            </div>
+            <div class="cat-row">
+              <span class="cat-swatch" style="background:var(--chart-3);border-color:var(--chart-3)"></span>
+              <span style="font-size:12px">feeder</span>
+              <input class="input" type="text" value="a metal feeding trough with fodder" aria-label="feeder caption">
+              <span class="num" style="font-size:12px;text-align:right">0.886</span>
+              <span class="row gap-8"><i class="prov prov--sam21"></i><span class="hint-11">sam21</span></span>
+            </div>
+            <div class="cat-row">
+              <span class="cat-swatch" style="background:var(--chart-4);border-color:var(--chart-4)"></span>
+              <span style="font-size:12px">trough</span>
+              <input class="input" type="text" value="a water trough for livestock" aria-label="trough caption">
+              <span class="num" style="font-size:12px;text-align:right;color:var(--danger-text)">0.634</span>
+              <span class="row gap-8"><i class="prov prov--vlm-rex"></i><span class="hint-11">vlm_rex</span></span>
+            </div>
+            <div class="cat-row">
+              <span class="cat-swatch" style="background:var(--chart-5);border-color:var(--chart-5)"></span>
+              <span style="font-size:12px">person</span>
+              <input class="input" type="text" value="a human worker in the barn" aria-label="person caption">
+              <span class="num" style="font-size:12px;text-align:right">0.864</span>
+              <span class="row gap-8"><i class="prov prov--vlm-rex"></i><span class="hint-11">vlm_rex</span></span>
+            </div>
+            <div class="cat-row">
+              <span class="cat-swatch" style="background:var(--chart-6);border-color:var(--chart-6)"></span>
+              <span style="font-size:12px">vehicle</span>
+              <input class="input" type="text" value="a farm vehicle or tractor" aria-label="vehicle caption">
+              <span class="num" style="font-size:12px;text-align:right">0.918</span>
+              <span class="row gap-8"><i class="prov prov--vlm-rex"></i><span class="hint-11">vlm_rex</span></span>
+            </div>
+            <div class="panel__foot">
+              <span class="hint-11">caption 变更属于策略改动，需在金标准集做回归验证（§5.2）后才可全量应用。</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-filter"></use></svg>阈值与过滤</div>
+            </div>
+            <div class="panel__body">
+              <div class="g-2">
+                <div class="field">
+                  <span class="field__label">置信度阈值 <span class="num" style="color:var(--text-primary)">0.35</span></span>
+                  <input class="input" type="range" min="0" max="100" value="35" aria-label="置信度阈值" style="padding:0;border:0;background:transparent">
+                  <span class="hint-11">低于阈值的框直接丢弃，不计入伪标签</span>
+                </div>
+                <div class="field">
+                  <span class="field__label">NMS IoU <span class="num" style="color:var(--text-primary)">0.55</span></span>
+                  <input class="input" type="range" min="0" max="100" value="55" aria-label="NMS IoU" style="padding:0;border:0;background:transparent">
+                  <span class="hint-11">上次 Dupe 错误占比 18%，建议 ≤ 0.55</span>
+                </div>
+              </div>
+              <div class="g-4 mt-12">
+                <div class="field">
+                  <span class="field__label">imgsz</span>
+                  <input class="input" type="text" value="1024" aria-label="imgsz">
+                </div>
+                <div class="field">
+                  <span class="field__label">每图最大框数</span>
+                  <input class="input" type="text" value="60" aria-label="每图最大框数">
+                </div>
+                <div class="field">
+                  <span class="field__label">最小框边长</span>
+                  <input class="input" type="text" value="16" aria-label="最小框边长">
+                </div>
+                <div class="field">
+                  <span class="field__label">随机种子</span>
+                  <input class="input" type="text" value="42" aria-label="随机种子">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-target"></use></svg>作用范围与覆盖策略</div>
+            </div>
+            <div class="panel__body">
+              <div class="row" style="gap:6px;flex-wrap:wrap">
+                <button class="chip focus-ring" type="button">全部 <span class="num">8,420</span></button>
+                <button class="chip is-active focus-ring" type="button">仅未标注 <span class="num">316</span></button>
+                <button class="chip focus-ring" type="button">低置信 &lt;0.5 <span class="num">742</span></button>
+                <button class="chip focus-ring" type="button">排除已审核 <span class="num">6,204</span></button>
+              </div>
+              <div class="field mt-12">
+                <span class="field__label">已存在标注的处理</span>
+                <div class="row gap-8 mt-4">
+                  <button class="chip is-active focus-ring" type="button">跳过已标注样本</button>
+                  <button class="chip focus-ring" type="button">覆盖（源标记 vlm_rex）</button>
+                  <button class="chip focus-ring" type="button">并集 + NMS 去重</button>
+                </div>
+              </div>
+              <div class="row mt-12" style="gap:16px">
+                <label class="row gap-8" style="font-size:12px;color:var(--text-secondary)">
+                  <span class="switch is-on"></span>批量预测后自动创建快照
+                </label>
+                <label class="row gap-8" style="font-size:12px;color:var(--text-secondary)">
+                  <span class="switch"></span>结果直接进入人工修正队列
+                </label>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ============ 右：预估与历史 ============ -->
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-clock"></use></svg>本次预估</div>
+            </div>
+            <div class="panel__body stack" style="gap:10px">
+              <div class="kv-line"><span class="kv-line__k">样本数</span><span class="kv-line__v num">316</span></div>
+              <div class="kv-line"><span class="kv-line__k">预计耗时</span><span class="kv-line__v num">00:01:12</span></div>
+              <div class="kv-line"><span class="kv-line__k">预计新增框</span><span class="kv-line__v num">≈ 904</span></div>
+              <div class="kv-line"><span class="kv-line__k">写入来源</span><span class="kv-line__v">vlm_rex</span></div>
+              <div class="kv-line"><span class="kv-line__k">审核态</span><span class="kv-line__v">auto_generated</span></div>
+              <div class="kv-line"><span class="kv-line__k">显存占用</span><span class="kv-line__v num">≈ 6.8 GB</span></div>
+            </div>
+            <div class="panel__foot">
+              <span class="hint-11">预跑 20 张可校准耗时与框数估算。</span>
+            </div>
+          </section>
+
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-scan"></use></svg>预跑样本</div>
+              <span class="hint-11">20 张抽样 · 平均 3.1 框/张</span>
+            </div>
+            <div class="panel__body">
+              <div class="row" style="gap:8px">
+                <span style="position:relative;width:96px;height:64px;overflow:hidden;border:1px solid var(--border-hairline);border-radius:3px">
+                  <img src="assets/img/frame-01.png" alt="预跑样本 1" style="width:100%;height:100%;object-fit:cover;transform:scale(1.18);transform-origin:34% 34%">
+                  <span style="position:absolute;left:3px;bottom:2px;font-family:var(--font-mono);font-size:9px;color:#fff;background:rgba(5,6,8,.74);padding:0 3px;border-radius:2px">3 框</span>
+                </span>
+                <span style="position:relative;width:96px;height:64px;overflow:hidden;border:1px solid var(--border-hairline);border-radius:3px">
+                  <img src="assets/img/frame-02.png" alt="预跑样本 2" style="width:100%;height:100%;object-fit:cover;transform:scale(1.18);transform-origin:34% 34%">
+                  <span style="position:absolute;left:3px;bottom:2px;font-family:var(--font-mono);font-size:9px;color:#fff;background:rgba(5,6,8,.74);padding:0 3px;border-radius:2px">4 框</span>
+                </span>
+                <span style="position:relative;width:96px;height:64px;overflow:hidden;border:1px solid var(--border-hairline);border-radius:3px">
+                  <img src="assets/img/frame-04.png" alt="预跑样本 3" style="width:100%;height:100%;object-fit:cover;transform:scale(1.18);transform-origin:34% 34%">
+                  <span style="position:absolute;left:3px;bottom:2px;font-family:var(--font-mono);font-size:9px;color:#fff;background:rgba(5,6,8,.74);padding:0 3px;border-radius:2px">2 框</span>
+                </span>
+              </div>
+              <div class="hint-11 mt-8">人工修正入口：标注工作台 · 样本带筛选「低置信」。</div>
+            </div>
+          </section>
+
+          <section class="panel panel--flush">
+            <div class="panel__head">
+              <div class="panel__title"><svg class="ico"><use href="#i-layers"></use></svg>历史运行</div>
+            </div>
+            <table class="data">
+              <colgroup><col style="width:104px"><col style="width:52px"><col style="width:52px"><col></colgroup>
+              <thead><tr><th>时间</th><th class="num">阈值</th><th class="num">样本</th><th>结果</th></tr></thead>
+              <tbody>
+                <tr><td class="num nowrap" style="color:var(--text-tertiary)">10-17 21:12</td><td class="num">0.35</td><td class="num">8,420</td><td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td></tr>
+                <tr><td class="num nowrap" style="color:var(--text-tertiary)">10-15 19:40</td><td class="num">0.35</td><td class="num">7,100</td><td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td></tr>
+                <tr><td class="num nowrap" style="color:var(--text-tertiary)">10-14 10:02</td><td class="num">0.50</td><td class="num">7,100</td><td><span class="badge badge--st-succeeded"><svg class="ico"><use href="#i-check"></use></svg>succeeded</span></td></tr>
+                <tr><td class="num nowrap" style="color:var(--text-tertiary)">10-11 16:28</td><td class="num">0.30</td><td class="num">2,000</td><td><span class="badge badge--fail"><svg class="ico"><use href="#i-x"></use></svg>failed</span></td></tr>
+              </tbody>
+            </table>
+            <div class="panel__foot">
+              <span class="hint-11">10-11 失败原因：CUDA out of memory（imgsz 1280）</span>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>
